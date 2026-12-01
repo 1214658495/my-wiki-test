@@ -276,6 +276,21 @@ Astra S56x 系列包含 S56 和 S56C。S56 是正在逐步停止销售的 130° 
 
 ---
 
+## 便携式机器人数采套件
+
+**便携式机器人数采套件**把森云智能 GMSL 机器人摄像头直接接到 PC：每路摄像头经 PANDA PG2 转为 USB 3.0，在 Windows 或 Ubuntu 上作为标准 USB 摄像头打开，一台笔记本即可同时预览、录制和测试多路摄像头。
+
+| 项目 | 说明 |
+|------|------|
+| **组成（两路示例）** | PANDA PG2 × 2、SHW5G-L 摄像头 × 2、同轴线、外接供电的 USB 3.0 Hub |
+| **PC 接口** | USB 3.0，标准 UVC 设备（`SENSING_USB3_CAMERA`） |
+| **Windows** | 系统自带「相机」应用、Panda Camera Viewer（丢帧率测试）、SensingCaptureV3 |
+| **Ubuntu** | V4L2 / `uvcvideo`、初始化脚本、guvcview、OpenCV 参考脚本 |
+
+详见[便携式机器人数采套件方案概述](/zh-Hans/docs/6_5_Portable_Robot_Data_Collection_Kit/Overview)与[使用说明](/zh-Hans/docs/6_5_Portable_Robot_Data_Collection_Kit/User_Manual)。
+
+---
+
 ## 技术对比矩阵
 
 

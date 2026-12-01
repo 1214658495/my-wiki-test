@@ -187,6 +187,10 @@
     "message": "第一人称数采方案",
     "description": "The label for category EGO Data Collection Solution in sidebar tutorialSidebar"
   },
+  "sidebar.tutorialSidebar.category.Portable Robot Data Collection Kit": {
+    "message": "便携式机器人数采套件",
+    "description": "The label for category Portable Robot Data Collection Kit in sidebar tutorialSidebar"
+  },
   "sidebar.tutorialSidebar.category.EgoSense H6": {
     "message": "EgoSense H6",
     "description": "The label for category EgoSense H6 in sidebar tutorialSidebar"

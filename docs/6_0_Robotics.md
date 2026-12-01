@@ -276,6 +276,21 @@ See the [HDC EGO H2 product page](/docs/6_3_Data_Collection_Device/HDC-EGO-H2) a
 
 ---
 
+## Portable Robot Data Collection Kit
+
+**Portable Robot Data Collection Kit** connects SENSING GMSL robot cameras directly to a PC. Each camera is converted to USB 3.0 by a PANDA PG2 and opens as a standard USB camera on Windows or Ubuntu, so multiple cameras can be previewed, recorded and tested on one laptop.
+
+| Item | Description |
+|------|-------------|
+| **Composition (2-camera example)** | 2 × PANDA PG2, 2 × SHW5G-L camera, coaxial cables, externally powered USB 3.0 hub |
+| **Output to PC** | USB 3.0, standard UVC device (`SENSING_USB3_CAMERA`) |
+| **Windows** | Built-in Camera app, Panda Camera Viewer (frame-drop test), SensingCaptureV3 |
+| **Ubuntu** | V4L2 / `uvcvideo`, init script, guvcview, OpenCV reference script |
+
+See the [Portable Robot Data Collection Kit overview](/docs/6_5_Portable_Robot_Data_Collection_Kit/Overview) and [User Manual](/docs/6_5_Portable_Robot_Data_Collection_Kit/User_Manual).
+
+---
+
 ## Technology Comparison Matrix
 
 

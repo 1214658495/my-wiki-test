@@ -196,6 +196,7 @@ yarn typesense-docsearch-scraper
 - 单目目录 `docs/6_1_Camera/Monocular_Camera/`: `M3A.md`, `SHF3L.md`, `SHW3G_SHF3G.md`, `SHW3H.md`, `SHW5G_SHF5G.md`
 - 中英文单目目录必须同构; 改英文目录时同步检查 `i18n/zh-Hans/docusaurus-plugin-content-docs/current/6_1_Camera/Monocular_Camera/`
 - `docs/6_3_Data_Collection_Device/` 及中文镜像当前对外为 `HDC-EGO-H4/` 与 `HDC-EGO-H2/` 两个 linked category，各含产品页与独立的 `User_Manual.md`；规格以 `wiki_docs/HDC_EGO/产品文档审核-202612010007` 的 V1.0 规格书为准，H4 / H2 用户手册分别参考飞书《HDC EGO H4 采集设备 · 用户手册》与《HDC EGO H2 Capture Device · User Manual》（后者附 EGO APP 使用说明书 PDF）。图片、规格书和上位机录屏放 OSS `6_3_Data_Collection_Device/HDC-EGO/img|source`，同步精度视频、EGOTool 安装包和 Foxglove 布局文件沿用 `Ego-6/source`。旧的 EgoSense H6 及 Ego / UMI 定制摄像头已下架但保留文件。这部分也是 Robotics 的维护范围
+- `docs/6_5_Portable_Robot_Data_Collection_Kit/`（中文「便携式机器人数采套件」，2026-12-01 新增）是与 EGO Data Collection Solution 并列的顶层 linked category（position 5），含 `Overview.md` 与 `User_Manual.md`。内容源为飞书《PC便捷数据采集方案》（wiki `XmsGwnVzmiFKJvkTsHvcxMq3nyc`）：PANDA PG2 × 2 + SHW5G-L × 2（一主一从）经外接供电 USB Hub 接 PC，Windows / Ubuntu 打开。图片与脚本在 OSS `6_5_Portable_Robot_Data_Collection_Kit/Portable-Kit/img|source`，上传包在 `wiki_docs\Portable_Robot_Data_Collection_Kit\OSS_upload_20261201`。飞书中带红框 / 箭头标注的截图未采用，上位机截图已裁掉含 ISP 型号的设备信息栏
 - Robotics 改动常同时牵涉 overview / 产品页 / 方案页 / 侧边栏. 改完至少检查中英文的 `6_0_Robotics`, `6_1_Camera`, `6_2_Vision_Solution`
 
 ### Windows 环境

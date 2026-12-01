@@ -20,9 +20,9 @@ export const Stat = ({value, label}) => (
 # HDC EGO H2 头戴式双目数采设备
 
 <div style={{background: '#fff', borderRadius: 8, padding: 12}}>
-  <div className="row" style={{maxWidth: 640, margin: '0 auto', alignItems: 'center'}}>
-    <div className="col col--6"><img src={`${IMG}/hdc_ego_h2_hero.jpg`} alt="HDC EGO H2 侧面" style={{display: 'block', width: '100%'}} /></div>
-    <div className="col col--6"><img src={`${IMG}/hdc_ego_h2_front.jpg`} alt="HDC EGO H2 正面" style={{display: 'block', width: '100%'}} /></div>
+  <div style={{display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: '24px 96px', maxWidth: 760, margin: '0 auto'}}>
+    <div style={{flex: '1 1 260px', maxWidth: 320}}><img src={`${IMG}/hdc_ego_h2_hero.jpg`} alt="HDC EGO H2 侧面" style={{display: 'block', width: '100%'}} /></div>
+    <div style={{flex: '1 1 260px', maxWidth: 320}}><img src={`${IMG}/hdc_ego_h2_front.jpg`} alt="HDC EGO H2 正面" style={{display: 'block', width: '100%'}} /></div>
   </div>
 </div>
 

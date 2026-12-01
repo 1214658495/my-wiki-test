@@ -128,6 +128,19 @@ const sidebars = {
       }
     ]
   },
+  {
+    "type": "category",
+    "label": "便携式机器人数采套件",
+    "collapsed": true,
+    "collapsible": true,
+    "items": [
+      "6_5_Portable_Robot_Data_Collection_Kit/User_Manual"
+    ],
+    "link": {
+      "type": "doc",
+      "id": "6_5_Portable_Robot_Data_Collection_Kit/Overview"
+    }
+  },
   "1_0_Camera",
   {
     "type": "category",
