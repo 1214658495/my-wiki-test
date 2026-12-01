@@ -158,6 +158,7 @@ yarn typesense-docsearch-scraper
 - 首页链接统一走组件内的 locale-aware helper 处理中文前缀, **不要在中文分支手写一套独立路由**
 - **中文术语**: Rolling Shutter 译为「卷帘曝光」, Global Shutter 译为「全局曝光」, 中文文档一律不用「快门」(含「卷帘快门 / 滚动快门 / 全局快门」); 表格行名用「曝光」或「曝光方式」. `scripts/translate-sync.js` 的翻译提示词已写入此约束
 - **中文术语**: Camera 译为「摄像头」, 不用「相机」, 也不加「模组」(如「双目摄像头」而非「双目相机模组」); 仅固定术语保留「相机」: 事件相机, 深度相机, 相机标定, 相机内参 / 外参, 相机与 IMU 联合标定. 全站已统一
+- **EGO 写法**: 对外文档中作为方案或产品名的 EGO 一律大写（如 `EGO Data Collection Solution`、HDC EGO H4 / H2）。URL、目录名、OSS 路径、文件名（如 `Ego-Foxglove-Layout.json`、`Ego-6/`）、设备热点名（如 `EgoH4-AP-XXXX`）、英文单词 egocentric 和品牌名 EgoSense 保持原样
 - 中文内部链接使用 `/zh-Hans/docs/...`, **不要写 `.md` 后缀**; 硬编码 `/docs/...` 会跳回英文站点
 - 导航项 `Wiki AI` / `Product Resources` 使用 `^/(zh-Hans/)?...` 形式的 `activeBaseRegex`, 修改 navbar 时保留中英文路径激活行为
 

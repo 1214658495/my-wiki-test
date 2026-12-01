@@ -96,7 +96,7 @@ const sidebars = {
   },
   {
     "type": "category",
-    "label": "Ego Data Collection Solution",
+    "label": "EGO Data Collection Solution",
     "collapsed": true,
     "collapsible": true,
     "items": [

@@ -183,9 +183,9 @@
     "message": "sgMIX",
     "description": "The label for category sgMIX in sidebar tutorialSidebar"
   },
-  "sidebar.tutorialSidebar.category.Ego Data Collection Solution": {
+  "sidebar.tutorialSidebar.category.EGO Data Collection Solution": {
     "message": "第一人称数采方案",
-    "description": "The label for category Ego Data Collection Solution in sidebar tutorialSidebar"
+    "description": "The label for category EGO Data Collection Solution in sidebar tutorialSidebar"
   },
   "sidebar.tutorialSidebar.category.EgoSense H6": {
     "message": "EgoSense H6",
