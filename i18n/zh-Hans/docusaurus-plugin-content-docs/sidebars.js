@@ -102,32 +102,29 @@ const sidebars = {
     "items": [
       {
         "type": "category",
-        "label": "EgoSense H6",
+        "label": "HDC EGO H4",
         "collapsed": true,
         "collapsible": true,
         "items": [
-          "6_3_Data_Collection_Device/EgoSense-H6/User_Manual",
-          "6_3_Data_Collection_Device/EgoSense-H6/FAQ"
+          "6_3_Data_Collection_Device/HDC-EGO-H4/User_Manual"
         ],
         "link": {
           "type": "doc",
-          "id": "6_3_Data_Collection_Device/EgoSense-H6/EgoSense-H6"
+          "id": "6_3_Data_Collection_Device/HDC-EGO-H4/HDC-EGO-H4"
         }
       },
       {
-        "type": "doc",
-        "id": "6_3_Data_Collection_Device/Ego-Stereo-Camera/Ego-Stereo-Camera",
-        "label": "Ego 定制双目摄像头"
-      },
-      {
-        "type": "doc",
-        "id": "6_3_Data_Collection_Device/Ego-Mono-Camera/Ego-Mono-Camera",
-        "label": "Ego 定制单目摄像头"
-      },
-      {
-        "type": "doc",
-        "id": "6_3_Data_Collection_Device/UMI-Camera/UMI-Camera",
-        "label": "UMI 定制摄像头"
+        "type": "category",
+        "label": "HDC EGO H2",
+        "collapsed": true,
+        "collapsible": true,
+        "items": [
+          "6_3_Data_Collection_Device/HDC-EGO-H2/User_Manual"
+        ],
+        "link": {
+          "type": "doc",
+          "id": "6_3_Data_Collection_Device/HDC-EGO-H2/HDC-EGO-H2"
+        }
       }
     ]
   },

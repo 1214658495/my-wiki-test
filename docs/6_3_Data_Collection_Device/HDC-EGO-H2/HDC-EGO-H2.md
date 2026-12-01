@@ -1,0 +1,165 @@
+---
+sidebar_position: 2
+sidebar_label: HDC EGO H2
+title: HDC EGO H2 Head-Mounted 2-Camera Data Collection Device
+description: "HDC EGO H2 cap-style egocentric data collection device: two color global shutter cameras, 160° field of view, 200 Hz IMU and synchronized recording, only 220 g"
+keywords: [HDC EGO H2, HDC EGO, head-mounted, cap, two-camera, egocentric, first-person, data collection, embodied AI, synchronization, MCAP, IMU]
+---
+
+export const IMG = 'https://sgword-service.oss-cn-heyuan.aliyuncs.com/wiki-images/6_3_Data_Collection_Device/HDC-EGO/img';
+export const SRC = 'https://sgword-service.oss-cn-heyuan.aliyuncs.com/wiki-images/6_3_Data_Collection_Device/HDC-EGO/source';
+export const EGO = 'https://sgword-service.oss-cn-heyuan.aliyuncs.com/wiki-images/6_3_Data_Collection_Device/Ego-6/source';
+
+export const Stat = ({value, label}) => (
+  <div style={{flex: '1 1 140px', padding: '14px 12px', border: '1px solid var(--ifm-color-emphasis-300)', borderRadius: 8, textAlign: 'center'}}>
+    <div style={{fontSize: '1.6rem', fontWeight: 700, color: 'var(--ifm-color-primary)', lineHeight: 1.2}}>{value}</div>
+    <div style={{fontSize: '0.85rem', color: 'var(--ifm-color-emphasis-700)', marginTop: 4}}>{label}</div>
+  </div>
+);
+
+# HDC EGO H2 Head-Mounted 2-Camera Data Collection Device
+
+<div style={{background: '#fff', borderRadius: 8, padding: 12}}>
+  <div className="row" style={{maxWidth: 640, margin: '0 auto', alignItems: 'center'}}>
+    <div className="col col--6"><img src={`${IMG}/hdc_ego_h2_hero.jpg`} alt="HDC EGO H2 side view" style={{display: 'block', width: '100%'}} /></div>
+    <div className="col col--6"><img src={`${IMG}/hdc_ego_h2_front.jpg`} alt="HDC EGO H2 front view" style={{display: 'block', width: '100%'}} /></div>
+  </div>
+</div>
+
+**As light as a cap — collect first-person data all day long.**
+
+HDC EGO H2 is a cap-style, two-camera egocentric data collection device developed by SENSING. Weighing only 220 g, it can be worn for long sessions without fatigue. A front stereo pair of color global shutter cameras under the brim, tilted 30° downward, forms a 160° ultra-wide view and record what the wearer sees, together with head pose from the IMU and sound from the microphone. Data is recorded offline to the Micro SD card in the device, ready for 3D reconstruction, data annotation and spatial perception.
+
+<div style={{display: 'flex', flexWrap: 'wrap', gap: 12, margin: '20px 0'}}>
+  <Stat value="2" label="Global shutter cameras" />
+  <Stat value="160°" label="Ultra-wide view" />
+  <Stat value="220 g" label="Device weight" />
+  <Stat value="< 1 ms" label="Camera sync" />
+  <Stat value="200 Hz" label="IMU sampling rate" />
+  <Stat value="< 5 W" label="Typical power" />
+</div>
+
+## Why Egocentric Data Collection
+
+| Approach | Limitation |
+|-|-|
+| Fixed cameras / motion capture studio | Hand details are hard to see, and the setting is far from real environments |
+| Robot teleoperation | High hardware cost and low output per operator |
+| Simulation | Sim-to-real gap |
+| **HDC EGO H2** | **Records exactly what the wearer sees, looks and feels like an ordinary cap, and scales out with many devices in parallel** |
+
+## What's in a Recording
+
+Each recording is saved as an `.mcap` file containing:
+
+| Data | Details |
+|-|-|
+| **Two image streams** | 1600 × 1200 @ 30 fps, color, global shutter with no rolling-shutter distortion in motion; H.265 encoded |
+| **IMU** | 6-axis, 200 Hz, for head pose |
+| **Audio** | Microphone audio, for voice commands and ambient sound analysis |
+| **Timestamps** | Every image frame and every IMU sample is timestamped |
+| **Camera intrinsics** | Stored in the EEPROM of each camera |
+
+## Synchronization Accuracy
+
+The cameras support external trigger synchronization, keeping the offset between the two streams **below 1 ms**.
+
+We verify synchronization by filming an LED timing panel (the next LED lights up every 1 ms) and comparing the two camera streams frame by frame in Foxglove Studio. In the same frame, both cameras capture exactly the same lit LED position, so the exposure timing difference is below the 1 ms resolution of the panel.
+
+<video src={`${EGO}/%E7%9B%B8%E6%9C%BA%E5%90%8C%E6%AD%A5%E7%B2%BE%E5%BA%A6-%E7%A7%91%E5%AD%A6%E7%9A%84%E8%A7%86%E9%A2%91%E8%AF%81%E6%98%8E.mp4`} controls muted playsInline preload="metadata" style={{width: '100%', borderRadius: 8, marginBottom: 16}} />
+
+## Device Overview
+
+<div style={{background: '#fff', borderRadius: 8, padding: 12, marginBottom: 16}}>
+  <img src={`${IMG}/hdc_ego_h2_parts_en.png`} alt="HDC EGO H2 parts" style={{display: 'block', width: '100%'}} />
+</div>
+
+| Part | Description |
+|-|-|
+| **Two cameras** | Front stereo pair under the brim, tilted 30° downward; FOV H160° × V120° |
+| **Capture button** | Under the brim. Starts / stops recording, with a voice prompt |
+| **Type-C port** | Power input from a power bank |
+| **TF card slot** | Micro SD card for recordings (32 GB) |
+
+## From Collection to Training
+
+| Step | What happens |
+|-|-|
+| **1. Collect** | Power the device from a power bank, put on the cap and press the capture button to start / stop recording, with voice prompts; data is written straight to the Micro SD card |
+| **2. Check on site** | When needed, connect a Windows PC to the device's Wi-Fi hotspot and use the DAQTool host software to preview both streams live, enter session information and check device status |
+| **3. Retrieve data** | Remove the Micro SD card and copy the recordings |
+| **4. Review** | Open the `.mcap` file in Foxglove Studio to inspect images and IMU data frame by frame |
+| **5. Feed into training** | MCAP is the default storage format of ROS 2 rosbag2 and has official C++ / Python SDKs, so it plugs directly into your own data pipeline |
+
+For step-by-step instructions, see the [HDC EGO H2 User Manual](/docs/6_3_Data_Collection_Device/HDC-EGO-H2/User_Manual).
+
+## Applications
+
+| Application | What is captured |
+|-|-|
+| **Embodied AI / VLA training** | First-person views and head pose of real manipulation tasks, for imitation learning and world models |
+| **3D reconstruction and spatial perception** | Synchronized wide-angle images with IMU data |
+| **Data annotation** | Hand-object interaction footage from the wearer's viewpoint |
+| **Large-scale collection** | Lightweight, low-cost collection by many operators across many sites |
+
+## H2 or H4?
+
+| | **HDC EGO H2** | [HDC EGO H4](/docs/6_3_Data_Collection_Device/HDC-EGO-H4) |
+|-|-|-|
+| Form factor | Cap | Headband |
+| Cameras | 2 (front stereo, 30° downward tilt) | 4 (front stereo + 1 per side) |
+| Horizontal coverage | 160° | 270° |
+| IMU | 6-axis, 200 Hz | 6-axis, 400 Hz |
+| Weight | 220 g | 350 g |
+| Storage | 32 GB Micro SD | 128 GB Micro SD |
+| Power | Power bank via Type-C | Power bank via Type-C |
+| Best for | Lightweight, all-day wear | Wide coverage, including both hands and the sides |
+
+## Technical Specifications
+
+<details>
+<summary>Show full technical specifications</summary>
+
+| Category | Item | Value |
+|-|-|-|
+| **Physical** | Dimensions | 260 × 190 × 130 mm |
+| | Weight | 220 g |
+| | Cooling | Passive |
+| **Cameras** | Count | 2 color cameras (front stereo pair, 30° downward tilt) |
+| | Shutter | Global shutter |
+| | Resolution / frame rate | 1600 × 1200 @ 30 fps |
+| | Output format | RAW |
+| | FOV | H160° × V120° |
+| | Synchronization | External trigger sync, < 1 ms |
+| | Intrinsics storage | Camera EEPROM |
+| **Other sensors** | IMU | 6-axis, 200 Hz |
+| | Audio | Microphone |
+| **Storage and recording** | Storage | Micro SD, 32 GB, write speed > 20 MB/s |
+| | Recording format | `.mcap` (H.265) |
+| **Connectivity** | Wired | USB Type-C ×1 |
+| | Wireless | Wi-Fi 6 (AP and STA modes), Bluetooth 5.4 |
+| **Power** | Power supply | Power bank via Type-C (22.5 W or higher) |
+| | Typical power consumption | < 5 W |
+| **Environment** | Operating temperature | 0 ~ 60 ℃ |
+| **Controls** | Capture button | Start / stop recording, with voice prompts |
+| **Software** | DAQTool (Windows) | Live preview, recording control, session information, device status |
+| | Foxglove Studio | Play back and inspect `.mcap` files |
+
+</details>
+
+## Downloads
+
+| File | Description |
+|-|-|
+| <a href={`${SRC}/HDC_EGO_H2_Spec_EN_V1.0.pdf`}>HDC_EGO_H2_Spec_EN_V1.0.pdf</a> | HDC EGO H2 spec sheet |
+
+## Contact Us
+
+:::note Contact information
+- **Sales**: [Sales@sensing-world.com](mailto:Sales@sensing-world.com)
+- **Technical support**: [support@sensing-world.com](mailto:support@sensing-world.com)
+- **Phone**: +86-755-28990915
+- **Website**: [www.sensing-world.com](https://sensing-world.com/)
+
+**Business hours**: Monday - Friday, 9:00 AM - 6:00 PM (GMT+8)
+:::

@@ -176,7 +176,7 @@ yarn typesense-docsearch-scraper
 - **不要删除**英文文档, 中文翻译或图片资源
 - 自然语言里的入口不会自动消失: 下架时用 `rg` 搜产品名, 手工清理总览页, 首页卡片, 导航和其他文档里的链接, 否则构建会报 broken link
 - 恢复: 删掉 `hidden` 或设为 `false` → `node generate-sidebar.js` → 翻译 dry-run → 完整构建
-- 当前已下架: `5_1_sDepth`
+- 当前已下架: `5_1_sDepth`；`6_3_Data_Collection_Device` 下的 `EgoSense-H6`、`Ego-Stereo-Camera`、`Ego-Mono-Camera`、`UMI-Camera`（2026-12-01，由 HDC EGO H4 / H2 取代）
 
 ### Robotics 文档
 
@@ -193,7 +193,7 @@ yarn typesense-docsearch-scraper
 - 双目目录: `S36.md`, `S56.md`
 - 单目目录 `docs/6_1_Camera/Monocular_Camera/`: `M3A.md`, `SHF3L.md`, `SHW3G_SHF3G.md`, `SHW3H.md`, `SHW5G_SHF5G.md`
 - 中英文单目目录必须同构; 改英文目录时同步检查 `i18n/zh-Hans/docusaurus-plugin-content-docs/current/6_1_Camera/Monocular_Camera/`
-- `docs/6_3_Data_Collection_Device/` 及中文镜像覆盖 EgoSense H6（产品页、用户手册、FAQ）、Ego Mono Camera、Ego Stereo Camera 和 UMI Camera；这部分也是 Robotics 的维护范围
+- `docs/6_3_Data_Collection_Device/` 及中文镜像当前对外为 `HDC-EGO-H4/` 与 `HDC-EGO-H2/` 两个 linked category，各含产品页与独立的 `User_Manual.md`；规格以 `wiki_docs/HDC_EGO/产品文档审核-202612010007` 的 V1.0 规格书为准，H4 / H2 用户手册分别参考飞书《HDC EGO H4 采集设备 · 用户手册》与《HDC EGO H2 Capture Device · User Manual》（后者附 EGO APP 使用说明书 PDF）。图片、规格书和上位机录屏放 OSS `6_3_Data_Collection_Device/HDC-EGO/img|source`，同步精度视频、EGOTool 安装包和 Foxglove 布局文件沿用 `Ego-6/source`。旧的 EgoSense H6 及 Ego / UMI 定制摄像头已下架但保留文件。这部分也是 Robotics 的维护范围
 - Robotics 改动常同时牵涉 overview / 产品页 / 方案页 / 侧边栏. 改完至少检查中英文的 `6_0_Robotics`, `6_1_Camera`, `6_2_Vision_Solution`
 
 ### Windows 环境

@@ -238,31 +238,39 @@ The Astra S56x series includes S56 and S56C. S56 is a legacy 130° HFOV model be
 
 <div className="camera-grid">
 
-### <span style={{color: 'var(--ifm-color-primary)'}}>EgoSense H6 — Head-Mounted 6-Camera Data Collection Device</span>
+### <span style={{color: 'var(--ifm-color-primary)'}}>HDC EGO H4 — Head-Mounted 4-Camera Data Collection Device</span>
 
-**EgoSense H6** is SENSING's head-mounted, six-camera egocentric data collection device. It records first-person images, IMU and audio in sync, offline to an SD card.
+**HDC EGO H4** is SENSING's head-mounted, four-camera egocentric data collection device. It records first-person images, IMU and audio in sync, offline to an SD card.
 
 | Technical Specification | Performance |
 |------------------------|-------------|
-| **Cameras** | 6 (front stereo pair + 2 mono cameras per side), 1600 × 1300 |
+| **Cameras** | 4 (front stereo pair + 1 per side), 1600 × 1200 @ 30 fps |
 | **Shutter** | Global Shutter |
-| **Combined FOV** | 270° |
-| **Frame Rate** | 30 fps (60 fps optional) |
+| **Horizontal Coverage** | 270° |
+| **Sync** | < 1 ms |
+| **IMU** | 6-axis, 400 Hz |
+| **Storage / Format** | 128 GB Micro SD / `.mcap` (H.265) |
+| **Weight** | 350 g |
+
+See the [HDC EGO H4 product page](/docs/6_3_Data_Collection_Device/HDC-EGO-H4) and the [HDC EGO H4 User Manual](/docs/6_3_Data_Collection_Device/HDC-EGO-H4/User_Manual).
+
+### <span style={{color: 'var(--ifm-color-primary)'}}>HDC EGO H2 — Cap-Style 2-Camera Data Collection Device</span>
+
+**HDC EGO H2** packs two global shutter cameras into a 220 g cap for lightweight, all-day egocentric data collection.
+
+| Technical Specification | Performance |
+|------------------------|-------------|
+| **Cameras** | 2, 1600 × 1200 @ 30 fps |
+| **Shutter** | Global Shutter |
+| **FOV** | H160° × V120° |
+| **Sync** | < 1 ms |
 | **IMU** | 6-axis, 200 Hz |
-| **Storage / Format** | 256 GB Micro SD / `.mcap` (H.265) |
-| **Battery Runtime** | About 3 hours |
+| **Storage / Format** | 32 GB Micro SD / `.mcap` (H.265) |
+| **Weight / Power** | 220 g / power bank via Type-C |
 
-**Primary Applications:** Embodied AI data collection, humanoid robot training, multi-modal perception research, behavior analysis.
+**Primary Applications:** Embodied AI data collection, 3D reconstruction, data annotation, spatial perception.
 
-See the [EgoSense H6 product page](/docs/6_3_Data_Collection_Device/EgoSense-H6).
-
-### <span style={{color: 'var(--ifm-color-primary)'}}>Custom Cameras for Ego and UMI Devices</span>
-
-| Category | Sensor options | Typical use |
-|-|-|-|
-| [Ego Custom Stereo Camera](/docs/6_3_Data_Collection_Device/Ego-Stereo-Camera) | ISX031 / AR0234 / OG02B10, 60 mm baseline, built-in IMU | Front stereo pair of multi-camera Ego headsets |
-| [Ego Custom Mono Camera](/docs/6_3_Data_Collection_Device/Ego-Mono-Camera) | ISX031 / AR0234 / OG02B10 / OV9281 | Side cameras of multi-camera Ego headsets |
-| [UMI Custom Camera](/docs/6_3_Data_Collection_Device/UMI-Camera) | ISX031 / AR0145 / AR0234 | UMI grippers and wrist units |
+See the [HDC EGO H2 product page](/docs/6_3_Data_Collection_Device/HDC-EGO-H2) and the [HDC EGO H2 User Manual](/docs/6_3_Data_Collection_Device/HDC-EGO-H2/User_Manual).
 
 </div>
 

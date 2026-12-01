@@ -238,31 +238,39 @@ Astra S56x 系列包含 S56 和 S56C。S56 是正在逐步停止销售的 130° 
 
 <div className="camera-grid">
 
-### <span style={{color: 'var(--ifm-color-primary)'}}>EgoSense H6 — 头戴式六目数采设备</span>
+### <span style={{color: 'var(--ifm-color-primary)'}}>HDC EGO H4 — 头戴式四目数采设备</span>
 
-**EgoSense H6** 是森云智能自研的头戴式六目第一人称（Egocentric）数据采集设备，同步采集第一视角图像、IMU 与音频，数据脱机录制到 SD 卡。
+**HDC EGO H4** 是森云智能自研的头戴式四目第一人称（Egocentric）数据采集设备，同步采集第一视角图像、IMU 与音频，数据脱机录制到 SD 卡。
 
 | 技术规格 | 参数 |
 |------------------------|-------------|
-| **摄像头** | 6 路（前置双目 + 左右侧各 2 路单目），1600 × 1300 |
+| **摄像头** | 4 路（前置双目 + 左右侧各 1 路），1600 × 1200 @ 30 fps |
 | **曝光** | 全局曝光 |
-| **组合视场角** | 270° |
-| **帧率** | 30 fps（60 fps 可选） |
+| **水平覆盖** | 270° |
+| **同步** | < 1 ms |
+| **IMU** | 六轴，400 Hz |
+| **存储 / 格式** | 128 GB Micro SD / `.mcap`（H.265） |
+| **重量** | 350 g |
+
+详见 [HDC EGO H4 产品介绍](/zh-Hans/docs/6_3_Data_Collection_Device/HDC-EGO-H4) 与 [HDC EGO H4 使用说明](/zh-Hans/docs/6_3_Data_Collection_Device/HDC-EGO-H4/User_Manual)。
+
+### <span style={{color: 'var(--ifm-color-primary)'}}>HDC EGO H2 — 帽式双目数采设备</span>
+
+**HDC EGO H2** 把 2 路全局曝光摄像头装进一顶 220 g 的帽子，适合轻量化、长时间的第一人称数据采集。
+
+| 技术规格 | 参数 |
+|------------------------|-------------|
+| **摄像头** | 2 路，1600 × 1200 @ 30 fps |
+| **曝光** | 全局曝光 |
+| **视场角** | H160° × V120° |
+| **同步** | < 1 ms |
 | **IMU** | 六轴，200 Hz |
-| **存储 / 格式** | 256 GB Micro SD / `.mcap`（H.265） |
-| **续航** | 约 3 小时 |
+| **存储 / 格式** | 32 GB Micro SD / `.mcap`（H.265） |
+| **重量 / 供电** | 220 g / Type-C 接充电宝 |
 
-**主要应用：** 具身智能数据采集、人形机器人训练、多模态感知研究、行为分析。
+**主要应用：** 具身智能数据采集、三维重建、数据标注、空间感知。
 
-详见 [EgoSense H6 产品介绍](/zh-Hans/docs/6_3_Data_Collection_Device/EgoSense-H6)。
-
-### <span style={{color: 'var(--ifm-color-primary)'}}>Ego 与 UMI 定制摄像头</span>
-
-| 类别 | 可选 Sensor | 典型用途 |
-|-|-|-|
-| [Ego 视角定制化双目摄像头](/zh-Hans/docs/6_3_Data_Collection_Device/Ego-Stereo-Camera) | ISX031 / AR0234 / OG02B10，60 mm 基线，内置 IMU | 多目 Ego 头戴设备的前置双目 |
-| [Ego 视角定制化单目摄像头](/zh-Hans/docs/6_3_Data_Collection_Device/Ego-Mono-Camera) | ISX031 / AR0234 / OG02B10 / OV9281 | 多目 Ego 头戴设备的侧向摄像头 |
-| [UMI 定制化摄像头](/zh-Hans/docs/6_3_Data_Collection_Device/UMI-Camera) | ISX031 / AR0145 / AR0234 | UMI 夹爪与手环设备 |
+详见 [HDC EGO H2 产品介绍](/zh-Hans/docs/6_3_Data_Collection_Device/HDC-EGO-H2) 与 [HDC EGO H2 使用说明](/zh-Hans/docs/6_3_Data_Collection_Device/HDC-EGO-H2/User_Manual)。
 
 </div>
 
