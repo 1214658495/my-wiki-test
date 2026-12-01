@@ -7,13 +7,14 @@ title: VisionCore SDK
 
 ## Overview
 
-VisionCore SDK brings together the core software components used to build SENSING camera applications on NVIDIA Jetson platforms. Its currently available module is **sgMIX**, a camera control, acquisition, calibration, ISP tuning, firmware, and sensor utility SDK for GMSL camera systems.
+VisionCore SDK brings together the core software components used to build SENSING camera applications on NVIDIA Jetson platforms. It currently provides two modules: **sgMIX**, a camera control, acquisition, calibration, ISP tuning, firmware, and sensor utility SDK for GMSL camera systems, and **sDepth**, an AI stereo depth SDK that outputs real-time depth and disparity from SENSING stereo cameras.
 
 ## SDK Modules
 
 | Module | Main Role | Typical Use |
 |--------|-----------|-------------|
 | [sgMIX](/docs/5_2_sgMIX/sgMIX) | Camera control and integration SDK | Configure GMSL cameras, capture frames, tune ISP parameters, read calibration data, and access camera utilities |
+| [sDepth](/docs/5_1_sDepth/sDepth) | AI stereo depth SDK | Generate real-time depth and disparity maps from S56C / S36 stereo cameras on Jetson AGX Thor |
 
 ## Capability Summary
 
@@ -34,6 +35,19 @@ Key capabilities include:
 - Frame capture, timestamp reading, sensor data frame access, and EBD data reading for supported cameras
 
 sgMIX can be used through the GUI workflow or directly through the C++ API, depending on whether the application needs interactive setup or programmatic integration.
+
+### sDepth
+
+sDepth runs a neural network stereo depth model on NVIDIA Jetson AGX Thor and outputs depth and disparity in real time. It delivers better accuracy than traditional stereo matching in texture-poor regions and low-light environments.
+
+Key capabilities include:
+
+- One SDK for S56C and S36 stereo GMSL2 cameras, switched with `--camera`
+- SIPL, V4L2, and Argus capture backends with automatic detection
+- Stereo frame pairing based on hardware timestamps, and fisheye / pinhole rectification
+- 30fps real-time inference on Jetson AGX Thor (JetPack 7.2)
+- Real-time depth preview with multiple color mappings and per-point depth readout
+- C API (`sdepth_api.h`) for integrating depth inference into your own application
 
 ## Typical Workflow
 
@@ -58,7 +72,7 @@ sgMIX can be used through the GUI workflow or directly through the C++ API, depe
 |------|---------|
 | Edge platforms | NVIDIA Jetson AGX Orin, NVIDIA Jetson AGX Thor |
 | Camera systems | GMSL camera systems supported by the corresponding SDK and driver package |
-| Depth camera examples | S36 stereo camera depth workflows |
+| Depth workflows | sDepth on Jetson AGX Thor with S56C / S36 stereo cameras |
 | Sensor examples | S56 / S56C IMU data acquisition workflows |
 | Build environment | CMake, build-essential, v4l-utils, NVIDIA JetPack |
 
@@ -72,7 +86,9 @@ sgMIX can be used through the GUI workflow or directly through the C++ API, depe
 | Tune ISP parameters | sgMIX |
 | Perform OTA firmware upgrade | sgMIX |
 | Acquire IMU data from S56 / S56C | sgMIX |
+| Generate real-time depth or disparity maps from a stereo camera | sDepth |
 
 ## Documentation Entry Points
 
 - [sgMIX Quick Start](/docs/5_2_sgMIX/sgMIX): GUI operation guide, camera setup flow, ISP control, OTA, authorization, and API reference.
+- [sDepth Quick Start](/docs/5_1_sDepth/sDepth): Supported cameras, performance, environment requirements, quick start, parameters, and API reference.

@@ -49,8 +49,8 @@ const PAGE_CONTENT = {
         title: 'VisionCore SDK',
         path: '/docs/5_0_Vision_Core_SDK',
         summary:
-          'sgMIX documentation for camera control, acquisition, calibration, ISP tuning, firmware, and sensor utilities.',
-        tags: ['sgMIX', 'Calibration and ISP'],
+          'sgMIX for camera control, acquisition, calibration, ISP tuning, and firmware, plus sDepth for AI stereo depth.',
+        tags: ['sgMIX', 'sDepth', 'Calibration and ISP'],
       },
       {
         title: 'Product Resources',
@@ -106,8 +106,8 @@ const PAGE_CONTENT = {
         title: 'VisionCore SDK',
         path: '/docs/5_0_Vision_Core_SDK',
         summary:
-          'sgMIX 文档，覆盖相机控制、图像采集、标定、ISP 调试、固件与传感器工具。',
-        tags: ['sgMIX', '标定与 ISP'],
+          'sgMIX 覆盖摄像头控制、图像采集、标定、ISP 调试与固件，sDepth 提供 AI 双目深度能力。',
+        tags: ['sgMIX', 'sDepth', '标定与 ISP'],
       },
       {
         title: '下载与资源',

@@ -157,7 +157,7 @@ yarn typesense-docsearch-scraper
 - 首页稳定入口: `/docs/6_0_Robotics`, `/docs/1_0_Camera`, `/docs/intro`, `/docs/3_0_Data_collection_and_Playback`, `/docs/5_0_Vision_Core_SDK`, `/docs/4_0_Resources`, `/docs/ai`
 - 首页链接统一走组件内的 locale-aware helper 处理中文前缀, **不要在中文分支手写一套独立路由**
 - **中文术语**: Rolling Shutter 译为「卷帘曝光」, Global Shutter 译为「全局曝光」, 中文文档一律不用「快门」(含「卷帘快门 / 滚动快门 / 全局快门」); 表格行名用「曝光」或「曝光方式」. `scripts/translate-sync.js` 的翻译提示词已写入此约束
-- **中文术语**: Camera 译为「摄像头」, 不用「相机」, 也不加「模组」(如「双目摄像头」而非「双目相机模组」); 仅固定术语保留「相机」: 事件相机, 深度相机, 相机标定, 相机内参 / 外参, 相机与 IMU 联合标定. 全站(除已下架的 5_1 sDepth)已统一
+- **中文术语**: Camera 译为「摄像头」, 不用「相机」, 也不加「模组」(如「双目摄像头」而非「双目相机模组」); 仅固定术语保留「相机」: 事件相机, 深度相机, 相机标定, 相机内参 / 外参, 相机与 IMU 联合标定. 全站已统一
 - 中文内部链接使用 `/zh-Hans/docs/...`, **不要写 `.md` 后缀**; 硬编码 `/docs/...` 会跳回英文站点
 - 导航项 `Wiki AI` / `Product Resources` 使用 `^/(zh-Hans/)?...` 形式的 `activeBaseRegex`, 修改 navbar 时保留中英文路径激活行为
 
@@ -176,7 +176,8 @@ yarn typesense-docsearch-scraper
 - **不要删除**英文文档, 中文翻译或图片资源
 - 自然语言里的入口不会自动消失: 下架时用 `rg` 搜产品名, 手工清理总览页, 首页卡片, 导航和其他文档里的链接, 否则构建会报 broken link
 - 恢复: 删掉 `hidden` 或设为 `false` → `node generate-sidebar.js` → 翻译 dry-run → 完整构建
-- 当前已下架: `5_1_sDepth`；`6_3_Data_Collection_Device` 下的 `EgoSense-H6`、`Ego-Stereo-Camera`、`Ego-Mono-Camera`、`UMI-Camera`（2026-12-01，由 HDC EGO H4 / H2 取代）
+- sDepth（`5_1_sDepth`）2026-12-01 重新上架：内容以 GitHub `SENSING-Technology/sDepth` 的 `readme.txt` / `readme_en.txt` 和飞书《sDepth介绍》为准，仅支持 Jetson AGX Thor（JetPack 7.2）+ S56C / S36（README 虽支持 S56，按用户 2026-12-01 要求页面不写 S56）；效果图与演示视频在 OSS `wiki-images/5_1_sDepth/sDepth/img|source`。页面写「已验证摄像头」并注明新一代 S56D / S56Y / S36A 适配验证中（用户 2026-12-01 确认）；Wiki 只保留介绍、性能、环境要求和压缩版快速开始，完整参数、标定、二次开发和 FAQ 链接到 GitHub `readme.txt` / `readme_en.txt`，不在 Wiki 重复抄写。产品名统一写 `sDepth`（不用 README 中的 `SDepth++`），小写的 `libsdepth.so`、`sdepth_api.h`、`sdepth_calib_convert` 是真实文件名，保持原样
+- 当前已下架: `6_3_Data_Collection_Device` 下的 `EgoSense-H6`、`Ego-Stereo-Camera`、`Ego-Mono-Camera`、`UMI-Camera`（2026-12-01，由 HDC EGO H4 / H2 取代）
 
 ### Robotics 文档
 
@@ -269,7 +270,7 @@ yarn typesense-docsearch-scraper
 - `node --check`：`generate-sidebar.js`、`scripts/translate-sync.js`、`scripts/product-visibility.cjs`、`src/pages/index.js` 均通过。
 - `npm.cmd run build` 退出码 0，中英文产物均成功。残余警告为 `ws` 两项可选依赖缺失、Browserslist 数据过期，并提示 Docusaurus 可升级；未进行依赖升级。
 - `docs/` 有 116 份 Markdown/MDX、76 份分类 JSON；中文镜像有 117 份文档、77 份分类 JSON。数量含隐藏目录，数量差异需按路径复核，不能推断缺译。
-- 当前隐藏产品为 `5_1_sDepth`。已扫描 Git 跟踪的 JS/CJS/JSON/Markdown/YAML 文件，未发现 D 盘绝对路径引用。
+- 当时隐藏产品为 `5_1_sDepth`（2026-12-01 已按 GitHub `SENSING-Technology/sDepth` README 与飞书介绍更新并重新上架）。已扫描 Git 跟踪的 JS/CJS/JSON/Markdown/YAML 文件，未发现 D 盘绝对路径引用。
 - 本轮未运行 serve/浏览器交互，未验证 OSS、下载登记、邮件、Coze、Typesense、线上域名和部署状态。静态 Pages 构建不部署 `api/`，后端线上版本需单独确认。
 
 ### 已发现的维护点（代码静态分析，尚未修复）

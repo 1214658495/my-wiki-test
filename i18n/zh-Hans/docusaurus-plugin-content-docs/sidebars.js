@@ -740,6 +740,15 @@ const sidebars = {
       "5_2_sgMIX/sgMIX"
     ]
   },
+  {
+    "type": "category",
+    "label": "sDepth",
+    "collapsed": true,
+    "collapsible": true,
+    "items": [
+      "5_1_sDepth/sDepth"
+    ]
+  },
   "4_0_Resources"
 ]
 };

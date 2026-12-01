@@ -7,13 +7,14 @@ title: 视觉核心SDK
 
 ## 概述
 
-VisionCore SDK 汇集了在 NVIDIA Jetson 平台上构建 SENSING 摄像头应用所需的核心软件能力。目前提供 **sgMIX** 模块，覆盖 GMSL 摄像头系统的摄像头控制、采集、标定、ISP 调节、固件和传感器工具。
+VisionCore SDK 汇集了在 NVIDIA Jetson 平台上构建 SENSING 摄像头应用所需的核心软件能力。目前提供两个模块：**sgMIX** 覆盖 GMSL 摄像头系统的摄像头控制、采集、标定、ISP 调节、固件和传感器工具；**sDepth** 为 AI 双目深度 SDK，基于 SENSING 双目摄像头实时输出深度和视差结果。
 
 ## SDK 模块
 
 | 模块 | 主要定位 | 典型用途 |
 |------|----------|----------|
 | [sgMIX](/zh-Hans/docs/5_2_sgMIX/sgMIX) | 摄像头控制与集成 SDK | 配置 GMSL 摄像头、采集图像、调节 ISP、读取标定参数并访问摄像头工具能力 |
+| [sDepth](/zh-Hans/docs/5_1_sDepth/sDepth) | AI 双目深度 SDK | 在 Jetson AGX Thor 上基于 S56C / S36 双目摄像头实时生成深度图和视差图 |
 
 ## 能力概览
 
@@ -34,6 +35,19 @@ sgMIX 是面向 NVIDIA Jetson 平台的摄像头控制 SDK 和 GUI 工具集，�
 - 图像帧采集、时间戳读取、传感器数据帧访问，以及部分摄像头的 EBD 数据读取
 
 sgMIX 既可以通过 GUI 完成交互式配置，也可以通过 C++ API 集成到应用程序中。
+
+### sDepth
+
+sDepth 在 NVIDIA Jetson AGX Thor 上运行神经网络双目深度模型，实时输出深度和视差结果，在弱纹理区域和低光环境中的精度优于传统双目匹配方法。
+
+核心能力包括：
+
+- 一套 SDK 支持 S56C、S36 双目 GMSL2 摄像头，通过 `--camera` 切换
+- 支持 SIPL、V4L2、Argus 采集后端，并可自动识别
+- 基于硬件时间戳的双目帧配对，以及鱼眼 / 针孔立体校正
+- Jetson AGX Thor（JetPack 7.2）上 30fps 实时推理
+- 实时深度预览，支持多种颜色映射和单点深度读数
+- 提供 C 接口（`sdepth_api.h`），便于将深度推理集成到自有应用
 
 ## 典型流程
 
@@ -58,7 +72,7 @@ sgMIX 既可以通过 GUI 完成交互式配置，也可以通过 C++ API 集成
 |------|------|
 | 边缘平台 | NVIDIA Jetson AGX Orin、NVIDIA Jetson AGX Thor |
 | 摄像头系统 | 对应 SDK 和驱动包支持的 GMSL 摄像头系统 |
-| 深度相机示例 | S36 双目深度流程 |
+| 深度流程 | sDepth，Jetson AGX Thor 搭配 S56C / S36 双目摄像头 |
 | 传感器示例 | S56 / S56C IMU 数据采集流程 |
 | 构建环境 | CMake、build-essential、v4l-utils、NVIDIA JetPack |
 
@@ -72,7 +86,9 @@ sgMIX 既可以通过 GUI 完成交互式配置，也可以通过 C++ API 集成
 | 调节 ISP 参数 | sgMIX |
 | 执行 OTA 固件升级 | sgMIX |
 | 获取 S56 / S56C 的 IMU 数据 | sgMIX |
+| 基于双目摄像头实时生成深度图或视差图 | sDepth |
 
 ## 文档入口
 
 - [sgMIX 快速入门](/zh-Hans/docs/5_2_sgMIX/sgMIX)：GUI 操作说明、摄像头配置流程、ISP 控制、OTA、授权和 API 参考。
+- [sDepth 快速入门](/zh-Hans/docs/5_1_sDepth/sDepth)：支持的摄像头、性能、环境要求、快速开始、参数说明和 API 参考。

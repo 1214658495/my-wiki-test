@@ -7,168 +7,213 @@ title: Getting Started with sDepth
 
 ## Overview
 
-sDepth leverages cutting-edge neural networks to generate high-fidelity depth maps from stereo images, consistently delivering reliable depth estimation even in demanding conditions. Compared to traditional methods, sDepth achieves superior accuracy in texture-poor regions and low-light environments. These advantages make it ideal for autonomous robotics, Augmented Reality (AR), and large-scale 3D reconstruction applications where robust depth perception is critical.
+sDepth uses neural networks to generate high-fidelity depth maps from stereo images and keeps depth estimation reliable in demanding conditions. Compared with traditional stereo matching, sDepth delivers better accuracy in texture-poor regions and low-light environments, making it a good fit for autonomous robots, Augmented Reality (AR), and large-scale 3D reconstruction, where robust depth perception is critical.
 
-sDepth SDK provides a suite of AI-driven depth modes, enabling you to fine-tune depth sensing configurations to meet your specific application requirements. Each mode offers a unique trade-off between spatial fidelity, sensing range, and computational efficiency, allowing you to prioritize accuracy, extend range, improve processing speed, or achieve a tailored balance based on your operational needs.
+The sDepth SDK runs the sDepth stereo depth model on NVIDIA Jetson AGX Thor and drives SENSING stereo GMSL2 cameras to output depth and disparity in real time. It covers camera capture, stereo frame pairing, rectification, depth inference, and visualization, lowering the barrier to developing and integrating stereo depth applications.
 
-## Key Features
+| Item | Details |
+|------|---------|
+| Driver, SDK, and full guide | [SENSING-Technology/sDepth](https://github.com/SENSING-Technology/sDepth) on GitHub, see [readme_en.txt](https://github.com/SENSING-Technology/sDepth/blob/master/readme_en.txt) |
+| Edge platform | NVIDIA Jetson AGX Thor Developer Kit (TRD1_G2A interface board) |
+| Software environment | JetPack 7.2 / L4T R39.2, CUDA 13.2, TensorRT 10.16, OpenCV 4.8 |
+| Validated cameras | S56C and S36 stereo GMSL2 cameras (one SDK, switched with `--camera`) |
+| Capture backends | SIPL (recommended), V4L2, and Argus; `backend=auto` detects the installed driver package |
+| Model input | 640 × 480 after rectification, shared by all validated cameras |
 
-- **AI-Powered Depth Estimation**: Neural network-based depth estimation superior to traditional methods
-- **Robust Performance**: Reliable accuracy in texture-poor regions and low-light environments
-- **Flexible Modes**: Multiple depth modes with configurable trade-offs
-- **Wide Applications**: Autonomous robots, AR, 3D reconstruction
+## Validated Cameras
 
-## Supported Platforms
+| Camera | Output Format | Resolution @ Frame Rate | Data Path | Calibration Model |
+|--------|---------------|-------------------------|-----------|-------------------|
+| S56C | RAW10 | 2560 × 1984 @ 30fps | Hardware ISP → BGR | Fisheye (4 coefficients) |
+| S36 | YUV422 (UYVY) | 1920 × 1536 @ 30fps | ICP pass-through → BGR (built-in ISP/AE) | Pinhole rational (8 coefficients) |
 
-- NVIDIA Jetson AGX Orin
-- NVIDIA Jetson AGX Thor
+:::info
+Adaptation and validation for the new-generation S56D, S56Y, and S36A stereo cameras are in progress.
+:::
+
+- Both validated cameras share the same depth engine, so switching camera models does not require a different model.
+- Each stereo camera ships with its own calibration `.txt` file named after the module serial number. It must not be used with other cameras.
+- S36 can only be connected to CAM0 / CAM2 / CAM4 / CAM6. Each stereo camera occupies the selected port and the next adjacent port.
 
 ---
 
-## Real-time Inference Performance
+## Performance
 
-The following performance data was measured under indoor conditions using randomly collected scenes with real-time inference exceeding 3 minutes. Values represent average resource utilization and frame rates.
+### Real-time Inference
+
+The data below was measured indoors with randomly collected scenes and more than 3 minutes of real-time inference. Values are averaged per second.
+
+| Platform | Capture Framework | Model Resolution | FPS | CPU Avg (%) | GPU Avg (%) |
+|----------|-------------------|------------------|-----|-------------|-------------|
+| Jetson AGX Thor (128GB, JetPack 7.2) | Argus / SIPL | 640 × 480 | 30 | 17.8 | 25.32 |
 
 :::note
-On the Jetson AGX Thor (128GB, Jetpack 7.0), camera output is limited to 30FPS, which caps the model inference speed at 30FPS.
+The camera output is limited to 30fps, so model inference on Jetson AGX Thor is shown at 30fps.
 :::
 
-### Performance on Embedded Devices
+Measured with S56C on Jetson AGX Thor (JetPack 7.2):
 
-| Camera | Edge Device | Interface Board | FPS | CPU Avg (%) | GPU Avg (%) |
-|--------|-------------|-----------------|-----|-------------|-------------|
-| S36 | Jetson AGX Orin (32GB, Jetpack 6.2) | 10-ch GMSL | 24 | 38.45 | 93.43 |
-| S36 | Jetson AGX Orin (32GB, Jetpack 6.2) | 10-ch GMSL | 10 | 15.42 | 46.73 |
-| S36 | Jetson AGX Thor (128GB, Jetpack 7.0) | 8-ch GMSL | 30 | 18.35 | 36.67 |
-| S36 | Jetson AGX Thor (128GB, Jetpack 7.0) | 8-ch GMSL | 10 | 7.17 | 15.24 |
+- Inference sustained at 30.0fps, 15.3 ms per frame
+- Left/right hardware timestamp difference of 0.008–0.019 ms
+- 1500+ frames over 90 seconds of continuous running with zero errors
 
----
+### Ranging Accuracy
 
-## Vertical Ranging Accuracy
+Tests were conducted indoors with a laser rangefinder. Each distance was measured 10 times and compared with the actual value.
 
-Testing was conducted in an indoor environment using a laser rangefinder. Each depth distance was measured 10 times and compared against actual values.
+| Actual Distance (cm) | Model Depth (cm) | Absolute Error (cm) | Relative Error (%) |
+|----------------------|------------------|---------------------|--------------------|
+| 30.00 | 29.90 | 0.10 | 0.33 |
+| 50.00 | 50.10 | 0.10 | 0.20 |
+| 100.00 | 99.80 | 0.20 | 0.20 |
+| 150.00 | 149.15 | 0.85 | 0.57 |
+| 200.00 | 199.40 | 0.60 | 0.30 |
+| 250.00 | 251.30 | 1.30 | 0.52 |
+| 300.00 | 296.60 | 3.40 | 1.13 |
+| 350.00 | 344.10 | 5.90 | 1.69 |
 
 :::note
-All tests were performed on Jetson AGX Orin (32GB, Jetpack 6.2) with S36 camera at 24FPS in indoor conditions.
+Tested on Jetson AGX Thor (128GB, JetPack 7.2) with an S36 camera, indoors.
 :::
+
+### Depth Preview
+
+![sDepth real-time depth preview](https://sgword-service.oss-cn-heyuan.aliyuncs.com/wiki-images/5_1_sDepth/sDepth/img/sDepth_Depth_Demo.png?x-oss-process=image/format,webp)
+
+The left side shows the left camera image and the right side shows the depth map with color mapping mode 3. Captured on Jetson AGX Thor (128GB, JetPack 7.2) with an S36 camera.
+
+### Demo Video
+
+<video src="https://sgword-service.oss-cn-heyuan.aliyuncs.com/wiki-images/5_1_sDepth/sDepth/source/sDepth.mp4" controls muted playsInline preload="metadata" style={{width: '100%', borderRadius: 8, marginBottom: 8}} />
+
+Real-time demo on Jetson AGX Thor (128GB, JetPack 7.2) with an S36 camera.
 
 ---
 
-## Display Settings
+## SDK Architecture
 
-After running the SDK, you can switch between display modes using keyboard keys. Mode switching does not affect accuracy, only visual display effects.
+The SDK has two layers: open source code and a prebuilt closed-source inference library, connected through the C interface in `include/sdepth_api.h`.
 
-### Visualization Page Switching
-
-| Key | Function |
-|-----|----------|
-| `q` / `ESC` | Exit depth mode |
-| `d` / `D` | Switch between depth map / disparity map |
-
-### Color Mapping
-
-| Key | Mode | Description |
-|-----|------|-------------|
-| `1` | Linear Normalization + TURBO | Suitable for short range |
-| `2` | Power Function Normalization + TURBO | Enhanced color levels for long range |
-
-### Parameter Adjustment (Mode 2 Only)
-
-| Key | Function |
-|-----|----------|
-| `+` / `=` | Increase gamma value (reduces distant layer sensation) |
-| `-` | Decrease gamma value (enhances distant depth perception) |
-
----
-
-## sDepth SDK
-
-The sDepth SDK provides core capabilities including calibration parameter loading and depth map generation, supporting both offline testing and real-time camera acquisition scenarios. It significantly reduces the barrier to developing and integrating binocular depth algorithms.
-
-### SDK Download
-
-| Resource | Link |
-|----------|------|
-| sDepth SDK | The SDK download link is currently under maintenance and will be updated soon |
-
-:::caution
-The SDK download link is currently under maintenance and will be updated soon.
-:::
+| Layer | Content |
+|-------|---------|
+| Open source (`src/`) | Camera capture, camera profiles (`config/cameras/*.json`), stereo frame pairing based on hardware timestamps, rectification, depth visualization |
+| Closed-source library (`lib/libsdepth.so`) | Model decryption, license verification, sDepth TensorRT inference core (FP16) |
+| Encrypted model (`my_device/`) | `sDepth.enc` and `sDepth.license`, generated for each Jetson AGX Thor device |
 
 ### File Structure
 
 ```
 sDepth/
 ├── CMakeLists.txt
-├── README.md
+├── setup_env.sh              # One-step environment setup script
+├── readme.txt / readme_en.txt
 ├── config/
-│   ├── stereo_calibration.json
-│   └── sDepth.enc
+│   └── cameras/              # Camera profiles (s56c.json, s36.json)
+├── encrypt_output/           # Runtime directory
+│   ├── stereo_depth_app      # Depth application (prebuilt)
+│   ├── device_finger         # Device fingerprint tool
+│   ├── sdepth_calib_convert  # Calibration txt → json converter
+│   ├── vendor_public.pem     # Vendor public key
+│   ├── <SN>.txt              # Stereo calibration file (shipped with the camera)
+│   └── my_device/            # Encrypted model (delivered per device)
+│       ├── sDepth.enc
+│       └── sDepth.license
 ├── include/
-│   ├── opencv4/
-│   └── SG_StereoDepth_api.h
+│   ├── sdepth_api.h          # Closed-source library C interface
+│   └── ...
 ├── lib/
-│   ├── opencv/
-│   └── libsDepth.so
-└── samples/
-    └── main.cpp
+│   └── libsdepth.so          # Prebuilt closed-source inference library
+├── sipl/                     # SIPL camera interface and platform configs
+├── src/                      # Open source: capture, rectification, visualization, main program
+├── examples/
+│   ├── simple_pipeline.cpp   # Secondary development example
+│   └── capture_only.cpp
+└── third_party/
+    └── jetson_sipl/          # SIPL headers (only needed for source builds)
 ```
+
+`<SN>.txt` and `my_device/` are not in the repository. They are provided with the camera and after device fingerprint registration.
+
+---
+
+## Environment Requirements
+
+The SDK is delivered for a fixed environment: Jetson AGX Thor Developer Kit (TRD1_G2A), JetPack 7.2 / L4T R39.2, CUDA 13.2, TensorRT 10.16, and OpenCV 4.8 from the NVIDIA Jetson apt source.
+
+Camera drivers are available in [nvidia-jetson-camera-drivers](https://github.com/SENSING-Technology/nvidia-jetson-camera-drivers). Two mutually exclusive driver packages are available for JetPack 7.2 / L4T R39.2. Install only one on a device:
+
+| Driver Package | S36 (YUV) | S56C (RAW) |
+|----------------|-----------|------------------|
+| [SIPL user-space driver](https://github.com/SENSING-Technology/nvidia-jetson-camera-drivers/tree/main/Jetson%20AGX%20Thor%20Devkit/TRD1_G2A/JetPack7.2/TRD1_G2A_AGX_THOR_SIPL_JP7.2_L4TR39.2) (recommended) | SIPL (ICP) | SIPL (ISP) |
+| [GMSL2x8 kernel driver](https://github.com/SENSING-Technology/nvidia-jetson-camera-drivers/tree/main/Jetson%20AGX%20Thor%20Devkit/TRD1_G2A/JetPack7.2/TRD1_G2A_GMSL2x8_JP7.2_L4TR39.2) | V4L2 (`/dev/videoN`) | Argus (`nvarguscamerasrc`) |
+
+:::caution
+- Do not run `sudo apt install nvidia-jetpack`. It upgrades the firmware and overwrites the camera drivers.
+- Do not run `apt autoremove`. It may remove required CUDA / TensorRT packages.
+- Switching between the two driver packages on the same device requires reflashing JetPack 7.2 / L4T R39.2.
+:::
 
 ---
 
 ## Quick Start
 
-### 1. Install Dependencies
+The steps below use the prebuilt programs in `encrypt_output/` on the Jetson AGX Thor, with an S56C camera on CAM0. `<SDK>` is the SDK root directory and `<SN>` is the camera serial number.
 
 ```bash
-sudo apt install -y cmake build-essential v4l-utils nvidia-jetpack
+# 1. Install the SIPL camera driver, then reboot and enable maximum performance
+cd ~/TRD1_G2A_AGX_THOR_SIPL_JP7.2_L4TR39.2
+sudo ./install.sh && sudo reboot
+sudo nvpmodel -m 0 && sudo jetson_clocks
+
+# 2. Install dependencies
+sudo bash <SDK>/setup_env.sh
+
+# 3. Capture test (no model required)
+cd <SDK>/encrypt_output
+sudo ./stereo_depth_app --camera s56c --port cam0 --capture-test 3 --no-vis
+
+# 4. Copy the calibration file <SN>.txt shipped with the camera to encrypt_output/
+
+# 5. Generate the device fingerprint and send my_device.finger to SENSING
+sudo ./device_finger --vendor-pub vendor_public.pem --out my_device.finger
+
+# 6. Place the received encrypted model in encrypt_output/my_device/
+
+# 7. Run depth inference
+sudo ./stereo_depth_app --camera s56c --port cam0 \
+  --calib <SN>.txt \
+  --model my_device/sDepth.enc \
+  --license my_device/sDepth.license \
+  --pubkey vendor_public.pem
 ```
 
-### 2. Build
+For S36, use `--camera s36 --port cam2`. Add `--no-vis` when no display is connected.
 
-```bash
-cd sDepth
-mkdir build
-cd build
-cmake ..
-make -j$(nproc)
-```
+:::caution
+The encrypted model and license are bound to the Jetson AGX Thor device, not the camera. Changing cameras does not require a new model, but a new Jetson AGX Thor requires repeating steps 5 and 6.
+:::
 
-### 3. Run
+### Display Settings
 
-The executable `sDepth_Demo` is generated in the `sDepth/bin` directory.
+The preview window shows the left camera image on the left and the depth color map on the right, with FPS in the top-left corner. Click any point to display its depth in meters.
+
+| Key | Function |
+|-----|----------|
+| `Ctrl` + `C` | Exit depth mode |
+| `1` | Linear normalization + TURBO (original mapping) |
+| `2` | Logarithmic normalization + TURBO (enhances distant depth levels) |
+| `3` | Adaptive piecewise linear normalization + TURBO (optimizes levels across the full range) |
 
 ---
 
-## Parameter Reference
+## Full Documentation
 
-| Parameter | Description | Required |
-|-----------|-------------|----------|
-| `-mode` | SDK mode: `0`=offline (stereo images to depth), `1`=online YUV preview, `2`=online RAW preview | Yes |
-| `-left` | Offline: left image file path; Online: left camera device number | Yes |
-| `-right` | Offline: right image file path; Online: right camera device number | Yes |
-| `-width` | Input image/stream width in pixels (must match input resolution) | Yes |
-| `-height` | Input image/stream height in pixels (must match input resolution) | Yes |
-| `-key` | Model license file | Yes |
-| `-enc` | Depth model file (default: `sDepth/config/sDepth.enc`) | No |
-| `-json` | Camera calibration file (default: `sDepth/config/stereo_calibration.json`) | No |
+For detailed usage, see [readme_en.txt](https://github.com/SENSING-Technology/sDepth/blob/master/readme_en.txt) in the sDepth repository:
 
----
-
-## Usage Examples
-
-### Offline Mode
-
-Input stereo images and output depth map:
-
-```bash
-./sDepth_Demo -mode 0 -left left.jpg -right right.jpg -width 1920 -height 1080 -key <keyfile_name>
-```
-
-### Online Mode
-
-Real-time depth video stream preview:
-
-```bash
-./sDepth_Demo -mode 1 -left /dev/video0 -right /dev/video1 -width 1920 -height 1080 -key <keyfile_name>
-```
+- Source build and SIPL header setup
+- Complete `stereo_depth_app` command-line parameters
+- Camera profiles (`config/cameras/*.json`) and port masks
+- Calibration file format and the `sdepth_calib_convert` tool
+- Secondary development API (`sdepth_api.h`) and examples
+- Encryption and licensing mechanism
+- FAQ and critical warnings

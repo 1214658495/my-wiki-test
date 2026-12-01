@@ -1,8 +1,5 @@
 {
   "label": "sDepth",
-  "position": 41,
-  "link": null,
-  "customProps": {
-    "hidden": true
-  }
+  "position": 43,
+  "link": null
 }
