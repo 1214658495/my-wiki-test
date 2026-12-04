@@ -50,14 +50,14 @@ PANDA PG2 为标准 USB 摄像头，接好后可直接用 Windows 自带的「�
 **环境要求：** Windows 7 / 10 / 11，Python 3.8 及以上（安装时勾选 **Add python.exe to PATH**）。首次运行会自动安装 `opencv-python`。
 
 1. 下载 [`panda_demo.zip`](https://sgword-service.oss-cn-heyuan.aliyuncs.com/wiki-images/6_5_Portable_Robot_Data_Collection_Kit/Portable-Kit/source/panda_demo.zip) 并解压，包含 `camera_viewer.py`（预览程序）、`start.bat`（启动脚本）和 `README.md`（使用说明）。
-2. 双击 **`start.bat`**。Panda Camera Viewer 窗口会列出识别到的设备，如 `Cam 0  1280x800 @ 50fps  [Closed]`。
+2. 双击 **`start.bat`**。Panda Camera Viewer 窗口会列出识别到的设备，如 `Cam 0  1280x800 @ 60fps  [Closed]`。
 
-   <img src={`${IMG}/win_viewer_enum.png`} alt="Panda Camera Viewer 设备列表" style={{maxWidth: '100%', width: 480}} />
+   <img src={`${IMG}/win_viewer_enum.png?v=20261204`} alt="Panda Camera Viewer 设备列表" style={{maxWidth: '100%', width: 480}} />
 
 3. 点击 **Open All** 打开全部摄像头（也可双击某一行单独打开）。
-4. 如需统计丢帧率，勾选 **Frame Drop Test** 并设置 **Target FPS**（默认 50），每个预览窗口会显示实时帧率和丢帧率。
+4. 如需统计丢帧率，勾选 **Frame Drop Test** 并设置 **Target FPS**（默认 60），每个预览窗口会显示实时帧率和丢帧率。
 
-<img src={`${IMG}/win_viewer_result.jpg`} alt="两路摄像头预览，显示帧率与丢帧率" style={{maxWidth: '100%'}} />
+<img src={`${IMG}/win_viewer_result.jpg?v=20261204`} alt="两路摄像头预览，显示帧率与丢帧率" style={{maxWidth: '100%'}} />
 
 | 按钮 | 功能 |
 |-|-|
@@ -79,7 +79,7 @@ PANDA PG2 为标准 USB 摄像头，接好后可直接用 Windows 自带的「�
 3. 等待设备列表识别出**全部** PANDA 设备（`SENSING_USB3_CAMERA_0`、`SENSING_USB3_CAMERA_1`，状态指示均为绿色）。
 4. 点击工具栏中的 **打开相机**，两路摄像头画面并排显示。
 
-<img src={`${IMG}/win_capture_result.jpg`} alt="SensingCaptureV3 显示两路摄像头画面" style={{maxWidth: '100%'}} />
+<img src={`${IMG}/win_capture_result.jpg?v=20261204`} alt="SensingCaptureV3 显示两路摄像头画面" style={{maxWidth: '100%'}} />
 
 ## 3. Ubuntu 使用方式
 
@@ -152,7 +152,7 @@ guvcview -d /dev/video0
 guvcview -d /dev/video2
 ```
 
-<img src={`${IMG}/ubuntu_guvcview.jpg`} alt="guvcview 打开两路摄像头" style={{maxWidth: '100%'}} />
+<img src={`${IMG}/ubuntu_guvcview.jpg?v=20261204`} alt="guvcview 打开两路摄像头" style={{maxWidth: '100%'}} />
 
 ### 3.4 使用参考脚本打开
 

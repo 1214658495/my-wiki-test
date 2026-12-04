@@ -64,7 +64,7 @@ The overview image above shows the complete setup: power adapter → USB hub →
 | Ubuntu | guvcview | Graphical preview of a V4L2 node |
 | Ubuntu | `view_camera.py` | Reference OpenCV preview script |
 
-The reference scripts open each camera at **1280 × 800 @ 50 fps** by default.
+The reference scripts open each camera at **1280 × 800 @ 60 fps** by default.
 
 ## Downloads
 

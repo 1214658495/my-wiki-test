@@ -50,14 +50,14 @@ Use the Python reference tool to open several cameras at once.
 **Requirements:** Windows 7 / 10 / 11, Python 3.8 or newer (check **Add python.exe to PATH** during installation). `opencv-python` is installed automatically on first run.
 
 1. Download [`panda_demo.zip`](https://sgword-service.oss-cn-heyuan.aliyuncs.com/wiki-images/6_5_Portable_Robot_Data_Collection_Kit/Portable-Kit/source/panda_demo.zip) and extract it. It contains `camera_viewer.py`, `start.bat` and `README.md`.
-2. Double-click **`start.bat`**. The Panda Camera Viewer window lists all detected devices, e.g. `Cam 0  1280x800 @ 50fps  [Closed]`.
+2. Double-click **`start.bat`**. The Panda Camera Viewer window lists all detected devices, e.g. `Cam 0  1280x800 @ 60fps  [Closed]`.
 
-   <img src={`${IMG}/win_viewer_enum.png`} alt="Panda Camera Viewer device list" style={{maxWidth: '100%', width: 480}} />
+   <img src={`${IMG}/win_viewer_enum.png?v=20261204`} alt="Panda Camera Viewer device list" style={{maxWidth: '100%', width: 480}} />
 
 3. Click **Open All** to open all cameras (or double-click a device row to open one).
-4. To measure frame drops, check **Frame Drop Test** and set **Target FPS** (default 50). Each preview window shows the real-time frame rate and drop rate.
+4. To measure frame drops, check **Frame Drop Test** and set **Target FPS** (default 60). Each preview window shows the real-time frame rate and drop rate.
 
-<img src={`${IMG}/win_viewer_result.jpg`} alt="Two camera previews with frame rate and drop rate" style={{maxWidth: '100%'}} />
+<img src={`${IMG}/win_viewer_result.jpg?v=20261204`} alt="Two camera previews with frame rate and drop rate" style={{maxWidth: '100%'}} />
 
 | Button | Function |
 |-|-|
@@ -79,7 +79,7 @@ Close a preview with **Close** / **Close All**, the window's close button, or `E
 3. Wait until **all** PANDA devices appear in the device list (`SENSING_USB3_CAMERA_0`, `SENSING_USB3_CAMERA_1`, each with a green status indicator).
 4. Click **Open Camera** (打开相机) in the toolbar. The live images of both cameras are shown side by side.
 
-<img src={`${IMG}/win_capture_result.jpg`} alt="SensingCaptureV3 showing two camera images" style={{maxWidth: '100%'}} />
+<img src={`${IMG}/win_capture_result.jpg?v=20261204`} alt="SensingCaptureV3 showing two camera images" style={{maxWidth: '100%'}} />
 
 ## 3. Ubuntu
 
@@ -152,7 +152,7 @@ guvcview -d /dev/video0
 guvcview -d /dev/video2
 ```
 
-<img src={`${IMG}/ubuntu_guvcview.jpg`} alt="Two cameras opened in guvcview" style={{maxWidth: '100%'}} />
+<img src={`${IMG}/ubuntu_guvcview.jpg?v=20261204`} alt="Two cameras opened in guvcview" style={{maxWidth: '100%'}} />
 
 ### 3.4 Open with the Reference Script
 

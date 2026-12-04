@@ -64,7 +64,7 @@ SHW5G-L 摄像头 ──同轴线──► PANDA PG2（从）──USB 3.0──
 | Ubuntu | guvcview | 图形界面预览 V4L2 节点 |
 | Ubuntu | `view_camera.py` | 基于 OpenCV 的参考预览脚本 |
 
-参考脚本默认以 **1280 × 800 @ 50fps** 打开每路摄像头。
+参考脚本默认以 **1280 × 800 @ 60fps** 打开每路摄像头。
 
 ## 下载
 
