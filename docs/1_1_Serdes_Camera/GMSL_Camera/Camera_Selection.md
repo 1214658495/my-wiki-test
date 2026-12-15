@@ -18,6 +18,26 @@ When selecting a GMSL camera for your application, consider these key factors:
 - **Output Format**: YUV422, RAW12, or other formats affect downstream processing
 - **Physical Form Factor**: Consider mounting constraints in your application
 
+## New-Generation Robotic Cameras {#new-generation-robotic-cameras}
+
+<div style={{overflowX: 'auto'}}>
+| No. | Products | Sensor | Resolution | Frame Rate | Output Data | Downloads |
+|:---|:-----------------------------|:----------------------|:--------------|:----------|:--------------|:-----|
+| 1 | S56D | 5MP 2.25µm × 2 | 2560(H) × 1984(V) | 30fps | RAW10 | [📥 Download](/docs/4_0_Resources?model=Astra%20S56D) |
+| 2 | S56Y | 5MP 2.25µm × 2 | 2400(H) × 1800(V) | 30fps | YUV422 8bit | [📥 Download](/docs/4_0_Resources?model=Astra%20S56Y) |
+| 3 | S36A | 2.95MP 3µm × 2 | 1920(H) × 1536(V) | 30fps | YUV422 8bit | [📥 Download](/docs/4_0_Resources?model=Astra%20S36A) |
+| 4 | SYW2G | 2MP 3µm | 1920(H) × 1200(V) | 30fps | YUV422 8bit | [📥 Download](/docs/4_0_Resources?model=SYW2G) |
+| 5 | SYF2G | 2MP 3µm | 1920(H) × 1200(V) | 30fps | YUV422 8bit | [📥 Download](/docs/4_0_Resources?model=SYF2G) |
+| 6 | SYF3L | 2.95MP 3µm | 1920(H) × 1536(V) | 30fps | YUV422 8bit | [📥 Download](/docs/4_0_Resources?model=SYF3L) |
+| 7 | M3A (revised cable harness) | 2.95MP 3µm | 1920(H) × 1536(V) | 30fps (max 60fps) | YUV422 8bit | [📥 Download](/docs/4_0_Resources?model=M3A) |
+| 8 | SHW5G | 5MP 2.25µm RGGB | 2560(H) × 1984(V) | Up to 60fps (global) <br/> Up to 50fps (rolling) | RAW10 | [📥 Download](/docs/4_0_Resources?model=SHW5G) |
+| 9 | SHF5G | 5MP 2.25µm RGGB | 2560(H) × 1984(V) | Up to 60fps (global) <br/> Up to 50fps (rolling) | RAW10 | [📥 Download](/docs/4_0_Resources?model=SHF5G) |
+</div>
+
+Resolution and frame rate are per eye for S56D, S56Y, and S36A.
+
+See the [robotic camera selection guide](/docs/6_4_Robotic_Camera/Overview) for a specification comparison.
+
 ## Product Table
 
 <div style={{overflowX: 'auto'}}>

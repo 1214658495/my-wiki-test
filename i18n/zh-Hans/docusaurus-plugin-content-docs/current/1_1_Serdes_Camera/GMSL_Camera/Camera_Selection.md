@@ -18,6 +18,26 @@ GMSL（Gigabit Multimedia Serial Link）摄像头是面向自动驾驶、机器�
 - **输出格式**：YUV422、RAW12 或其他格式会影响后端处理流程
 - **结构尺寸**：结合应用中的安装空间限制进行选择
 
+## 新一代机器人摄像头 {#new-generation-robotic-cameras}
+
+<div style={{overflowX: 'auto'}}>
+| 序号 | 产品 | 传感器 | 分辨率 | 帧率 | 输出数据 | 下载 |
+|:---|:-----------------------------|:----------------------|:--------------|:----------|:--------------|:-----|
+| 1 | S56D | 5MP 2.25µm × 2 | 2560(H) × 1984(V) | 30fps | RAW10 | [📥 下载](/zh-Hans/docs/4_0_Resources?model=Astra%20S56D) |
+| 2 | S56Y | 5MP 2.25µm × 2 | 2400(H) × 1800(V) | 30fps | YUV422 8bit | [📥 下载](/zh-Hans/docs/4_0_Resources?model=Astra%20S56Y) |
+| 3 | S36A | 2.95MP 3µm × 2 | 1920(H) × 1536(V) | 30fps | YUV422 8bit | [📥 下载](/zh-Hans/docs/4_0_Resources?model=Astra%20S36A) |
+| 4 | SYW2G | 2MP 3µm | 1920(H) × 1200(V) | 30fps | YUV422 8bit | [📥 下载](/zh-Hans/docs/4_0_Resources?model=SYW2G) |
+| 5 | SYF2G | 2MP 3µm | 1920(H) × 1200(V) | 30fps | YUV422 8bit | [📥 下载](/zh-Hans/docs/4_0_Resources?model=SYF2G) |
+| 6 | SYF3L | 2.95MP 3µm | 1920(H) × 1536(V) | 30fps | YUV422 8bit | [📥 下载](/zh-Hans/docs/4_0_Resources?model=SYF3L) |
+| 7 | M3A（新线束版） | 2.95MP 3µm | 1920(H) × 1536(V) | 30fps（最高 60fps） | YUV422 8bit | [📥 下载](/zh-Hans/docs/4_0_Resources?model=M3A) |
+| 8 | SHW5G | 5MP 2.25µm RGGB | 2560(H) × 1984(V) | 最高 60fps（全局曝光）<br/>最高 50fps（卷帘曝光） | RAW10 | [📥 下载](/zh-Hans/docs/4_0_Resources?model=SHW5G) |
+| 9 | SHF5G | 5MP 2.25µm RGGB | 2560(H) × 1984(V) | 最高 60fps（全局曝光）<br/>最高 50fps（卷帘曝光） | RAW10 | [📥 下载](/zh-Hans/docs/4_0_Resources?model=SHF5G) |
+</div>
+
+S56D、S56Y 和 S36A 的分辨率与帧率均为每目输出规格。
+
+更多规格对比见[机器人摄像头选型指南](/zh-Hans/docs/6_4_Robotic_Camera/Overview)。
+
 ## 产品表
 
 <div style={{overflowX: 'auto'}}>

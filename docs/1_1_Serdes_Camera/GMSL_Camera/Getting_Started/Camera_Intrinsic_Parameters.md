@@ -12,7 +12,7 @@ This document provides comprehensive information about camera intrinsic paramete
 
 ### Intrinsic Parameter Availability
 
-Starting from 2023, all SENSING cameras come with pre-calibrated intrinsic parameters stored in the camera. For cameras produced before 2023, intrinsic parameters were only calibrated upon specific customer request.
+For the standard GMSL models covered by the serial number examples below, intrinsic parameters are factory calibrated by default for units produced from 2023 onward. For earlier units, calibration was available on request.
 
 ### Identifying Camera Manufacturing Year
 
@@ -58,12 +58,12 @@ Below are examples of models and their corresponding instruction documents for o
 
 ### Method 2: Using SensingTech Online Service Platform
 
-You can download intrinsic parameters individually through the SensingTech Customer Self-service Information Query Platform. Note that the SN code of the camera is required.
+You can use the camera serial number to look for an uploaded calibration file in SENSING Product Resources. If the file is unavailable for your serial number, use the model-specific instructions above or contact [SENSING support](mailto:support@sensing-world.com).
 - <a href="../Getting_Camera_Information" target="_blank" rel="noopener noreferrer">Getting Camera Information</a>
 
 ## **Q3**: Camera Model Types
 
-Two types of camera models are used for intrinsic parameters:
+The following examples cover pinhole and fisheye calibration.
 
 1. **Pinhole Model**: Used for lenses with fields of view up to 120 degrees (including H120)
 2. **Fisheye Model**: Used for lenses with fields of view up to 190 degrees
@@ -103,7 +103,7 @@ This model is specifically designed for wide-angle lenses with fields of view ex
 
 ## **Q4**: Reading Intrinsic Parameters on Third-Party Platforms
 
-If your camera has calibrated intrinsic parameters, you can access them through the following methods:
+The examples below apply to cameras covered by the corresponding I2C read instructions.
 
 ### Using I2C Tools
 
@@ -304,7 +304,7 @@ Follow the same method as above:
 
 ### Parameter Storage Addresses
 
-Pinhole and fisheye model parameters are stored at different addresses:
+In the OTP format illustrated here, pinhole and fisheye parameters are stored at different addresses:
 - **Pinhole mode**: Addresses 0x85-0xC4 store K1, K2, P1, P2, K3, K4, K5, K6 parameters (FOV < 120°)
 - **Fisheye mode**: Addresses 0xC5-0xE4 store K1, K2, K3, K4 parameters (FOV > 120°)
 
