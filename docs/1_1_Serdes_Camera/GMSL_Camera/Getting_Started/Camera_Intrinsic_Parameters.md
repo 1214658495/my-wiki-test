@@ -15,12 +15,8 @@ Use this page as a quick starting point for SENSING camera intrinsics. All model
     Access monocular &amp; binocular I2C readout manuals, OTP format tables, pinhole/fisheye model formulas, stereo extrinsics, conversion code, and undistortion demos.
   </p>
   <div className="intrinsic-actions">
-    <a className="intrinsic-btn intrinsic-btn--primary" href="https://autosensee.feishu.cn/docx/RYEJdbckXom7kwxAGL3ccfgZnPf" target="_blank" rel="noopener noreferrer">
-      Open Live Feishu Guide ↗
-    </a>
-    <a className="intrinsic-btn intrinsic-btn--secondary" href="/docs/4_0_Resources">
-      Download by SN Online →
-    </a>
+    <a className="intrinsic-btn intrinsic-btn--primary" href="https://autosensee.feishu.cn/docx/RYEJdbckXom7kwxAGL3ccfgZnPf" target="_blank" rel="noopener noreferrer">Open Live Feishu Guide ↗</a>
+    <a className="intrinsic-btn intrinsic-btn--secondary" href="/docs/4_0_Resources?tab=sn">Download by SN Online →</a>
   </div>
   <p className="intrinsic-banner__meta">
     Publicly viewable without sign-in. Note: this live Feishu guide is maintained in Chinese—use your browser's built-in translation or contact <a href="mailto:support@sensing-world.com">support@sensing-world.com</a> for English assistance.
@@ -38,9 +34,9 @@ Use this page as a quick starting point for SENSING camera intrinsics. All model
   <article className="intrinsic-card intrinsic-card--highlight">
     <span className="intrinsic-card__badge">Step 2 · Fastest</span>
     <h3>Download Online by SN</h3>
-    <p>Open Product Resources, switch to <strong>Search by SN</strong>, and enter your full SN to download the <code>.txt</code> file.</p>
+    <p>Open Product Resources on <strong>Search by SN (Intrinsics)</strong> and enter your full SN to download the <code>.txt</code> file.</p>
     <div className="intrinsic-card__footer">
-      <a href="/docs/4_0_Resources">Go to Product Resources →</a>
+      <a href="/docs/4_0_Resources?tab=sn">Go to Product Resources →</a>
     </div>
   </article>
   <article className="intrinsic-card">

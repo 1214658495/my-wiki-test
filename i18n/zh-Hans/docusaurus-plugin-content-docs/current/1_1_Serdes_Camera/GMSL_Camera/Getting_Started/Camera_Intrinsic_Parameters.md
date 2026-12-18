@@ -15,12 +15,8 @@ description: GMSL 摄像头内参快速入口：SN 查询、在线下载与飞�
     查看单目与双目各型号 I2C 读取说明、OTP 数据格式表、针孔与鱼眼模型公式、双目外参定义、数据转换代码及去畸变示例。
   </p>
   <div className="intrinsic-actions">
-    <a className="intrinsic-btn intrinsic-btn--primary" href="https://autosensee.feishu.cn/docx/RYEJdbckXom7kwxAGL3ccfgZnPf" target="_blank" rel="noopener noreferrer">
-      打开飞书完整指南 ↗
-    </a>
-    <a className="intrinsic-btn intrinsic-btn--secondary" href="/zh-Hans/docs/4_0_Resources">
-      按 SN 在线下载内参 →
-    </a>
+    <a className="intrinsic-btn intrinsic-btn--primary" href="https://autosensee.feishu.cn/docx/RYEJdbckXom7kwxAGL3ccfgZnPf" target="_blank" rel="noopener noreferrer">打开飞书完整指南 ↗</a>
+    <a className="intrinsic-btn intrinsic-btn--secondary" href="/zh-Hans/docs/4_0_Resources?tab=sn">按 SN 在线下载内参 →</a>
   </div>
   <p className="intrinsic-banner__meta">支持外部客户免登录直接查看，内容随新产品与新问题实时更新。</p>
 </div>
@@ -36,9 +32,9 @@ description: GMSL 摄像头内参快速入口：SN 查询、在线下载与飞�
   <article className="intrinsic-card intrinsic-card--highlight">
     <span className="intrinsic-card__badge">Step 2 · 最推荐</span>
     <h3>按 SN 在线下载</h3>
-    <p>前往产品资源页切换 <strong>Search by SN</strong>，输入完整 SN 码直接下载 <code>.txt</code> 文件。</p>
+    <p>前往产品资源页进入<strong>按序列号（SN）查内参</strong>，输入完整 SN 码直接下载 <code>.txt</code> 文件。</p>
     <div className="intrinsic-card__footer">
-      <a href="/zh-Hans/docs/4_0_Resources">立即前往查询 →</a>
+      <a href="/zh-Hans/docs/4_0_Resources?tab=sn">立即前往查询 →</a>
     </div>
   </article>
   <article className="intrinsic-card">

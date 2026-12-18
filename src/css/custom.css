@@ -982,7 +982,13 @@ body, html {
 .intrinsic-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.65rem;
+}
+
+.intrinsic-actions > p {
+  margin: 0;
+  display: contents;
 }
 
 .intrinsic-btn {
@@ -990,13 +996,18 @@ body, html {
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  min-height: 38px;
-  padding: 0.45rem 1rem;
+  min-height: 40px;
+  padding: 0.5rem 1.05rem;
   border-radius: 7px;
   font-size: 0.9rem;
   font-weight: 600;
+  line-height: 1.25;
   text-decoration: none !important;
   transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.intrinsic-btn > p {
+  margin: 0;
 }
 
 .intrinsic-btn:hover {

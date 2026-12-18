@@ -1,33 +1,35 @@
 ---
 sidebar_position: 50
 title: Product Resources
+description: Search SENSING datasheets, 3D models, SerDes initialization scripts, image samples, and SN-specific intrinsic calibration files
 ---
+
+import DownloadCenter from '@site/src/components/DownloadCenter';
 
 # Product Resources
 
-Welcome to SENSING Product Resources. Use the search options below to access and download the technical resources you need.
+Look up datasheets, 3D models, initialization scripts, and image samples by product model, or enter your camera's SN to download its factory intrinsic calibration file.
 
-- **Search by Product Model**: Access **Datasheets**, **3D Models**, **SerDes Init Scripts**, and **Image Samples**.
-- **Search by SN (Serial Number)**: Retrieve **exclusive intrinsic calibration files** unique to your specific device.
-
-<!-- Import the React component -->
-import DownloadCenter from '@site/src/components/DownloadCenter';
-
-<!-- Render the component -->
 <DownloadCenter />
 
----
+## How to Locate Your Model Name &amp; Serial Number (SN)
 
-:::tip Identifying Your Model and SN
-The image below shows where to find your camera information:
+Check the outer packaging or the white label on the camera housing:
 
-<div style={{textAlign: 'center', margin: '1.5rem 0'}}>
-    <img src="https://sgword-service.oss-cn-heyuan.aliyuncs.com/wiki-images/1_0_Camera/1_1_Serdes_Camera/SN/SN_code.png" alt="SN Code Example" style={{maxWidth: '300px', height: 'auto', borderRadius: '8px', boxShadow: '0 2px 8px rgba(0,0,0,0.1)'}} />
+<div className="intrinsic-sn-layout">
+  <figure className="intrinsic-sn-photo">
+    <img src="https://sgword-service.oss-cn-heyuan.aliyuncs.com/wiki-images/1_0_Camera/1_1_Serdes_Camera/SN/SN_code.png" alt="Camera label showing product model and SN code" />
+    <figcaption>Example label: Model <code>SG3-ISX031C-GMSL2-H190S</code>, SN <code>H190S-E01220525</code></figcaption>
+  </figure>
+  <div>
+    <ul>
+      <li><strong>Product Model</strong> (e.g., <code>SG3-ISX031C-GMSL2</code>, <code>Astra S56D</code>): Identifies the camera series and configuration on the <strong>outer packaging</strong> or <strong>housing label</strong>. Partial keywords work when searching.</li>
+      <li><strong>Serial Number / SN</strong> (e.g., <code>H190S-E01220525</code>): Unique identifier printed near the QR code on the <strong>white housing label</strong>. Standard GMSL cameras manufactured from 2023 onward (year letter <code>F+</code> after <code>-</code>) are factory calibrated by default.</li>
+      <li><strong>Intrinsic file not found online?</strong> See the <a href="/docs/1_1_Serdes_Camera/GMSL_Camera/Getting_Started/Camera_Intrinsic_Parameters">Camera Intrinsic Parameters Guide</a> for reading calibration data directly over I2C.</li>
+    </ul>
+  </div>
 </div>
 
-- **Product Model** (e.g., `SG3-ISX031C-GMSL2`): The specific camera designation identifying type and specs. Usually printed on the **outer packaging** or the **top label**.
-- **SN Code / Serial Number** (e.g., `H190S-E01220525`): The unique identifier for your specific camera unit. Typically located on the **bottom label** of the device.
-
-💡 **Need Support?** 
-If you are unable to find the requested files, please reach out to our technical support team at [support@sensing-world.com](mailto:support@sensing-world.com).
+:::tip Need Support?
+If you cannot find a datasheet, 3D model, or intrinsic file, email your **full product model** and **SN code** to [support@sensing-world.com](mailto:support@sensing-world.com).
 :::

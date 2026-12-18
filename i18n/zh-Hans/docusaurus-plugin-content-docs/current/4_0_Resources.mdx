@@ -1,33 +1,35 @@
 ---
 sidebar_position: 50
-title: 下载中心
+title: 产品资源
+description: 按产品型号查询规格书、3D 数模、SerDes 初始化脚本与图像样张，或按机身 SN 码下载出厂内参标定文件
 ---
 
-# 产品资源下载
-
-欢迎来到 SENSING 资源中心。您可以通过以下方式轻松访问和下载所需的技术资源：
-
-- **按产品型号搜索**：获取 **产品规格书**、**3D数模**、**SerDes初始化脚本** 和 **图像样张**。
-- **按序列号（SN）搜索**：获取您特定设备独有的 **内参标定文件**。
-
-<!-- Import the React component -->
 import DownloadCenter from '@site/src/components/DownloadCenter';
 
-<!-- Render the component -->
+# 产品资源
+
+按产品型号快速获取规格书、3D 数模、初始化脚本与样张，或输入设备 SN 码直接下载专属出厂内参文件。
+
 <DownloadCenter />
 
----
+## 如何找到产品型号与序列号（SN）
 
-:::tip 如何识别您的型号和序列号
-下图显示了在哪里可以找到您的摄像头信息：
+查看摄像头外包装或机身白色标签，即可快速定位以下两项信息：
 
-<div style={{textAlign: 'center', margin: '1.5rem 0'}}>
-    <img src="https://sgword-service.oss-cn-heyuan.aliyuncs.com/wiki-images/1_0_Camera/1_1_Serdes_Camera/SN/SN_code.png" alt="SN 码 Example" style={{maxWidth: '300px', height: 'auto', borderRadius: '8px', boxShadow: '0 2px 8px rgba(0,0,0,0.1)'}} />
+<div className="intrinsic-sn-layout">
+  <figure className="intrinsic-sn-photo">
+    <img src="https://sgword-service.oss-cn-heyuan.aliyuncs.com/wiki-images/1_0_Camera/1_1_Serdes_Camera/SN/SN_code.png" alt="摄像头标签上的产品型号与 SN 码位置示意" />
+    <figcaption>标签示例：型号 <code>SG3-ISX031C-GMSL2-H190S</code>，SN <code>H190S-E01220525</code></figcaption>
+  </figure>
+  <div>
+    <ul>
+      <li><strong>产品型号</strong>（如 <code>SG3-ISX031C-GMSL2</code>、<code>Astra S56D</code>）：标识摄像头系列与配置，通常印在<strong>外包装</strong>或<strong>机身标签</strong>上方。搜索时输入部分型号关键词即可匹配。</li>
+      <li><strong>序列号 / SN 码</strong>（如 <code>H190S-E01220525</code>）：单台设备的唯一标识，印在<strong>机身白色标签</strong>二维码附近。常规 GMSL 摄像头自 2023 年（短横线 <code>-</code> 后首字母 <code>F</code> 起）默认出厂标定内参。</li>
+      <li><strong>未查到内参文件？</strong> 可前往 <a href="/zh-Hans/docs/1_1_Serdes_Camera/GMSL_Camera/Getting_Started/Camera_Intrinsic_Parameters">摄像头内参指南</a> 查看从设备内部 I2C 读取内参的方法。</li>
+    </ul>
+  </div>
 </div>
 
-- **产品型号** (例如 `SG3-ISX031C-GMSL2`): 标识类型和规格的特定摄像头名称。通常印在 **外包装** 或 **顶部标签** 上。
-- **序列号/SN码** (例如 `H190S-E01220525`): 您的特定摄像头单元的唯一标识符。通常位于设备的 **底部标签** 上。
-
-💡 **需要帮助？**
-如果您无法找到请求的文件，请通过 [support@sensing-world.com](mailto:support@sensing-world.com) 联系我们的技术支持团队。
+:::tip 需要技术支持？
+如果未查到您需要的规格书、3D 数模或设备内参文件，请将**产品完整型号**与**机身 SN 码**发送至 [support@sensing-world.com](mailto:support@sensing-world.com)，由森云技术支持团队协助提供。
 :::
