@@ -1162,3 +1162,36 @@ body, html {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Dark mode support for navbar pill buttons */
+[data-theme='dark'] .navbar__link.nav-btn:hover,
+[data-theme='dark'] .navbar__link--active.nav-btn {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: var(--sensing-primary) !important;
+}
+
+/* Global layout overrides for Wiki AI doc page */
+body.ai-home-page .theme-doc-breadcrumbs,
+body.ai-home-page nav[aria-label='Breadcrumbs'],
+body.ai-home-page [class*='breadcrumbsContainer'],
+body.ai-home-page [class*='breadcrumbs'],
+body.ai-home-page .theme-edit-this-page,
+body.ai-home-page .pagination-nav,
+body.ai-home-page .theme-doc-footer,
+body.ai-home-page footer.footer {
+  display: none !important;
+}
+
+body.ai-home-page .container.padding-top--md {
+  max-width: 100% !important;
+  padding-top: 0 !important;
+}
+
+body.ai-home-page article {
+  max-width: 100% !important;
+}
+
+body.ai-home-page main[class*='docMainContainer'] {
+  width: 100% !important;
+}

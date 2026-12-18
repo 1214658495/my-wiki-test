@@ -4,22 +4,18 @@ import AIHomePanel from '@site/src/components/AIHomePanel';
 
 export default function AIHomePage() {
   return (
-    <Layout title="AI" description="SENSING Wiki AI Home">
+    <Layout title="Wiki AI" description="SENSING Wiki AI Assistant" noFooter>
       <main
         style={{
           minHeight: 'calc(100vh - var(--ifm-navbar-height))',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          padding: '2rem 1rem',
-          background: 'linear-gradient(180deg, #f7f9fc 0%, #ffffff 100%)',
-        }}>
-        <section
-          style={{
-            width: '100%',
-            maxWidth: 900,
-            textAlign: 'center',
-          }}>
+          padding: '1.5rem 1rem',
+          background: 'var(--ifm-background-color)',
+        }}
+      >
+        <section style={{ width: '100%', maxWidth: 960 }}>
           <AIHomePanel />
         </section>
       </main>
