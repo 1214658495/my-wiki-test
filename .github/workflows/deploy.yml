@@ -1,63 +1,12 @@
-# name: Deploy to GitHub Pages
-
-# on:
-#   pull_request:
-#     branches: [main]
-#   push:
-#     branches: [main]
-
-# permissions:
-#   contents: write
-
-# jobs:
-#   test-deploy:
-#     if: github.event_name != 'push'
-#     runs-on: ubuntu-latest
-#     steps:
-#       - uses: actions/checkout@v4
-#         with:
-#           fetch-depth: 0
-#       - uses: actions/setup-node@v4
-#         with:
-#           node-version: 18
-#           cache: yarn
-#       - name: Install dependencies
-#         run: yarn install --frozen-lockfile
-#       - name: Test build website
-#         run: yarn build
-#   deploy:
-#     if: github.event_name != 'pull_request'
-#     runs-on: ubuntu-latest
-#     steps:
-#       - uses: actions/checkout@v4
-#         with:
-#           fetch-depth: 0
-#       - uses: actions/setup-node@v4
-#         with:
-#           node-version: 18
-#           cache: yarn
-#       - uses: webfactory/ssh-agent@v0.5.0
-#         with:
-#           ssh-private-key: ${{ secrets.GH_PAGES_DEPLOY }} 
-#       - name: Deploy to GitHub Pages
-#         env:
-#           USE_SSH: true
-#         run: |
-#           git config --global user.email "1214658495@qq.com"
-#           git config --global user.name "1214658495"
-#           yarn install --frozen-lockfile
-#           yarn deploy
-
-
-
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches:
       - main
-    # Review gh actions docs if you want to further define triggers, paths, etc
-    # Workflow syntax for GitHub Actions - GitHub Docs
+  pull_request:
+    branches:
+      - main
 
 jobs:
   build:
@@ -76,16 +25,30 @@ jobs:
 
       - name: Install dependencies
         run: yarn install --frozen-lockfile
+
+      - name: Validate scripts and sidebar sync
+        run: |
+          node --check generate-sidebar.js
+          node --check scripts/translate-sync.js
+          node --check scripts/product-visibility.cjs
+          node generate-sidebar.js
+          if ! git diff --ignore-cr-at-eol --exit-code sidebars.js i18n/zh-Hans/docusaurus-plugin-content-docs/sidebars.js; then
+            echo "::error::sidebars.js is out of sync. Run 'node generate-sidebar.js' locally and commit the generated files."
+            exit 1
+          fi
+
       - name: Build website
         run: yarn build
 
       - name: Upload Build Artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
           path: build
 
   deploy:
     name: Deploy to GitHub Pages
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: build
 
     # Grant GITHUB_TOKEN the permissions required to make a Pages deployment
