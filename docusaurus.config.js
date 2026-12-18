@@ -18,7 +18,7 @@ const config = {
   favicon: 'img/SENSING_logo_icon2.png',
 
   // Set the production url of your site here
-  url: 'https://1214658495.github.io',
+  url: 'https://wiki.sensing-world.com',
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: '/',
@@ -28,7 +28,7 @@ const config = {
   onBrokenMarkdownLinks: 'warn',
 
   // Even if you don't use internationalization, you can use this field to set
-  // useful metadata like html lang. For example, if your site is Chinese, you
+  // useful metadata like html lang. For example, if your site is Chinese,
   // may want to replace "en" with "zh-Hans".
   i18n: {
     defaultLocale: 'en',
@@ -58,10 +58,6 @@ const config = {
         docs: {
           sidebarPath: './sidebars.js',
           exclude: getHiddenDocExcludePatterns(),
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
         },
         blog: false,
         theme: {
@@ -71,11 +67,29 @@ const config = {
     ],
   ],
 
+  themes: [
+    [
+      '@easyops-cn/docusaurus-search-local',
+      {
+        hashed: true,
+        language: ['en', 'zh'],
+        indexDocs: true,
+        indexBlog: false,
+        indexPages: false,
+        docsRouteBasePath: 'docs',
+        highlightSearchTermsOnTargetPage: true,
+        explicitSearchResultPath: true,
+        searchResultLimits: 8,
+        searchBarPosition: 'right',
+      },
+    ],
+  ],
+
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
       // Replace with your project's social card
-      image: 'img/docusaurus-social-card.jpg',
+      image: 'img/SENSING_WIKI.png',
       navbar: {
         title: 'WIKI',
         logo: {

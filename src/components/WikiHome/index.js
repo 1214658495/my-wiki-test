@@ -82,10 +82,10 @@ const PAGE_CONTENT = {
         tags: ['S56D / S56Y / S36A', 'SYW2G / SYF2G', '热门产品与视觉方案'],
       },
       {
-        title: '相机技术',
+        title: '摄像头技术',
         path: '/docs/1_0_Camera',
         summary:
-          '覆盖 SerDes、MIPI CSI-2、全局曝光、低延迟、事件相机、夜视、舱内相机和自动除雾相机。',
+          '覆盖 SerDes、MIPI CSI-2、全局曝光、低延迟、事件相机、夜视、座舱摄像头和自动除雾摄像头。',
         tags: ['GMSL / FPD-Link', 'MIPI CSI-2', '专项传感器'],
       },
       {
@@ -99,8 +99,8 @@ const PAGE_CONTENT = {
         title: '数据采集与仿真',
         path: '/docs/3_0_Data_collection_and_Playback',
         summary:
-          '相机采集卡、Repeater、Splitter、视频注入卡和 PANDA 工具的采集、分发、回放和验证文档。',
-        tags: ['相机采集卡', '视频注入', '信号分发'],
+          '摄像头采集卡、Repeater、Splitter、视频注入卡和 PANDA 工具的采集、分发、回放和验证文档。',
+        tags: ['摄像头采集卡', '视频注入', '信号分发'],
       },
       {
         title: 'VisionCore SDK',
@@ -110,7 +110,7 @@ const PAGE_CONTENT = {
         tags: ['sgMIX', 'sDepth', '标定与 ISP'],
       },
       {
-        title: '下载与资源',
+        title: '产品资源',
         path: '/docs/4_0_Resources',
         summary:
           '按产品型号或 SN 查询 Datasheet、3D 模型、初始化脚本、图像样张和专属标定文件。',
