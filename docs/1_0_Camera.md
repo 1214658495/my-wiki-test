@@ -21,6 +21,10 @@ Camera technologies serve as the critical foundation for modern vision-enabled s
 
 This comprehensive documentation explores the complete spectrum of camera technologies available in the SENSING ecosystem, providing detailed technical specifications, implementation guidelines, and application-specific recommendations to help engineers and system integrators make informed decisions for their vision system requirements.
 
+:::tip Export &amp; Compliance Certifications
+Looking for cameras with **CE, FCC, PSE, RCM (Australia), KC, or RoHS** certifications? View the searchable [Product Certifications List](/docs/4_1_Product_Certifications) with direct links to Product Resources.
+:::
+
 ---
 
 ## Camera Technology Solutions

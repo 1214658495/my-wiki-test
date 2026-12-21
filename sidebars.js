@@ -699,7 +699,8 @@ const sidebars = {
       "5_1_sDepth/sDepth"
     ]
   },
-  "4_0_Resources"
+  "4_0_Resources",
+  "4_1_Product_Certifications"
 ]
 };
 

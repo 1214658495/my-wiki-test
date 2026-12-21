@@ -144,6 +144,11 @@ html:is(
   width: 1rem;
 }
 
+.theme-doc-sidebar-menu .menu__link[href="/docs/4_1_Product_Certifications"],
+.theme-doc-sidebar-menu .menu__link[href="/zh-Hans/docs/4_1_Product_Certifications"] {
+  padding-left: calc(var(--ifm-menu-link-padding-horizontal) + 0.75rem);
+}
+
 /* 特殊侧边栏项目的样式 - 英文路径 */
 .theme-doc-sidebar-menu .menu__link[href="/docs/ai"],
 .theme-doc-sidebar-menu .menu__link[href="/docs/6_0_Robotics"],

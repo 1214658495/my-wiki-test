@@ -79,6 +79,7 @@ After selecting your camera, refer to these resources:
 <!-- - [Getting Started Guide](./Getting_Started/index.md) -->
 - <a href="./List_of_Platform_Compatible_with_Camera" target="_blank" rel="noopener noreferrer">Platform Compatibility List</a>
 - <a href="./Getting_Camera_Information" target="_blank" rel="noopener noreferrer">Getting Camera Information</a>
+- [Product Certifications (CE / FCC / PSE / RCM / KC / RoHS)](/docs/4_1_Product_Certifications)
 
 :::tip
 - All product pages feature downloadable datasheets, 3D models, and SerDes configuration files

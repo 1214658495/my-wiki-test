@@ -79,6 +79,7 @@ S56D、S56Y 和 S36A 的分辨率与帧率均为每目输出规格。
 <!-- - [快速入门指南](./Getting_Started/index) -->
 - <a href="./List_of_Platform_Compatible_with_Camera" target="_blank" rel="noopener noreferrer">平台兼容性列表</a>
 - <a href="./Getting_Camera_Information" target="_blank" rel="noopener noreferrer">获取摄像头信息</a>
+- [产品出口认证清单（CE / FCC / PSE / 澳洲 / KC / RoHS）](/zh-Hans/docs/4_1_Product_Certifications)
 
 :::tip
 - 所有产品页面均提供可下载的数据手册、3D 模型和 SerDes 配置文件
