@@ -215,27 +215,27 @@ const sidebars = {
   },
   {
     "type": "category",
-    "label": "全局曝光摄像头",
+    "label": "其他摄像头",
     "collapsed": true,
     "collapsible": true,
     "items": [
       {
         "type": "category",
-        "label": "MIPI CSI-2 摄像头",
+        "label": "全局曝光摄像头",
         "collapsed": true,
         "collapsible": true,
         "items": [
-          "1_3_Global_Shutter_Camera/MIPI_CSI-2_Camera/SG3-IMX900C-MIPI"
+          {
+            "type": "category",
+            "label": "MIPI CSI-2 摄像头",
+            "collapsed": true,
+            "collapsible": true,
+            "items": [
+              "1_3_Global_Shutter_Camera/MIPI_CSI-2_Camera/SG3-IMX900C-MIPI"
+            ]
+          }
         ]
-      }
-    ]
-  },
-  {
-    "type": "category",
-    "label": "其他摄像头",
-    "collapsed": true,
-    "collapsible": true,
-    "items": [
+      },
       {
         "type": "category",
         "label": "低延迟摄像头",
@@ -550,132 +550,148 @@ const sidebars = {
   "3_0_Data_collection_and_Playback",
   {
     "type": "category",
-    "label": "CoaxCapture II",
+    "label": "采集卡与回注卡",
     "collapsed": true,
     "collapsible": true,
     "items": [
       {
         "type": "category",
-        "label": "快速入门",
+        "label": "CoaxCapture II",
         "collapsed": true,
         "collapsible": true,
         "items": [
-          "3_1_GMSL2_3_Camera_Grabber/Getting_Started/Product_Selection_Guide",
-          "3_1_GMSL2_3_Camera_Grabber/Getting_Started/CCG3-8H",
-          "3_1_GMSL2_3_Camera_Grabber/Getting_Started/CCG3-8M"
+          {
+            "type": "category",
+            "label": "快速入门",
+            "collapsed": true,
+            "collapsible": true,
+            "items": [
+              "3_1_GMSL2_3_Camera_Grabber/Getting_Started/Product_Selection_Guide",
+              "3_1_GMSL2_3_Camera_Grabber/Getting_Started/CCG3-8H",
+              "3_1_GMSL2_3_Camera_Grabber/Getting_Started/CCG3-8M"
+            ]
+          },
+          {
+            "type": "category",
+            "label": "应用",
+            "collapsed": true,
+            "collapsible": true,
+            "items": [
+              "3_1_GMSL2_3_Camera_Grabber/Application/CCG3-8H_Application",
+              "3_1_GMSL2_3_Camera_Grabber/Application/CCG3-8M_Application"
+            ]
+          },
+          {
+            "type": "category",
+            "label": "常见问题",
+            "collapsed": true,
+            "collapsible": true,
+            "items": [
+              "3_1_GMSL2_3_Camera_Grabber/FAQ/FAQ_CCG3-8H",
+              "3_1_GMSL2_3_Camera_Grabber/FAQ/FAQ_CCG3-8M"
+            ]
+          }
         ]
       },
       {
         "type": "category",
-        "label": "应用",
+        "label": "GMSL 视频注入卡",
         "collapsed": true,
         "collapsible": true,
         "items": [
-          "3_1_GMSL2_3_Camera_Grabber/Application/CCG3-8H_Application",
-          "3_1_GMSL2_3_Camera_Grabber/Application/CCG3-8M_Application"
-        ]
-      },
-      {
-        "type": "category",
-        "label": "常见问题",
-        "collapsed": true,
-        "collapsible": true,
-        "items": [
-          "3_1_GMSL2_3_Camera_Grabber/FAQ/FAQ_CCG3-8H",
-          "3_1_GMSL2_3_Camera_Grabber/FAQ/FAQ_CCG3-8M"
+          {
+            "type": "category",
+            "label": "快速入门",
+            "collapsed": true,
+            "collapsible": true,
+            "items": [
+              "3_4_GMSL_Video_Injection_Card/Getting_Started/Product_Selection_Guide",
+              "3_4_GMSL_Video_Injection_Card/Getting_Started/CIG4-8H"
+            ]
+          },
+          {
+            "type": "category",
+            "label": "应用",
+            "collapsed": true,
+            "collapsible": true,
+            "items": [
+              "3_4_GMSL_Video_Injection_Card/Application/CIG4-8H_Application"
+            ]
+          },
+          {
+            "type": "category",
+            "label": "常见问题",
+            "collapsed": true,
+            "collapsible": true,
+            "items": [
+              "3_4_GMSL_Video_Injection_Card/FAQ/FAQ_Video_Injection_Card"
+            ]
+          }
         ]
       }
     ]
   },
   {
     "type": "category",
-    "label": "GMSL 视频注入卡",
+    "label": "中继、分流与采集盒",
     "collapsed": true,
     "collapsible": true,
     "items": [
       {
         "type": "category",
-        "label": "快速入门",
+        "label": "GMSL2 摄像头中继器",
         "collapsed": true,
         "collapsible": true,
         "items": [
-          "3_4_GMSL_Video_Injection_Card/Getting_Started/Product_Selection_Guide",
-          "3_4_GMSL_Video_Injection_Card/Getting_Started/CIG4-8H"
+          "3_2_GMSL2_Camera_Repeater/GMSL2_Camera_Repeater",
+          "3_2_GMSL2_Camera_Repeater/Application",
+          "3_2_GMSL2_Camera_Repeater/FAQ"
         ]
       },
       {
         "type": "category",
-        "label": "应用",
+        "label": "GMSL2 摄像头分流器",
         "collapsed": true,
         "collapsible": true,
         "items": [
-          "3_4_GMSL_Video_Injection_Card/Application/CIG4-8H_Application"
+          "3_3_GMSL2_Camera_Splitter/GMSL2_Camera_Splitter",
+          "3_3_GMSL2_Camera_Splitter/Application",
+          "3_3_GMSL2_Camera_Splitter/FAQ"
         ]
       },
       {
         "type": "category",
-        "label": "常见问题",
+        "label": "PANDA",
         "collapsed": true,
         "collapsible": true,
         "items": [
-          "3_4_GMSL_Video_Injection_Card/FAQ/FAQ_Video_Injection_Card"
-        ]
-      }
-    ]
-  },
-  {
-    "type": "category",
-    "label": "GMSL2 摄像头中继器",
-    "collapsed": true,
-    "collapsible": true,
-    "items": [
-      "3_2_GMSL2_Camera_Repeater/GMSL2_Camera_Repeater",
-      "3_2_GMSL2_Camera_Repeater/Application",
-      "3_2_GMSL2_Camera_Repeater/FAQ"
-    ]
-  },
-  {
-    "type": "category",
-    "label": "GMSL2 摄像头分流器",
-    "collapsed": true,
-    "collapsible": true,
-    "items": [
-      "3_3_GMSL2_Camera_Splitter/GMSL2_Camera_Splitter",
-      "3_3_GMSL2_Camera_Splitter/Application",
-      "3_3_GMSL2_Camera_Splitter/FAQ"
-    ]
-  },
-  {
-    "type": "category",
-    "label": "PANDA",
-    "collapsed": true,
-    "collapsible": true,
-    "items": [
-      {
-        "type": "category",
-        "label": "快速入门",
-        "collapsed": true,
-        "collapsible": true,
-        "items": [
-          "3_5_PANDA/Getting_Started/PANDA"
-        ]
-      },
-      {
-        "type": "category",
-        "label": "应用",
-        "collapsed": true,
-        "collapsible": true,
-        "items": [
-          "3_5_PANDA/Application/PANDA_Application"
-        ]
-      },
-      {
-        "type": "category",
-        "label": "常见问题",
-        "collapsed": true,
-        "collapsible": true,
-        "items": [
-          "3_5_PANDA/FAQ/FAQ_PANDA"
+          {
+            "type": "category",
+            "label": "快速入门",
+            "collapsed": true,
+            "collapsible": true,
+            "items": [
+              "3_5_PANDA/Getting_Started/PANDA"
+            ]
+          },
+          {
+            "type": "category",
+            "label": "应用",
+            "collapsed": true,
+            "collapsible": true,
+            "items": [
+              "3_5_PANDA/Application/PANDA_Application"
+            ]
+          },
+          {
+            "type": "category",
+            "label": "常见问题",
+            "collapsed": true,
+            "collapsible": true,
+            "items": [
+              "3_5_PANDA/FAQ/FAQ_PANDA"
+            ]
+          }
         ]
       }
     ]

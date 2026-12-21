@@ -226,5 +226,13 @@
   "sidebar.tutorialSidebar.category.Hot Products": {
     "message": "热门产品",
     "description": "The label for category Hot Products in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Grabbers & Injection Cards": {
+    "message": "采集卡与回注卡",
+    "description": "The label for category Grabbers & Injection Cards in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Repeaters, Splitters & Converters": {
+    "message": "中继、分流与采集盒",
+    "description": "The label for category Repeaters, Splitters & Converters in sidebar tutorialSidebar"
   }
 }

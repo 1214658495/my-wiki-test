@@ -199,8 +199,8 @@ function buildSidebar(isI18n) {
   );
   entries = groupCategories(
     entries,
-    ['1_6_Low_Latency_Camera', '1_7_Event_Based_Camera', '1_9_Night_Vision_Camera',
-      '1_11_Cockpit_Camera', '1_12_Automatic_Defogging_Camera'],
+    ['1_3_Global_Shutter_Camera', '1_6_Low_Latency_Camera', '1_7_Event_Based_Camera',
+      '1_9_Night_Vision_Camera', '1_11_Cockpit_Camera', '1_12_Automatic_Defogging_Camera'],
     { label: isI18n ? '其他摄像头' : 'Other Cameras' }
   );
   entries = groupCategories(
@@ -208,6 +208,16 @@ function buildSidebar(isI18n) {
     ['2_1_NVIDIA_Jetson', '2_2_NVIDIA_Drive_AGX_Orin', '2_4_NVIDIA_Jetson_AGX_Thor',
       '2_6_NVIDIA_IGX_Thor', '2_5_NVIDIA_Holoscan_Sensor_Bridge'],
     { label: 'NVIDIA' }
+  );
+  entries = groupCategories(
+    entries,
+    ['3_1_GMSL2_3_Camera_Grabber', '3_4_GMSL_Video_Injection_Card'],
+    { label: isI18n ? '采集卡与回注卡' : 'Grabbers & Injection Cards' }
+  );
+  entries = groupCategories(
+    entries,
+    ['3_2_GMSL2_Camera_Repeater', '3_3_GMSL2_Camera_Splitter', '3_5_PANDA'],
+    { label: isI18n ? '中继、分流与采集盒' : 'Repeaters, Splitters & Converters' }
   );
   return renderEntries(entries, isI18n);
 }

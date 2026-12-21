@@ -15,6 +15,10 @@
     "message": "产品资源",
     "description": "Navbar item with label Product Resources"
   },
+  "item.label.Certifications": {
+    "message": "产品认证",
+    "description": "Navbar item with label Certifications"
+  },
   "item.label.GitHub": {
     "message": "GitHub",
     "description": "Navbar item with label GitHub"

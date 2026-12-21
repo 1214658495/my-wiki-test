@@ -112,6 +112,13 @@ const config = {
             className: 'nav-btn nav-icon nav-icon-resources',
           },
           {
+            label: 'Certifications',
+            position: 'left',
+            to: '/docs/4_1_Product_Certifications',
+            activeBaseRegex: '^/(zh-Hans/)?docs/4_1_Product_Certifications/?$',
+            className: 'nav-btn nav-icon nav-icon-certifications',
+          },
+          {
             href: 'https://github.com/SENSING-Technology',
             label: 'GitHub',
             position: 'right',

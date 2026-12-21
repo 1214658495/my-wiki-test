@@ -37,7 +37,8 @@
 ├── docs/                          # 英文文档源(结构与排序的事实来源)
 │   ├── *_category_.json           # 每个分类的 label / position / link / collapsed / customProps
 │   ├── home.mdx                   # Wiki 首页, 仅挂载 WikiHome 组件
-│   └── 4_0_Resources.mdx          # 资源页, 挂载 DownloadCenter
+│   ├── 4_0_Resources.mdx          # 资源页, 挂载 DownloadCenter
+│   └── 4_1_Product_Certifications.mdx # 产品认证清单页, 挂载 CertifiedProducts
 ├── i18n/zh-Hans/
 │   ├── docusaurus-plugin-content-docs/
 │   │   ├── current/               # 中文文档镜像, 结构与 docs/ 同构
@@ -45,9 +46,12 @@
 │   │   └── code.json              # i18n 翻译键
 │   └── docusaurus-theme-classic/  # 主题文案翻译
 ├── src/
+│   ├── data/
+│   │   └── certifiedProducts.js   # 认证产品中英文单一数据源(静态兜底 + 搜索索引)
 │   ├── components/
 │   │   ├── WikiHome/              # 首页内容, PAGE_CONTENT 同时维护 en / zh-Hans
 │   │   ├── DownloadCenter.js      # 资源页主组件, OSS CSV + lead API + SN 内参
+│   │   ├── CertifiedProducts/     # 认证清单交互组件, 支持 OSS JSON 热更新与留资下载证书
 │   │   ├── AIHomePanel/           # Wiki AI 聊天面板, 调 Coze
 │   │   ├── AnnotatedImage/        # 百分比坐标图像标注，文字随 MDX 语言维护
 │   │   └── HomepageFeatures/      # 备用 feature 卡组件
@@ -66,7 +70,12 @@
 ├── scripts/
 │   ├── translate-sync.js          # 中文翻译同步, 调 OpenAI GPT-4o
 │   ├── product-visibility.cjs     # 产品下架: 扫描 hidden 分类, 产出 docs exclude 模式
+│   ├── export-certifications-json.cjs # 从 certifiedProducts.js 导出 OSS certifications.json 并巡检 OSS 链接
+│   ├── sync-certifications.py     # 飞书认证总表只读 diff、增量下载加水印、打包 OSS 上传目录
+│   ├── build-cert-manager.cjs     # 构建面向文员的单文件离线认证清单维护与 PDF 水印工具 HTML
 │   └── cache/file_hashes.json     # 翻译同步源文件哈希缓存
+├── tools/
+│   └── cert-manager/              # 认证清单可视化维护工具模板与离线 pdf-lib 引擎(不进入站点发布产物)
 ├── .github/workflows/deploy.yml   # GitHub Pages 部署
 ├── generate-sidebar.js            # 侧边栏生成主程序, 输出两份 sidebars.js
 ├── docusaurus.config.js           # 站点, 导航, i18n, 主题配置
@@ -88,6 +97,7 @@
 | `src/pages/index.js` | 根路径按当前 locale 客户端重定向到对应文档首页(`/docs/home` 或 `/zh-Hans/docs/home`) |
 | `src/components/WikiHome/index.js` | 首页内容唯一源, `PAGE_CONTENT.en` / `PAGE_CONTENT['zh-Hans']` 分别保存两套文案, CTA 和产品卡片入口 |
 | `src/components/DownloadCenter.js` | 资源页: 从 Aliyun OSS CSV 取产品清单, 登记打 lead API, 按 SN 取相机内参；支持 `?model=<型号>` 自动填充并搜索 |
+| `src/components/CertifiedProducts/` | 产品认证清单: 使用 `src/data/certifiedProducts.js` 静态兜底 + 可选从 OSS `configs/certifications.json` 热更新；支持多认证/分类筛选、子型号反查及共享 `sensing_registered_user` 一次登记解锁水印证书 PDF 预览下载 |
 | `src/pages/pdf-viewer.js` | `/pdf-viewer?file=<bucket 内相对 PDF 路径>`，中文 `/zh-Hans/pdf-viewer`；PDF.js canvas 逐页渲染、缩放、下载；依赖 OSS CORS 与 worker 加载 |
 | `src/components/AnnotatedImage/index.js` | 图片上的区域框、编号和引线，坐标为百分比；`items` 和说明文字放在对应语言的 MDX 中，当前用于 EgoSense H6 用户手册 |
 | `src/theme/DocSidebarItem/Category/index.js` | 自定义 linked category 行为, 点击文字进入入口文档, 独立 caret 控制折叠 |
@@ -124,6 +134,19 @@ node scripts/translate-sync.js
 node --check generate-sidebar.js
 node --check scripts/translate-sync.js
 node --check src/pages/index.js
+node --check scripts/export-certifications-json.cjs
+
+# 产品认证清单: 对比飞书最新总表差异(默认只读, 不改文件)
+python scripts/sync-certifications.py --dry-run
+
+# 产品认证清单: 增量下载缺失证书 PDF、加参考水印并导出 OSS JSON(输出在项目外 wiki_docs\Certifications\)
+python scripts/sync-certifications.py --pack
+
+# 产品认证清单: 从当前 certifiedProducts.js 导出 OSS certifications.json 并巡检线上 OSS 证书与 JSON 状态
+node scripts/export-certifications-json.cjs --out "C:\Users\Lenovo\work\wiki_docs\Certifications\OSS_upload_latest\configs\certifications.json" --check-oss
+
+# 产品认证清单: 重新生成面向非技术文员的单文件离线可视化维护工具 HTML(输出至项目外 wiki_docs\Certifications\)
+node scripts/build-cert-manager.cjs
 
 # 搜索索引爬虫(容器, 需要 .env.docsearch)
 yarn typesense-docsearch-scraper
@@ -168,6 +191,19 @@ yarn typesense-docsearch-scraper
 - 导航图标由 `src/css/custom.css` 的 `nav-icon-*` 类控制, 用 CSS mask + `currentColor`, 以保证 hover / active / 深色模式颜色一致. 改图标不要换成固定色 `background-image`
 - 资源页依赖外部服务: OSS CSV, lead API, SN intrinsic 文件, `localStorage`
 - ⚠️ `yarn build` 只能证明页面可构建, **不能证明 OSS / lead API / 下载 / 跨域链路可用**. 资源页改动必须补浏览器交互验证
+
+### 产品认证清单维护（`4_1_Product_Certifications`）
+
+- **结构与单一数据源**：中英文页面（`docs/4_1_Product_Certifications.mdx` 与中文镜像）位于侧边栏 `Product Resources` 下方（`sidebar_position: 51`），数据统一维护在 `src/data/certifiedProducts.js`，无需手改两份 Markdown 表格。
+- **双模式热更新**：前端构建时将 `certifiedProducts.js` 打入静态 HTML（保证首屏秒开与本地站内搜索可索引全部主/子型号），运行时再静默拉取 OSS `configs/certifications.json`；若 OSS 存在合法 JSON 则自动热更新显示，404 或异常时无感回退静态数据。
+- **对外合规边界**：对外只上传经 `scripts/sync-certifications.py` 清洗命名并叠加 `FOR REFERENCE ONLY · SENSING TECH` 浅色水印的独立证书 PDF（`certifications/<Model>_<CERT>.pdf`）；严禁公开 `*_Report.pdf` 完整测试报告、`*_Photo lookup.pdf`、`*_Layout.pdf`、`*_Appearance Drawing.pdf`、代理商申请证书或内部飞书链接。RoHS 检测报告及无水印原件一律走 `support@sensing-world.com` 人工申请。
+- **标准更新流程（两条维护路径）**：
+  - **路径 A（面向非技术文员，零代码，推荐日常小批更新）**：直接双击打开单文件离线工具 `C:\Users\Lenovo\work\wiki_docs\Certifications\SENSING-产品认证清单维护工具.html`（由 `node scripts/build-cert-manager.cjs` 从 `tools/cert-manager/template.html` + 离线 `pdf-lib` + `certifiedProducts.js` 打包生成）→ 点「从线上同步」拉取最新清单 → 在表单中增改产品、拖入原版证书 PDF（浏览器本地自动铺 `FOR REFERENCE ONLY · SENSING TECH` 水印并按纯 ASCII 规范命名）→ 点「导出 OSS 上传包」生成含 `configs/certifications.json` + 水印 PDF + 中文《上传操作说明.txt》的 `.zip` → 上传至阿里云 OSS 后点工具内「巡检线上 PDF 链接」复核全绿。技术人员可定期用工具导出的 `certifiedProducts.js` 覆盖仓库静态数据以同步站内搜索索引。
+  - **路径 B（技术人员从飞书批量同步）**：
+    1. 品质/认证同事在飞书持续维护《各产品出口认证总览表（按型号检索）》及证书文件夹（保持 `*_Cer.pdf` 与 `*_Report.pdf` 分离且允许导出）。
+    2. 运行 `python scripts/sync-certifications.py --dry-run` 查看飞书与 Wiki 的新增型号、新增认证与缺失证书差异。
+    3. 运行 `python scripts/sync-certifications.py --pack`（或单文件 `--watermark-file`）在项目外 `wiki_docs\Certifications\OSS_upload_<日期>\` 生成水印证书与 `configs/certifications.json`；同步更新 `src/data/certifiedProducts.js` 与 `CERTIFICATION_LAST_UPDATED`。
+    4. 将新增证书拖入 OSS `certifications/`、将新版 `certifications.json` 覆盖上传至 OSS `configs/`（如需热生效可立即生效），再运行 `node scripts/export-certifications-json.cjs --check-oss`、`node scripts/build-cert-manager.cjs` 与 `npm.cmd run build` 提交发布。
 
 ### 产品临时下架
 
@@ -238,6 +274,8 @@ yarn typesense-docsearch-scraper
 ## 八. 外部依赖速查
 
 - Aliyun OSS 产品清单: `https://sgword-service.oss-cn-heyuan.aliyuncs.com/configs/models.csv`
+- Aliyun OSS 认证清单热更新配置: `https://sgword-service.oss-cn-heyuan.aliyuncs.com/configs/certifications.json`
+- Aliyun OSS 认证参考证书 PDF: `https://sgword-service.oss-cn-heyuan.aliyuncs.com/certifications/<Model>_<CERT>.pdf`
 - Aliyun OSS SN 内参: `https://sgword-service.oss-cn-heyuan.aliyuncs.com/intrinsics/<SN>.txt`
 - Lead API: `https://ai-api.sensing-world.com/api/lead`
 - 浏览器 `localStorage` 键: `sensing_registered_user`

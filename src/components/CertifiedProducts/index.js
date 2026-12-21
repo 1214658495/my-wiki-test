@@ -10,6 +10,8 @@ import {
 } from '@site/src/data/certifiedProducts';
 import styles from './styles.module.css';
 
+const OSS_BASE_URL = 'https://sgword-service.oss-cn-heyuan.aliyuncs.com/';
+const OSS_CERTIFICATIONS_JSON_URL = `${OSS_BASE_URL}configs/certifications.json`;
 const LEAD_API_URL = 'https://ai-api.sensing-world.com/api/lead';
 const REGISTERED_USER_KEY = 'sensing_registered_user';
 
@@ -147,6 +149,21 @@ function safeReadRegisteredUser() {
     }
     return null;
   }
+}
+
+function isValidRemotePayload(payload) {
+  if (!payload || typeof payload !== 'object') return false;
+  if (!Array.isArray(payload.products) || payload.products.length === 0) return false;
+  return payload.products.every(
+    (p) =>
+      p &&
+      typeof p.id === 'string' &&
+      typeof p.model === 'string' &&
+      p.productType &&
+      typeof p.productType === 'object' &&
+      p.certs &&
+      typeof p.certs === 'object'
+  );
 }
 
 function getUniqueSubmodels(certs) {
@@ -342,6 +359,8 @@ export default function CertifiedProducts() {
   const t = TEXT[locale];
   const location = useLocation();
 
+  const [products, setProducts] = useState(CERTIFIED_PRODUCTS);
+  const [lastUpdated, setLastUpdated] = useState(CERTIFICATION_LAST_UPDATED);
   const [query, setQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedCerts, setSelectedCerts] = useState([]);
@@ -353,6 +372,28 @@ export default function CertifiedProducts() {
 
   useEffect(() => {
     setRegisteredUser(safeReadRegisteredUser());
+  }, []);
+
+  // Optional live refresh from OSS configs/certifications.json; silently falls back to static data if absent.
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch(`${OSS_CERTIFICATIONS_JSON_URL}?t=${Date.now()}`);
+        if (!res.ok) return;
+        const payload = await res.json();
+        if (cancelled || !isValidRemotePayload(payload)) return;
+        setProducts(payload.products);
+        if (typeof payload.lastUpdated === 'string' && payload.lastUpdated.trim()) {
+          setLastUpdated(payload.lastUpdated.trim());
+        }
+      } catch {
+        // Silently keep static bundled certification data as fallback.
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // Optional deep links: ?q=SHW3H&cert=ce,fcc&cat=camera&discontinued=1
@@ -452,14 +493,14 @@ export default function CertifiedProducts() {
   };
 
   const discontinuedCount = useMemo(
-    () => CERTIFIED_PRODUCTS.filter((p) => p.discontinued).length,
-    []
+    () => products.filter((p) => p.discontinued).length,
+    [products]
   );
 
   const stats = useMemo(() => {
     const pool = showDiscontinued
-      ? CERTIFIED_PRODUCTS
-      : CERTIFIED_PRODUCTS.filter((p) => !p.discontinued);
+      ? products
+      : products.filter((p) => !p.discontinued);
     const cameras = pool.filter((p) => p.category !== 'hardware').length;
     const hardware = pool.filter((p) => p.category === 'hardware').length;
     const perCert = {};
@@ -472,18 +513,18 @@ export default function CertifiedProducts() {
       hardware,
       perCert,
     };
-  }, [showDiscontinued]);
+  }, [products, showDiscontinued]);
 
   const categoryCounts = useMemo(() => {
     const counts = { all: 0 };
     for (const c of PRODUCT_CATEGORIES) counts[c.key] = 0;
-    for (const p of CERTIFIED_PRODUCTS) {
+    for (const p of products) {
       if (!showDiscontinued && p.discontinued) continue;
       counts.all += 1;
       counts[p.category] = (counts[p.category] || 0) + 1;
     }
     return counts;
-  }, [showDiscontinued]);
+  }, [products, showDiscontinued]);
 
   const tokens = useMemo(
     () =>
@@ -499,7 +540,7 @@ export default function CertifiedProducts() {
   useEffect(() => {
     if (tokens.length === 0) return;
     const hitIds = [];
-    for (const product of CERTIFIED_PRODUCTS) {
+    for (const product of products) {
       if (getMatchedSubmodels(product, tokens).size > 0) {
         hitIds.push(product.id);
       }
@@ -511,10 +552,10 @@ export default function CertifiedProducts() {
         return next;
       });
     }
-  }, [tokens]);
+  }, [products, tokens]);
 
   const filteredProducts = useMemo(() => {
-    return CERTIFIED_PRODUCTS.filter((product) => {
+    return products.filter((product) => {
       if (!showDiscontinued && product.discontinued) return false;
       if (selectedCategory !== 'all' && product.category !== selectedCategory) return false;
       if (selectedCerts.length > 0) {
@@ -540,11 +581,11 @@ export default function CertifiedProducts() {
       }
       return true;
     });
-  }, [showDiscontinued, selectedCategory, selectedCerts, tokens]);
+  }, [products, showDiscontinued, selectedCategory, selectedCerts, tokens]);
 
   const hiddenDiscontinuedMatches = useMemo(() => {
     if (showDiscontinued || filteredProducts.length > 0) return 0;
-    return CERTIFIED_PRODUCTS.filter((product) => {
+    return products.filter((product) => {
       if (!product.discontinued) return false;
       if (selectedCategory !== 'all' && product.category !== selectedCategory) return false;
       if (selectedCerts.length > 0) {
@@ -570,7 +611,7 @@ export default function CertifiedProducts() {
       }
       return true;
     }).length;
-  }, [showDiscontinued, filteredProducts.length, selectedCategory, selectedCerts, tokens]);
+  }, [products, showDiscontinued, filteredProducts.length, selectedCategory, selectedCerts, tokens]);
 
   const toggleCertFilter = (certKey) => {
     setSelectedCerts((prev) =>
@@ -628,7 +669,7 @@ export default function CertifiedProducts() {
           </div>
           <div className={styles.updatedBadge}>
             <span>{t.updatedLabel}</span>
-            <strong>{CERTIFICATION_LAST_UPDATED}</strong>
+            <strong>{lastUpdated}</strong>
           </div>
         </div>
 
@@ -1046,7 +1087,7 @@ export default function CertifiedProducts() {
 
       {/* Visually hidden static index of all covered sub-models so local search indexes every sub-model */}
       <div className={styles.srOnlySearchIndex} aria-hidden="true">
-        {CERTIFIED_PRODUCTS.map((p) => (
+        {products.map((p) => (
           <span key={`idx-${p.id}`}>
             {p.model} {(p.aliases || []).join(' ')} {getUniqueSubmodels(p.certs).join(' ')}{' '}
           </span>

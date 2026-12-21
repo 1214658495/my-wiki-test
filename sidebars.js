@@ -215,27 +215,27 @@ const sidebars = {
   },
   {
     "type": "category",
-    "label": "Global Shutter Camera",
+    "label": "Other Cameras",
     "collapsed": true,
     "collapsible": true,
     "items": [
       {
         "type": "category",
-        "label": "MIPI CSI-2 Camera",
+        "label": "Global Shutter Camera",
         "collapsed": true,
         "collapsible": true,
         "items": [
-          "1_3_Global_Shutter_Camera/MIPI_CSI-2_Camera/SG3-IMX900C-MIPI"
+          {
+            "type": "category",
+            "label": "MIPI CSI-2 Camera",
+            "collapsed": true,
+            "collapsible": true,
+            "items": [
+              "1_3_Global_Shutter_Camera/MIPI_CSI-2_Camera/SG3-IMX900C-MIPI"
+            ]
+          }
         ]
-      }
-    ]
-  },
-  {
-    "type": "category",
-    "label": "Other Cameras",
-    "collapsed": true,
-    "collapsible": true,
-    "items": [
+      },
       {
         "type": "category",
         "label": "Low Latency Camera",
@@ -550,132 +550,148 @@ const sidebars = {
   "3_0_Data_collection_and_Playback",
   {
     "type": "category",
-    "label": "CoaxCapture II",
+    "label": "Grabbers & Injection Cards",
     "collapsed": true,
     "collapsible": true,
     "items": [
       {
         "type": "category",
-        "label": "Getting Started",
+        "label": "CoaxCapture II",
         "collapsed": true,
         "collapsible": true,
         "items": [
-          "3_1_GMSL2_3_Camera_Grabber/Getting_Started/Product_Selection_Guide",
-          "3_1_GMSL2_3_Camera_Grabber/Getting_Started/CCG3-8H",
-          "3_1_GMSL2_3_Camera_Grabber/Getting_Started/CCG3-8M"
+          {
+            "type": "category",
+            "label": "Getting Started",
+            "collapsed": true,
+            "collapsible": true,
+            "items": [
+              "3_1_GMSL2_3_Camera_Grabber/Getting_Started/Product_Selection_Guide",
+              "3_1_GMSL2_3_Camera_Grabber/Getting_Started/CCG3-8H",
+              "3_1_GMSL2_3_Camera_Grabber/Getting_Started/CCG3-8M"
+            ]
+          },
+          {
+            "type": "category",
+            "label": "Application",
+            "collapsed": true,
+            "collapsible": true,
+            "items": [
+              "3_1_GMSL2_3_Camera_Grabber/Application/CCG3-8H_Application",
+              "3_1_GMSL2_3_Camera_Grabber/Application/CCG3-8M_Application"
+            ]
+          },
+          {
+            "type": "category",
+            "label": "FAQ",
+            "collapsed": true,
+            "collapsible": true,
+            "items": [
+              "3_1_GMSL2_3_Camera_Grabber/FAQ/FAQ_CCG3-8H",
+              "3_1_GMSL2_3_Camera_Grabber/FAQ/FAQ_CCG3-8M"
+            ]
+          }
         ]
       },
       {
         "type": "category",
-        "label": "Application",
+        "label": "CyberCobra",
         "collapsed": true,
         "collapsible": true,
         "items": [
-          "3_1_GMSL2_3_Camera_Grabber/Application/CCG3-8H_Application",
-          "3_1_GMSL2_3_Camera_Grabber/Application/CCG3-8M_Application"
-        ]
-      },
-      {
-        "type": "category",
-        "label": "FAQ",
-        "collapsed": true,
-        "collapsible": true,
-        "items": [
-          "3_1_GMSL2_3_Camera_Grabber/FAQ/FAQ_CCG3-8H",
-          "3_1_GMSL2_3_Camera_Grabber/FAQ/FAQ_CCG3-8M"
+          {
+            "type": "category",
+            "label": "Getting Started",
+            "collapsed": true,
+            "collapsible": true,
+            "items": [
+              "3_4_GMSL_Video_Injection_Card/Getting_Started/Product_Selection_Guide",
+              "3_4_GMSL_Video_Injection_Card/Getting_Started/CIG4-8H"
+            ]
+          },
+          {
+            "type": "category",
+            "label": "Application",
+            "collapsed": true,
+            "collapsible": true,
+            "items": [
+              "3_4_GMSL_Video_Injection_Card/Application/CIG4-8H_Application"
+            ]
+          },
+          {
+            "type": "category",
+            "label": "FAQ",
+            "collapsed": true,
+            "collapsible": true,
+            "items": [
+              "3_4_GMSL_Video_Injection_Card/FAQ/FAQ_Video_Injection_Card"
+            ]
+          }
         ]
       }
     ]
   },
   {
     "type": "category",
-    "label": "CyberCobra",
+    "label": "Repeaters, Splitters & Converters",
     "collapsed": true,
     "collapsible": true,
     "items": [
       {
         "type": "category",
-        "label": "Getting Started",
+        "label": "GMSL2 Camera Repeater",
         "collapsed": true,
         "collapsible": true,
         "items": [
-          "3_4_GMSL_Video_Injection_Card/Getting_Started/Product_Selection_Guide",
-          "3_4_GMSL_Video_Injection_Card/Getting_Started/CIG4-8H"
+          "3_2_GMSL2_Camera_Repeater/GMSL2_Camera_Repeater",
+          "3_2_GMSL2_Camera_Repeater/Application",
+          "3_2_GMSL2_Camera_Repeater/FAQ"
         ]
       },
       {
         "type": "category",
-        "label": "Application",
+        "label": "GMSL2 Camera Splitter",
         "collapsed": true,
         "collapsible": true,
         "items": [
-          "3_4_GMSL_Video_Injection_Card/Application/CIG4-8H_Application"
+          "3_3_GMSL2_Camera_Splitter/GMSL2_Camera_Splitter",
+          "3_3_GMSL2_Camera_Splitter/Application",
+          "3_3_GMSL2_Camera_Splitter/FAQ"
         ]
       },
       {
         "type": "category",
-        "label": "FAQ",
+        "label": "GMSL to USB Converter",
         "collapsed": true,
         "collapsible": true,
         "items": [
-          "3_4_GMSL_Video_Injection_Card/FAQ/FAQ_Video_Injection_Card"
-        ]
-      }
-    ]
-  },
-  {
-    "type": "category",
-    "label": "GMSL2 Camera Repeater",
-    "collapsed": true,
-    "collapsible": true,
-    "items": [
-      "3_2_GMSL2_Camera_Repeater/GMSL2_Camera_Repeater",
-      "3_2_GMSL2_Camera_Repeater/Application",
-      "3_2_GMSL2_Camera_Repeater/FAQ"
-    ]
-  },
-  {
-    "type": "category",
-    "label": "GMSL2 Camera Splitter",
-    "collapsed": true,
-    "collapsible": true,
-    "items": [
-      "3_3_GMSL2_Camera_Splitter/GMSL2_Camera_Splitter",
-      "3_3_GMSL2_Camera_Splitter/Application",
-      "3_3_GMSL2_Camera_Splitter/FAQ"
-    ]
-  },
-  {
-    "type": "category",
-    "label": "GMSL to USB Converter",
-    "collapsed": true,
-    "collapsible": true,
-    "items": [
-      {
-        "type": "category",
-        "label": "Getting Started",
-        "collapsed": true,
-        "collapsible": true,
-        "items": [
-          "3_5_PANDA/Getting_Started/PANDA"
-        ]
-      },
-      {
-        "type": "category",
-        "label": "Application",
-        "collapsed": true,
-        "collapsible": true,
-        "items": [
-          "3_5_PANDA/Application/PANDA_Application"
-        ]
-      },
-      {
-        "type": "category",
-        "label": "FAQ",
-        "collapsed": true,
-        "collapsible": true,
-        "items": [
-          "3_5_PANDA/FAQ/FAQ_PANDA"
+          {
+            "type": "category",
+            "label": "Getting Started",
+            "collapsed": true,
+            "collapsible": true,
+            "items": [
+              "3_5_PANDA/Getting_Started/PANDA"
+            ]
+          },
+          {
+            "type": "category",
+            "label": "Application",
+            "collapsed": true,
+            "collapsible": true,
+            "items": [
+              "3_5_PANDA/Application/PANDA_Application"
+            ]
+          },
+          {
+            "type": "category",
+            "label": "FAQ",
+            "collapsed": true,
+            "collapsible": true,
+            "items": [
+              "3_5_PANDA/FAQ/FAQ_PANDA"
+            ]
+          }
         ]
       }
     ]

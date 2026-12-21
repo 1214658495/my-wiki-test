@@ -1,0 +1,4 @@
+@cantoo/pdf-lib v2.11.1 (maintained fork of pdf-lib with PDF RC4/AES-128/AES-256 decryption support)
+License: MIT License (https://github.com/cantoo-scribe/pdf-lib/blob/master/LICENSE.md)
+Source: https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.11.1/dist/pdf-lib.min.js
+Bundled locally for offline browser-side PDF watermarking in SENSING Product Certifications Manager.
