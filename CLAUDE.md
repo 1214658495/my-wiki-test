@@ -71,11 +71,14 @@
 │   ├── translate-sync.js          # 中文翻译同步, 调 OpenAI GPT-4o
 │   ├── product-visibility.cjs     # 产品下架: 扫描 hidden 分类, 产出 docs exclude 模式
 │   ├── export-certifications-json.cjs # 从 certifiedProducts.js 导出 OSS certifications.json 并巡检 OSS 链接
-│   ├── sync-certifications.py     # 飞书认证总表只读 diff、增量下载加水印、打包 OSS 上传目录
-│   ├── build-cert-manager.cjs     # 构建面向文员的单文件离线认证清单维护与 PDF 水印工具 HTML
+│   ├── sync-certifications.py     # 旧飞书单表认证 diff 与单文件加水印工具
+│   ├── wiki-base.config.json      # 飞书多维表格协同总表坐标(baseToken/tableIds, 不含密钥)
+│   ├── sync-wiki-base.py          # 多人协同主同步引擎: 飞书多维表格 -> models.csv + certifications.json + 增量水印 PDF(预留 OSS 直传)
+│   ├── audit-models-csv.cjs       # 巡检线上/本地 configs/models.csv（重复、脏换行、非 HTTPS 与 404 死链）
+│   ├── build-cert-manager.cjs     # 构建离线单文件可视化维护工具(models.csv + certifications.json + PDF 水印)
 │   └── cache/file_hashes.json     # 翻译同步源文件哈希缓存
 ├── tools/
-│   └── cert-manager/              # 认证清单可视化维护工具模板与离线 pdf-lib 引擎(不进入站点发布产物)
+│   └── cert-manager/              # Wiki 资料可视化维护工具模板与离线 @cantoo/pdf-lib 引擎(不进入站点发布产物)
 ├── .github/workflows/deploy.yml   # GitHub Pages 部署
 ├── generate-sidebar.js            # 侧边栏生成主程序, 输出两份 sidebars.js
 ├── docusaurus.config.js           # 站点, 导航, i18n, 主题配置
@@ -145,7 +148,16 @@ python scripts/sync-certifications.py --pack
 # 产品认证清单: 从当前 certifiedProducts.js 导出 OSS certifications.json 并巡检线上 OSS 证书与 JSON 状态
 node scripts/export-certifications-json.cjs --out "C:\Users\Lenovo\work\wiki_docs\Certifications\OSS_upload_latest\configs\certifications.json" --check-oss
 
-# 产品认证清单: 重新生成面向非技术文员的单文件离线可视化维护工具 HTML(输出至项目外 wiki_docs\Certifications\)
+# 多人协同主入口: 从飞书多维表格《SENSING Wiki 资料协同总表》只读预检 / 一键生成 OSS 上传包（models.csv + certifications.json + 增量水印 PDF）
+python scripts/sync-wiki-base.py --dry-run
+python scripts/sync-wiki-base.py --pack
+# 可选: 同步回仓库静态兜底（准备发版提交时用）；未来拿到阿里云 RAM AK/SK 后可加 --upload-oss 直传 OSS
+python scripts/sync-wiki-base.py --pack --sync-repo
+
+# 产品资源清单: 巡检线上或本地 configs/models.csv（死链/非 HTTPS/脏换行/重复型号）
+node scripts/audit-models-csv.cjs
+
+# Wiki 资料维护工具: 重新生成面向非技术文员的单文件离线二合一工具 HTML（输出至项目外 wiki_docs\Certifications\SENSING-Wiki资料维护工具.html）
 node scripts/build-cert-manager.cjs
 
 # 搜索索引爬虫(容器, 需要 .env.docsearch)
@@ -189,7 +201,7 @@ yarn typesense-docsearch-scraper
 
 - 导航项名称已统一为 `Product Resources`(不是旧的 `Downloads`), 文案 / 侧边栏 / 中文翻译要一致
 - 导航图标由 `src/css/custom.css` 的 `nav-icon-*` 类控制, 用 CSS mask + `currentColor`, 以保证 hover / active / 深色模式颜色一致. 改图标不要换成固定色 `background-image`
-- 资源页依赖外部服务: OSS CSV, lead API, SN intrinsic 文件, `localStorage`
+- 资源页依赖外部服务: OSS CSV（支持 `datasheetZhUrl` / `datasheetEnUrl` 中英文分列规格书与向后兼容 `datasheetUrl` 兜底；中文站优先中文规格书，英文站优先英文规格书，PDF 自动配对站内 `/pdf-viewer` 预览）, lead API, SN intrinsic 文件, `localStorage`
 - ⚠️ `yarn build` 只能证明页面可构建, **不能证明 OSS / lead API / 下载 / 跨域链路可用**. 资源页改动必须补浏览器交互验证
 
 ### 产品认证清单维护（`4_1_Product_Certifications`）
@@ -197,13 +209,13 @@ yarn typesense-docsearch-scraper
 - **结构与单一数据源**：中英文页面（`docs/4_1_Product_Certifications.mdx` 与中文镜像）位于侧边栏 `Product Resources` 下方（`sidebar_position: 51`），数据统一维护在 `src/data/certifiedProducts.js`，无需手改两份 Markdown 表格。
 - **双模式热更新**：前端构建时将 `certifiedProducts.js` 打入静态 HTML（保证首屏秒开与本地站内搜索可索引全部主/子型号），运行时再静默拉取 OSS `configs/certifications.json`；若 OSS 存在合法 JSON 则自动热更新显示，404 或异常时无感回退静态数据。
 - **对外合规边界**：对外只上传经 `scripts/sync-certifications.py` 清洗命名并叠加 `FOR REFERENCE ONLY · SENSING TECH` 浅色水印的独立证书 PDF（`certifications/<Model>_<CERT>.pdf`）；严禁公开 `*_Report.pdf` 完整测试报告、`*_Photo lookup.pdf`、`*_Layout.pdf`、`*_Appearance Drawing.pdf`、代理商申请证书或内部飞书链接。RoHS 检测报告及无水印原件一律走 `support@sensing-world.com` 人工申请。
-- **标准更新流程（两条维护路径）**：
-  - **路径 A（面向非技术文员，零代码，推荐日常小批更新）**：直接双击打开单文件离线工具 `C:\Users\Lenovo\work\wiki_docs\Certifications\SENSING-产品认证清单维护工具.html`（由 `node scripts/build-cert-manager.cjs` 从 `tools/cert-manager/template.html` + 离线 `pdf-lib` + `certifiedProducts.js` 打包生成）→ 点「从线上同步」拉取最新清单 → 在表单中增改产品、拖入原版证书 PDF（浏览器本地自动铺 `FOR REFERENCE ONLY · SENSING TECH` 水印并按纯 ASCII 规范命名）→ 点「导出 OSS 上传包」生成含 `configs/certifications.json` + 水印 PDF + 中文《上传操作说明.txt》的 `.zip` → 上传至阿里云 OSS 后点工具内「巡检线上 PDF 链接」复核全绿。技术人员可定期用工具导出的 `certifiedProducts.js` 覆盖仓库静态数据以同步站内搜索索引。
-  - **路径 B（技术人员从飞书批量同步）**：
-    1. 品质/认证同事在飞书持续维护《各产品出口认证总览表（按型号检索）》及证书文件夹（保持 `*_Cer.pdf` 与 `*_Report.pdf` 分离且允许导出）。
-    2. 运行 `python scripts/sync-certifications.py --dry-run` 查看飞书与 Wiki 的新增型号、新增认证与缺失证书差异。
-    3. 运行 `python scripts/sync-certifications.py --pack`（或单文件 `--watermark-file`）在项目外 `wiki_docs\Certifications\OSS_upload_<日期>\` 生成水印证书与 `configs/certifications.json`；同步更新 `src/data/certifiedProducts.js` 与 `CERTIFICATION_LAST_UPDATED`。
-    4. 将新增证书拖入 OSS `certifications/`、将新版 `certifications.json` 覆盖上传至 OSS `configs/`（如需热生效可立即生效），再运行 `node scripts/export-certifications-json.cjs --check-oss`、`node scripts/build-cert-manager.cjs` 与 `npm.cmd run build` 提交发布。
+- **标准更新流程（推荐多人协同主路径）**：
+  - **主路径（多人在线协同 · 飞书多维表格 → 一键同步 OSS，推荐）**：
+    1. 业务/品质/技术支持多位同事直接在飞书多维表格《SENSING Wiki 资料协同总表》（`https://autosensee.feishu.cn/base/CXf1bHFoCawszEsy3pfcxi04nrL`，配置位于 `scripts/wiki-base.config.json`）在线维护两张表：《产品资源总表》（`tblb65HLXwZqZFbW`）与《产品认证总表》（`tblak2SS6pZpXxWP`）；新证书直接把原版 `*_Cer.pdf` 拖进对应附件格即可，无需接触 OSS 或代码。
+    2. 双击本机 `C:\Users\Lenovo\work\wiki_docs\Certifications\一键同步飞书到OSS上传包.bat`（或运行 `python scripts/sync-wiki-base.py --pack`），脚本自动读取两张表、清洗规范化 URL、对新增/替换的附件做增量下载与参考水印叠加、并发巡检全部资源链接，并在 `wiki_docs\Certifications\OSS_upload_base_<日期>\` 生成 `configs/models.csv`、`configs/certifications.json`、增量 `certifications/*.pdf` 与中文上传指南。
+    3. 将生成的上传包覆盖传到阿里云 OSS 对应目录即刻线上热生效；待以后开通受限阿里云 RAM 子账号 AK/SK 后，可直接在环境变量注入 `ALIYUN_OSS_ACCESS_KEY_ID` / `ALIYUN_OSS_ACCESS_KEY_SECRET` 并带 `--upload-oss`（或接入 GitHub Actions）实现全自动发布。
+    4. 准备日常发版提交时，加 `--sync-repo` 同步更新 `src/data/certifiedProducts.js` 再 `npm.cmd run build`，保持站内静态搜索索引最新。
+  - **备用离线路径（单人本地可视化工具）**：如遇无法访问飞书的离线应急场景，可双击 `C:\Users\Lenovo\work\wiki_docs\Certifications\SENSING-Wiki资料维护工具.html`（由 `node scripts/build-cert-manager.cjs` 生成）在浏览器本地完成编辑、加密证书加水印与导出。
 
 ### 产品临时下架
 

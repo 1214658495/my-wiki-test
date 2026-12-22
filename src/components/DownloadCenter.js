@@ -54,7 +54,10 @@ const TEXT = {
     resultsCount: (n) => `${n} ${n === 1 ? 'model' : 'models'}`,
     discontinued: 'Discontinued',
     previewPdf: 'Preview PDF',
+    previewShort: 'Preview',
     datasheet: 'Datasheet',
+    datasheetEn: 'Datasheet (EN)',
+    datasheetZh: 'Datasheet (CN)',
     model3d: '3D Model',
     initScript: 'SerDes Init Script',
     imageSamples: 'Image Samples',
@@ -110,7 +113,10 @@ const TEXT = {
     resultsCount: (n) => `共 ${n} 个型号`,
     discontinued: '已停产',
     previewPdf: '在线预览',
+    previewShort: '预览',
     datasheet: '规格书',
+    datasheetEn: '规格书（英文）',
+    datasheetZh: '规格书（中文）',
     model3d: '3D 数模',
     initScript: 'SerDes 初始化脚本',
     imageSamples: '图像样张',
@@ -167,6 +173,47 @@ function getPdfPreviewUrl(rawUrl, isZh) {
   }
   const base = isZh ? '/zh-Hans/pdf-viewer' : '/pdf-viewer';
   return `${base}?file=${encodeURIComponent(relPath)}`;
+}
+
+function getDatasheetEntries(item, isZh, t) {
+  const zhUrl = (item.datasheetZhUrl || '').trim();
+  const enUrl = (item.datasheetEnUrl || '').trim();
+  const entries = [];
+
+  if (zhUrl || enUrl) {
+    const ordered = isZh
+      ? [
+          { key: 'zh', url: zhUrl, label: t.datasheetZh, leadTag: 'Datasheet-CN' },
+          { key: 'en', url: enUrl, label: t.datasheetEn, leadTag: 'Datasheet-EN' },
+        ]
+      : [
+          { key: 'en', url: enUrl, label: t.datasheetEn, leadTag: 'Datasheet-EN' },
+          { key: 'zh', url: zhUrl, label: t.datasheetZh, leadTag: 'Datasheet-CN' },
+        ];
+    for (const entry of ordered) {
+      if (entry.url) {
+        entries.push({
+          ...entry,
+          primary: entries.length === 0,
+          previewUrl: getPdfPreviewUrl(entry.url, isZh),
+        });
+      }
+    }
+    return entries;
+  }
+
+  const legacyUrl = (item.datasheetUrl || '').trim();
+  if (legacyUrl) {
+    entries.push({
+      key: 'default',
+      url: legacyUrl,
+      label: t.datasheet,
+      leadTag: 'Datasheet',
+      primary: true,
+      previewUrl: getPdfPreviewUrl(legacyUrl, isZh),
+    });
+  }
+  return entries;
 }
 
 function filterAndSortModels(models, query) {
@@ -837,10 +884,10 @@ export default function DownloadCenter() {
           </div>
           <div className={styles.resultList}>
             {results.map((item, index) => {
-              const isDiscontinued = /discontinued/i.test(item.description || '');
-              const pdfPreviewUrl = getPdfPreviewUrl(item.datasheetUrl, isZh);
+              const isDiscontinued = /discontinued|停产/i.test(item.description || '');
+              const datasheets = getDatasheetEntries(item, isZh, t);
               const hasAnyFile = Boolean(
-                item.datasheetUrl ||
+                datasheets.length > 0 ||
                   item.model3dUrl ||
                   item.registerConfigUrl ||
                   item.imageSamplesUrl ||
@@ -859,32 +906,54 @@ export default function DownloadCenter() {
 
                   {hasAnyFile ? (
                     <div className={styles.resourceActions}>
-                      {item.datasheetUrl && (
-                        <button
-                          type="button"
-                          className={`${styles.resBtn} ${styles.resBtnPrimary}`}
-                          onClick={() =>
-                            handleDownloadRequest(item.datasheetUrl, `${item.modelName}-Datasheet`)
-                          }
-                        >
-                          <DocIcon />
-                          {t.datasheet}
-                        </button>
-                      )}
-                      {pdfPreviewUrl && (
-                        <button
-                          type="button"
-                          className={styles.resBtn}
-                          onClick={() =>
-                            handleDownloadRequest(
-                              pdfPreviewUrl,
-                              `${item.modelName}-Datasheet-Preview`
-                            )
-                          }
-                        >
-                          <EyeIcon />
-                          {t.previewPdf}
-                        </button>
+                      {datasheets.map((ds) =>
+                        ds.previewUrl ? (
+                          <span
+                            key={ds.key}
+                            className={`${styles.resBtnGroup} ${
+                              ds.primary ? styles.resBtnGroupPrimary : ''
+                            }`}
+                          >
+                            <button
+                              type="button"
+                              className={styles.resGroupMain}
+                              onClick={() =>
+                                handleDownloadRequest(ds.url, `${item.modelName}-${ds.leadTag}`)
+                              }
+                            >
+                              <DocIcon />
+                              {ds.label}
+                            </button>
+                            <button
+                              type="button"
+                              className={styles.resGroupPreview}
+                              title={`${ds.label} · ${t.previewPdf}`}
+                              onClick={() =>
+                                handleDownloadRequest(
+                                  ds.previewUrl,
+                                  `${item.modelName}-${ds.leadTag}-Preview`
+                                )
+                              }
+                            >
+                              <EyeIcon />
+                              {t.previewShort}
+                            </button>
+                          </span>
+                        ) : (
+                          <button
+                            key={ds.key}
+                            type="button"
+                            className={`${styles.resBtn} ${
+                              ds.primary ? styles.resBtnPrimary : ''
+                            }`}
+                            onClick={() =>
+                              handleDownloadRequest(ds.url, `${item.modelName}-${ds.leadTag}`)
+                            }
+                          >
+                            <DocIcon />
+                            {ds.label}
+                          </button>
+                        )
                       )}
                       {item.model3dUrl && (
                         <button

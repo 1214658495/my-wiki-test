@@ -424,6 +424,69 @@
   color: #ffffff;
 }
 
+.resBtnGroup {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--ifm-background-surface-color);
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.resBtnGroup:hover {
+  border-color: var(--sensing-primary);
+  transform: translateY(-1px);
+}
+
+.resBtnGroupPrimary {
+  border-color: rgba(1, 168, 158, 0.48);
+  background: rgba(1, 168, 158, 0.09);
+}
+
+.resGroupMain,
+.resGroupPreview {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.42rem 0.78rem;
+  border: none;
+  background: transparent;
+  color: var(--ifm-font-color-base);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.resBtnGroupPrimary .resGroupMain,
+.resBtnGroupPrimary .resGroupPreview {
+  color: var(--sensing-primary-dark);
+}
+
+.resGroupPreview {
+  padding: 0.42rem 0.68rem;
+  border-left: 1px solid var(--ifm-color-emphasis-200);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.resBtnGroupPrimary .resGroupPreview {
+  border-left-color: rgba(1, 168, 158, 0.28);
+}
+
+.resGroupMain:hover,
+.resGroupPreview:hover {
+  background: rgba(1, 168, 158, 0.12);
+  color: var(--sensing-primary-dark);
+}
+
+.resBtnGroupPrimary .resGroupMain:hover,
+.resBtnGroupPrimary .resGroupPreview:hover {
+  background: var(--sensing-primary);
+  color: #ffffff;
+}
+
 .noFilesHint {
   font-size: 0.84rem;
   color: var(--ifm-color-emphasis-600);
@@ -657,11 +720,17 @@
 [data-theme='dark'] .snHelper a,
 [data-theme='dark'] .resetUserBtn,
 [data-theme='dark'] .resBtn:hover,
-[data-theme='dark'] .resBtnPrimary {
+[data-theme='dark'] .resBtnPrimary,
+[data-theme='dark'] .resBtnGroupPrimary .resGroupMain,
+[data-theme='dark'] .resBtnGroupPrimary .resGroupPreview,
+[data-theme='dark'] .resGroupMain:hover,
+[data-theme='dark'] .resGroupPreview:hover {
   color: #70eee5;
 }
 
-[data-theme='dark'] .resBtnPrimary:hover {
+[data-theme='dark'] .resBtnPrimary:hover,
+[data-theme='dark'] .resBtnGroupPrimary .resGroupMain:hover,
+[data-theme='dark'] .resBtnGroupPrimary .resGroupPreview:hover {
   background: #01a89e;
   border-color: #01a89e;
   color: #ffffff;

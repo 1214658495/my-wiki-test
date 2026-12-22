@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>SENSING 产品认证清单维护工具</title>
+<title>SENSING Wiki 资料维护工具（产品资源 + 认证清单）</title>
 <style>
 :root {
   --brand: #008f8f;
@@ -35,11 +35,7 @@ html, body {
   font-size: 14px;
   line-height: 1.55;
 }
-
-button, input, select, textarea {
-  font-family: inherit;
-  font-size: 14px;
-}
+button, input, select, textarea { font-family: inherit; font-size: 14px; }
 
 /* Header */
 .topbar {
@@ -51,9 +47,9 @@ button, input, select, textarea {
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
 }
 .topbar-inner {
-  max-width: 1400px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 12px 20px;
+  padding: 10px 20px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -63,11 +59,11 @@ button, input, select, textarea {
 .brand-box {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
 }
 .brand-logo {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 10px;
   background: linear-gradient(135deg, #00a3a3, #007272);
   color: #fff;
@@ -76,18 +72,52 @@ button, input, select, textarea {
   justify-content: center;
   font-weight: 800;
   font-size: 18px;
-  letter-spacing: -0.5px;
   flex-shrink: 0;
 }
-.brand-title {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--text);
+.brand-title { margin: 0; font-size: 16px; font-weight: 700; color: var(--text); }
+.brand-sub { font-size: 11.5px; color: var(--muted); }
+
+/* Module switcher */
+.module-switch {
+  display: inline-flex;
+  background: #edf3f5;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
 }
-.brand-sub {
-  font-size: 12px;
+.mod-tab {
+  border: none;
+  background: transparent;
   color: var(--muted);
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.mod-tab:hover { color: var(--text); }
+.mod-tab.active {
+  background: #ffffff;
+  color: var(--brand-dark);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.mod-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #dde7eb;
+  color: #3f5561;
+}
+.mod-tab.active .mod-pill {
+  background: var(--brand-soft);
+  color: var(--brand-dark);
 }
 
 .topbar-actions {
@@ -96,6 +126,8 @@ button, input, select, textarea {
   align-items: center;
   gap: 8px;
 }
+.action-group { display: none; align-items: center; gap: 8px; flex-wrap: wrap; }
+.action-group.active { display: flex; }
 
 .date-chip {
   display: inline-flex;
@@ -104,8 +136,8 @@ button, input, select, textarea {
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 5px 10px;
-  font-size: 12.5px;
+  padding: 5px 9px;
+  font-size: 12px;
   color: var(--muted);
 }
 .date-chip input[type="date"] {
@@ -113,7 +145,7 @@ button, input, select, textarea {
   background: transparent;
   color: var(--text);
   font-weight: 600;
-  font-size: 13px;
+  font-size: 12.5px;
   outline: none;
   cursor: pointer;
 }
@@ -123,11 +155,11 @@ button, input, select, textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
   border: 1px solid var(--border);
   background: #fff;
   color: var(--text);
-  padding: 8px 13px;
+  padding: 7px 12px;
   border-radius: 8px;
   font-weight: 600;
   font-size: 13px;
@@ -137,39 +169,22 @@ button, input, select, textarea {
 }
 .btn:hover { background: #f2f6f8; border-color: #c5d4dc; }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-.btn-primary {
-  background: var(--brand);
-  border-color: var(--brand);
-  color: #fff;
-}
+.btn-primary { background: var(--brand); border-color: var(--brand); color: #fff; }
 .btn-primary:hover { background: var(--brand-dark); border-color: var(--brand-dark); }
-.btn-soft {
-  background: var(--brand-soft);
-  border-color: var(--brand-border);
-  color: var(--brand-dark);
-}
+.btn-soft { background: var(--brand-soft); border-color: var(--brand-border); color: var(--brand-dark); }
 .btn-soft:hover { background: #d6efef; }
-.btn-warn {
-  background: var(--warn-soft);
-  border-color: #f3d096;
-  color: #9a5204;
-}
-.btn-warn:hover { background: #fde9c9; }
-.btn-danger {
-  background: var(--danger-soft);
-  border-color: #f4c2c2;
-  color: var(--danger);
-}
+.btn-warn { background: var(--warn-soft); border-color: #f3d096; color: #9a5204; }
+.btn-danger { background: var(--danger-soft); border-color: #f4c2c2; color: var(--danger); }
 .btn-danger:hover { background: #fbdada; }
-.btn-sm { padding: 5px 9px; font-size: 12px; border-radius: 6px; }
+.btn-sm { padding: 4px 8px; font-size: 12px; border-radius: 6px; }
 
 .badge-count {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 19px;
-  height: 19px;
-  padding: 0 6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
   border-radius: 999px;
   background: #ff7a1a;
   color: #fff;
@@ -177,20 +192,22 @@ button, input, select, textarea {
   font-weight: 700;
 }
 
-/* Main container */
+/* Main container & views */
 .container {
-  max-width: 1400px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 18px 20px 60px;
+  padding: 16px 20px 60px;
 }
+.module-view { display: none; }
+.module-view.active { display: block; }
 
 /* Guide banner */
 .guide-banner {
   background: linear-gradient(90deg, #e9f8f8, #f4fbfb);
   border: 1px solid var(--brand-border);
   border-radius: var(--radius);
-  padding: 12px 16px;
-  margin-bottom: 16px;
+  padding: 11px 16px;
+  margin-bottom: 14px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -201,15 +218,11 @@ button, input, select, textarea {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 18px;
+  gap: 8px 18px;
   font-size: 13px;
   color: #164949;
 }
-.guide-step {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
+.guide-step { display: inline-flex; align-items: center; gap: 7px; }
 .step-num {
   width: 20px;
   height: 20px;
@@ -230,7 +243,7 @@ button, input, select, textarea {
   border: 1px solid #f4d39e;
   color: #824405;
   border-radius: 10px;
-  padding: 10px 14px;
+  padding: 9px 14px;
   margin-bottom: 14px;
   display: none;
   align-items: center;
@@ -243,50 +256,36 @@ button, input, select, textarea {
 /* KPI row */
 .kpi-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 .kpi-card {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 13px 16px;
+  padding: 12px 16px;
   box-shadow: var(--shadow);
 }
-.kpi-label {
-  font-size: 12px;
-  color: var(--muted);
-  margin-bottom: 4px;
-}
-.kpi-value {
-  font-size: 24px;
-  font-weight: 800;
-  color: var(--text);
-  line-height: 1.2;
-}
-.kpi-card.highlight {
-  border-color: #f4c68c;
-  background: #fffaf2;
-}
+.kpi-label { font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+.kpi-value { font-size: 23px; font-weight: 800; color: var(--text); line-height: 1.2; }
+.kpi-card.highlight { border-color: #f4c68c; background: #fffaf2; }
 .kpi-card.highlight .kpi-value { color: #c46304; }
-.kpi-sub {
-  font-size: 11.5px;
-  color: var(--muted);
-  margin-top: 3px;
-}
+.kpi-card.danger-hl { border-color: #f4b7b7; background: #fff7f7; }
+.kpi-card.danger-hl .kpi-value { color: var(--danger); }
+.kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
 
 /* Toolbar */
 .toolbar {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius) var(--radius) 0 0;
-  padding: 14px 16px;
+  padding: 12px 16px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 .toolbar-left {
   display: flex;
@@ -296,9 +295,9 @@ button, input, select, textarea {
   flex: 1;
 }
 .search-input {
-  min-width: 260px;
+  min-width: 240px;
   flex: 1;
-  max-width: 400px;
+  max-width: 390px;
   padding: 8px 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -310,12 +309,7 @@ button, input, select, textarea {
   background: #fff;
   box-shadow: 0 0 0 3px rgba(0, 143, 143, 0.12);
 }
-
-.filter-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
+.filter-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
 .tab-btn {
   border: 1px solid var(--border);
   background: #fff;
@@ -326,11 +320,7 @@ button, input, select, textarea {
   font-weight: 600;
   cursor: pointer;
 }
-.tab-btn.active {
-  background: var(--brand);
-  border-color: var(--brand);
-  color: #fff;
-}
+.tab-btn.active { background: var(--brand); border-color: var(--brand); color: #fff; }
 
 /* Table */
 .table-wrap {
@@ -341,48 +331,33 @@ button, input, select, textarea {
   overflow-x: auto;
   box-shadow: var(--shadow);
 }
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 980px;
-}
+table { width: 100%; border-collapse: collapse; min-width: 960px; }
 thead th {
   background: #f6f9fa;
   color: var(--muted);
   font-size: 12px;
   font-weight: 700;
   text-align: left;
-  padding: 11px 12px;
+  padding: 10px 12px;
   border-bottom: 1px solid var(--border);
   white-space: nowrap;
 }
 thead th.center, tbody td.center { text-align: center; }
-tbody tr {
-  border-bottom: 1px solid #edf2f5;
-  transition: background 0.12s ease;
-}
+tbody tr { border-bottom: 1px solid #edf2f5; transition: background 0.12s ease; }
 tbody tr:hover { background: #f8fcfc; }
 tbody tr.discontinued-row { background: #fafafa; }
 tbody tr.discontinued-row:hover { background: #f4f6f7; }
-tbody td {
-  padding: 11px 12px;
-  vertical-align: middle;
-}
+tbody td { padding: 10px 12px; vertical-align: middle; }
 
-.order-btns {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  align-items: center;
-}
+.order-btns { display: flex; flex-direction: column; gap: 2px; align-items: center; }
 .icon-btn {
   width: 22px;
-  height: 20px;
+  height: 19px;
   border: 1px solid var(--border);
   background: #fff;
   border-radius: 4px;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1;
   color: var(--muted);
   padding: 0;
@@ -404,11 +379,9 @@ tbody td {
   flex-wrap: wrap;
   gap: 6px;
 }
-.model-meta {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 2px;
-}
+.model-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.model-meta.missing { color: #b87308; font-style: italic; }
+
 .tag {
   display: inline-block;
   padding: 1px 7px;
@@ -420,7 +393,7 @@ tbody td {
 .tag-hw { background: #eef1fb; color: #394ea0; }
 .tag-disc { background: #eee; color: #666; }
 
-/* Cert pill inside table */
+/* Status pills inside tables */
 .cert-pill {
   display: inline-flex;
   align-items: center;
@@ -434,40 +407,17 @@ tbody td {
   border: 1px solid transparent;
   white-space: nowrap;
 }
-.cert-pill.none {
-  background: transparent;
-  color: #b7c4cc;
-  cursor: pointer;
-}
+.cert-pill.none { background: transparent; color: #b7c4cc; }
 .cert-pill.none:hover { background: #f2f5f7; color: var(--muted); }
-.cert-pill.pdf-ok {
-  background: var(--ok-soft);
-  color: #0b7451;
-  border-color: #b5e7d5;
-}
-.cert-pill.pdf-new {
-  background: var(--warn-soft);
-  color: #9e5202;
-  border-color: #f3cb89;
-}
-.cert-pill.pdf-miss {
-  background: var(--danger-soft);
-  color: var(--danger);
-  border-color: #f2b7b7;
-}
-.cert-pill.email-only {
-  background: #f2f8f5;
-  color: #2f725b;
-  border: 1px dashed #9fd3bf;
-}
+.cert-pill.pdf-ok { background: var(--ok-soft); color: #0b7451; border-color: #b5e7d5; }
+.cert-pill.pdf-new { background: var(--warn-soft); color: #9e5202; border-color: #f3cb89; }
+.cert-pill.pdf-miss { background: var(--danger-soft); color: var(--danger); border-color: #f2b7b7; }
+.cert-pill.email-only { background: #f2f8f5; color: #2f725b; border: 1px dashed #9fd3bf; }
+.cert-pill.res-set { background: var(--brand-soft); color: var(--brand-dark); border-color: var(--brand-border); }
 
-.row-actions {
-  display: flex;
-  gap: 6px;
-  justify-content: flex-end;
-}
+.row-actions { display: flex; gap: 5px; justify-content: flex-end; }
 
-/* Drawer / Modal */
+/* Drawers & Modals */
 .backdrop {
   position: fixed;
   inset: 0;
@@ -477,14 +427,10 @@ tbody td {
   justify-content: flex-end;
 }
 .backdrop.open { display: flex; }
-.backdrop.center-modal {
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
+.backdrop.center-modal { justify-content: center; align-items: center; padding: 20px; }
 
 .drawer {
-  width: min(760px, 100vw);
+  width: min(780px, 100vw);
   height: 100vh;
   background: #fff;
   display: flex;
@@ -501,9 +447,8 @@ tbody td {
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
   overflow: hidden;
 }
-
 .panel-head {
-  padding: 16px 20px;
+  padding: 15px 20px;
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
@@ -511,11 +456,7 @@ tbody td {
   gap: 12px;
   background: #fbfdfe;
 }
-.panel-head h2 {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 700;
-}
+.panel-head h2 { margin: 0; font-size: 16.5px; font-weight: 700; }
 .close-x {
   width: 32px;
   height: 32px;
@@ -527,12 +468,7 @@ tbody td {
   color: var(--muted);
 }
 .close-x:hover { background: #f2f5f7; color: var(--text); }
-
-.panel-body {
-  padding: 18px 20px;
-  overflow-y: auto;
-  flex: 1;
-}
+.panel-body { padding: 18px 20px; overflow-y: auto; flex: 1; }
 .panel-foot {
   padding: 13px 20px;
   border-top: 1px solid var(--border);
@@ -544,7 +480,7 @@ tbody td {
   flex-wrap: wrap;
 }
 
-/* Form elements */
+/* Forms */
 .section-title {
   font-size: 14px;
   font-weight: 700;
@@ -555,30 +491,17 @@ tbody td {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 .section-title:first-child { margin-top: 0; }
-
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .form-grid .full { grid-column: 1 / -1; }
-@media (max-width: 640px) {
-  .form-grid { grid-template-columns: 1fr; }
-}
+@media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
 
-.field label {
-  display: block;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: #344752;
-  margin-bottom: 4px;
-}
+.field label { display: block; font-size: 12.5px; font-weight: 600; color: #344752; margin-bottom: 4px; }
 .field .req { color: var(--danger); }
-.field input[type="text"],
-.field select,
-.field textarea {
+.field input[type="text"], .field select, .field textarea {
   width: 100%;
   padding: 8px 10px;
   border: 1px solid var(--border);
@@ -587,25 +510,14 @@ tbody td {
   color: var(--text);
   outline: none;
 }
-.field input[type="text"]:focus,
-.field select:focus,
-.field textarea:focus {
+.field input[type="text"]:focus, .field select:focus, .field textarea:focus {
   border-color: var(--brand);
   box-shadow: 0 0 0 3px rgba(0, 143, 143, 0.12);
 }
-.field textarea { resize: vertical; min-height: 76px; }
-.field-hint {
-  font-size: 11.5px;
-  color: var(--muted);
-  margin-top: 3px;
-}
+.field textarea { resize: vertical; min-height: 74px; }
+.field-hint { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
 
-.preset-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 6px;
-}
+.preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .preset-chip {
   font-size: 11.5px;
   padding: 3px 8px;
@@ -626,21 +538,47 @@ tbody td {
   border-radius: 8px;
   background: #fafcfd;
 }
-.switch-row input[type="checkbox"] {
-  width: 17px;
-  height: 17px;
-  accent-color: var(--brand);
-  cursor: pointer;
-}
+.switch-row input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--brand); cursor: pointer; }
 
-/* Cert editor cards */
-.cert-card {
+/* Resource URL Editor Cards (models.csv module) */
+.res-url-card {
   border: 1px solid var(--border);
   border-radius: 10px;
-  margin-bottom: 12px;
-  overflow: hidden;
-  background: #fff;
+  padding: 11px 13px;
+  margin-bottom: 10px;
+  background: #fbfdfe;
 }
+.res-url-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.res-url-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.res-url-row input {
+  flex: 1;
+  min-width: 240px;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 12.5px;
+}
+.url-probe-msg {
+  font-size: 12px;
+  margin-top: 5px;
+  min-height: 16px;
+}
+.url-probe-msg.ok { color: var(--ok); font-weight: 600; }
+.url-probe-msg.err { color: var(--danger); font-weight: 600; }
+.url-probe-msg.warn { color: var(--warn); font-weight: 600; }
+
+/* Cert editor cards */
+.cert-card { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px; overflow: hidden; background: #fff; }
 .cert-card.active { border-color: var(--brand-border); }
 .cert-card-head {
   padding: 10px 14px;
@@ -651,51 +589,16 @@ tbody td {
   gap: 10px;
 }
 .cert-card.active .cert-card-head { background: var(--brand-soft); }
-.cert-card-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  color: var(--text);
-}
-.cert-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 13px;
-  color: var(--brand-dark);
-}
+.cert-card-title { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--text); }
+.cert-toggle { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 600; font-size: 13px; color: var(--brand-dark); }
 .cert-toggle input { width: 17px; height: 17px; accent-color: var(--brand); }
-
-.cert-card-body {
-  padding: 12px 14px;
-  border-top: 1px solid var(--border);
-  display: none;
-}
+.cert-card-body { padding: 12px 14px; border-top: 1px solid var(--border); display: none; }
 .cert-card.active .cert-card-body { display: block; }
-
-.submodel-tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 6px;
-}
+.submodel-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
 
 /* PDF Dropzone */
-.pdf-box {
-  margin-top: 10px;
-  padding: 12px;
-  border: 1px dashed #9fc9c9;
-  border-radius: 10px;
-  background: #f9fdfd;
-}
-.pdf-box.dragover {
-  background: #e1f5f5;
-  border-color: var(--brand);
-  border-style: solid;
-}
+.pdf-box { margin-top: 10px; padding: 12px; border: 1px dashed #9fc9c9; border-radius: 10px; background: #f9fdfd; }
+.pdf-box.dragover { background: #e1f5f5; border-color: var(--brand); border-style: solid; }
 .pdf-current {
   display: flex;
   flex-wrap: wrap;
@@ -708,20 +611,8 @@ tbody td {
   background: #fff;
   border: 1px solid var(--border);
 }
-.pdf-path-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin-top: 6px;
-}
-.pdf-path-row input {
-  flex: 1;
-  min-width: 240px;
-  padding: 6px 8px;
-  font-size: 12.5px;
-  font-family: Consolas, Monaco, monospace;
-}
+.pdf-path-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+.pdf-path-row input { flex: 1; min-width: 240px; padding: 6px 8px; font-size: 12.5px; font-family: Consolas, Monaco, monospace; }
 .drop-trigger {
   display: flex;
   align-items: center;
@@ -749,52 +640,19 @@ tbody td {
   margin-bottom: 8px;
 }
 
-details.adv-box {
-  margin-top: 14px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 14px;
-  background: #fafcfd;
-}
-details.adv-box summary {
-  cursor: pointer;
-  font-weight: 700;
-  font-size: 13px;
-  color: var(--muted);
-}
+details.adv-box { margin-top: 14px; border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; background: #fafcfd; }
+details.adv-box summary { cursor: pointer; font-weight: 700; font-size: 13px; color: var(--muted); }
 details.adv-box[open] summary { margin-bottom: 12px; }
 
-/* Validation & export list */
-.check-list {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 14px;
-}
-.check-list li {
-  padding: 7px 10px;
-  border-radius: 8px;
-  margin-bottom: 6px;
-  font-size: 13px;
-}
+/* Validation & export */
+.check-list { list-style: none; padding: 0; margin: 0 0 14px; }
+.check-list li { padding: 7px 10px; border-radius: 8px; margin-bottom: 6px; font-size: 13px; }
 .check-ok { background: var(--ok-soft); color: #0a6848; }
 .check-warn { background: var(--warn-soft); color: #8c4b04; }
 .check-err { background: var(--danger-soft); color: var(--danger); }
-
-.diff-box {
-  background: #f7fafb;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px 14px;
-  margin-bottom: 14px;
-  font-size: 13px;
-}
+.diff-box { background: #f7fafb; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; font-size: 13px; }
 .diff-box ul { margin: 6px 0 0; padding-left: 18px; }
-
-.export-actions {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-}
+.export-actions { display: grid; grid-template-columns: 1fr; gap: 10px; }
 .export-card {
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -805,10 +663,7 @@ details.adv-box[open] summary { margin-bottom: 12px; }
   gap: 12px;
   flex-wrap: wrap;
 }
-.export-card.primary {
-  border-color: var(--brand);
-  background: #f1fbfb;
-}
+.export-card.primary { border-color: var(--brand); background: #f1fbfb; }
 
 /* Watermark standalone modal */
 .wm-drop-big {
@@ -822,10 +677,7 @@ details.adv-box[open] summary { margin-bottom: 12px; }
   font-weight: 600;
   margin-bottom: 14px;
 }
-.wm-drop-big.dragover {
-  background: #dcf4f4;
-  border-color: var(--brand);
-}
+.wm-drop-big.dragover { background: #dcf4f4; border-color: var(--brand); }
 .wm-item {
   display: flex;
   align-items: center;
@@ -863,41 +715,57 @@ details.adv-box[open] summary { margin-bottom: 12px; }
 .toast.warn { background: #b45d05; }
 .toast.err { background: #c53434; }
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(-6px); }
   to { opacity: 1; transform: translateY(0); }
 }
-
-.empty-state {
-  text-align: center;
-  padding: 40px 20px;
-  color: var(--muted);
-}
+.empty-state { text-align: center; padding: 40px 20px; color: var(--muted); }
 </style>
 </head>
 <body>
 
-<!-- Top bar -->
+<!-- Unified Topbar -->
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand-box">
       <div class="brand-logo">S</div>
       <div>
-        <h1 class="brand-title">SENSING 产品认证清单维护工具</h1>
-        <div class="brand-sub">零代码可视化维护 · 浏览器本地 PDF 自动加水印 · 一键生成 OSS 上传包</div>
+        <h1 class="brand-title">SENSING Wiki 资料维护工具</h1>
+        <div class="brand-sub">零代码维护产品资源与认证清单 · 离线 PDF 水印 · 一键链接体检</div>
       </div>
     </div>
 
-    <div class="topbar-actions">
-      <label class="date-chip" title="Wiki 页面右上角显示的最近更新日期">
+    <!-- Segmented Module Switcher -->
+    <nav class="module-switch" role="tablist" aria-label="功能模块切换">
+      <button type="button" class="mod-tab active" data-module="models" role="tab" aria-selected="true">
+        <span>📦 产品资源清单</span>
+        <span class="mod-pill" id="tabModelsCount">0</span>
+      </button>
+      <button type="button" class="mod-tab" data-module="certs" role="tab" aria-selected="false">
+        <span>🏅 产品认证清单</span>
+        <span class="mod-pill" id="tabCertsCount">0</span>
+      </button>
+    </nav>
+
+    <!-- Actions for Module 1: models.csv -->
+    <div class="action-group active" id="actionsModels">
+      <button class="btn" id="btnSyncModelsOss" title="从阿里云 OSS 拉取当前线上 configs/models.csv">🔄 同步线上 CSV</button>
+      <button class="btn" id="btnImportModelsCsv" title="导入本地 models.csv（自动兼容 UTF-8 与 Excel GBK 编码）">📂 导入 CSV</button>
+      <input type="file" id="importModelsCsvInput" accept=".csv,text/csv" style="display:none" />
+      <button class="btn btn-primary" id="btnOpenModelsExport">📦 导出 models.csv</button>
+    </div>
+
+    <!-- Actions for Module 2: certifications.json -->
+    <div class="action-group" id="actionsCerts">
+      <label class="date-chip" title="Wiki 认证页显示的最近更新日期">
         <span>更新日期</span>
         <input type="date" id="lastUpdatedInput" />
       </label>
-      <button class="btn" id="btnSyncOss" title="从阿里云 OSS 读取当前线上最新 certifications.json">🔄 从线上同步</button>
+      <button class="btn" id="btnSyncOss" title="从阿里云 OSS 读取当前线上最新 certifications.json">🔄 同步线上</button>
       <button class="btn" id="btnImportJson" title="导入本地已有的 certifications.json 继续修改">📂 导入 JSON</button>
       <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none" />
-      <button class="btn btn-soft" id="btnQuickWatermark" title="不改清单，直接批量给证书 PDF 加参考水印">💧 单独给 PDF 加水印</button>
+      <button class="btn btn-soft" id="btnQuickWatermark" title="不改清单，直接批量给证书 PDF 加参考水印">💧 单独加水印</button>
       <button class="btn btn-primary" id="btnOpenExport">
-        <span>📦 导出 OSS 上传包</span>
+        <span>📦 导出上传包</span>
         <span class="badge-count" id="exportBadge" style="display:none">0</span>
       </button>
     </div>
@@ -905,86 +773,246 @@ details.adv-box[open] summary { margin-bottom: 12px; }
 </header>
 
 <main class="container">
-  <!-- 3-step banner -->
-  <div class="guide-banner">
-    <div class="guide-steps">
-      <span class="guide-step"><span class="step-num">1</span>点产品行修改，或点「+ 新增产品系列」</span>
-      <span class="guide-step"><span class="step-num">2</span>勾选已通过认证，拖入原版证书 PDF（自动加水印、自动命名）</span>
-      <span class="guide-step"><span class="step-num">3</span>点右上角「导出 OSS 上传包」，按附带指南传到阿里云 OSS 即可上线</span>
+  <!-- ==================== MODULE 1: PRODUCT RESOURCES (models.csv) ==================== -->
+  <section class="module-view active" id="viewModels">
+    <div class="guide-banner">
+      <div class="guide-steps">
+        <span class="guide-step"><span class="step-num">1</span>点产品行编辑，或点「+ 新增产品型号」</span>
+        <span class="guide-step"><span class="step-num">2</span>填简介与文件名（自动补 OSS 地址、去换行空格，可点「测试」实时验链）</span>
+        <span class="guide-step"><span class="step-num">3</span>点右上角「导出 models.csv」（防乱码 UTF-8），覆盖上传至阿里云 OSS <code>configs/</code></span>
+      </div>
+      <button class="btn btn-sm" id="btnCheckModelsOss" title="批量 HEAD 检测所有资源下载链接是否返回 HTTP 200">🌐 巡检全部线上链接</button>
     </div>
-    <button class="btn btn-sm" id="btnCheckOss" title="检查所有已配置的证书 PDF 在阿里云 OSS 上是否已可访问">🌐 巡检线上 PDF 链接</button>
-  </div>
 
-  <!-- Local draft notice -->
-  <div class="draft-banner" id="draftBanner">
-    <span id="draftBannerText">已自动恢复您上次未导出的本地修改草稿。</span>
-    <div style="display:flex;gap:8px;">
+    <div class="draft-banner" id="modelsDraftBanner">
+      <span id="modelsDraftText">已自动恢复您上次本地修改的 models.csv 草稿。</span>
+      <button class="btn btn-sm" id="btnDiscardModelsDraft">放弃草稿，恢复初始版本</button>
+    </div>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">产品型号总数</div>
+        <div class="kpi-value" id="mkpiTotal">0</div>
+        <div class="kpi-sub" id="mkpiTotalSub">在售 0 · 已停产 0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">缺少简介的型号</div>
+        <div class="kpi-value" id="mkpiNoDesc">0</div>
+        <div class="kpi-sub">补全简介后，客户可用关键词搜到产品</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">已配置资源链接总数</div>
+        <div class="kpi-value" id="mkpiUrls">0</div>
+        <div class="kpi-sub" id="mkpiUrlsSub">规格书 PDF 0 · ZIP 0</div>
+      </div>
+      <div class="kpi-card" id="mkpiIssueCard">
+        <div class="kpi-label">异常 / 风险链接（404 / 非HTTPS）</div>
+        <div class="kpi-value" id="mkpiIssues">0</div>
+        <div class="kpi-sub" id="mkpiIssueSub">点「巡检全部线上链接」做全量体检</div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <div class="toolbar-left">
+        <input type="text" class="search-input" id="modelsSearchInput" placeholder="搜索型号、简介或文件名（如 Astra S56、M3A、PANDA、Grabber）..." />
+        <div class="filter-tabs" id="modelsFilterTabs">
+          <button class="tab-btn active" data-mfilter="all">全部型号</button>
+          <button class="tab-btn" data-mfilter="nodesc">缺少简介</button>
+          <button class="tab-btn" data-mfilter="issues">有异常链接</button>
+          <button class="tab-btn" data-mfilter="discontinued">已停产</button>
+          <button class="tab-btn" data-mfilter="pdf">有规格书 PDF</button>
+          <button class="tab-btn" data-mfilter="reg">有初始化脚本</button>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="btnAddModel">+ 新增产品型号</button>
+    </section>
+
+    <section class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:52px" class="center">排序</th>
+            <th style="min-width:270px">产品型号与简介</th>
+            <th class="center">规格书(中)</th>
+            <th class="center">规格书(英)</th>
+            <th class="center">3D 数模</th>
+            <th class="center">初始化脚本</th>
+            <th class="center">图像样张</th>
+            <th class="center">参考源码</th>
+            <th style="width:162px;text-align:right">操作</th>
+          </tr>
+        </thead>
+        <tbody id="modelsTableBody"></tbody>
+      </table>
+    </section>
+  </section>
+
+  <!-- ==================== MODULE 2: PRODUCT CERTIFICATIONS (certifications.json) ==================== -->
+  <section class="module-view" id="viewCerts">
+    <div class="guide-banner">
+      <div class="guide-steps">
+        <span class="guide-step"><span class="step-num">1</span>点产品行修改，或点「+ 新增产品系列」</span>
+        <span class="guide-step"><span class="step-num">2</span>勾选已通过认证，拖入原版证书 PDF（自动加水印、自动命名）</span>
+        <span class="guide-step"><span class="step-num">3</span>点右上角「导出上传包」，按附带指南传到阿里云 OSS 即可上线</span>
+      </div>
+      <button class="btn btn-sm" id="btnCheckOss" title="检查所有已配置的证书 PDF 在阿里云 OSS 上是否已可访问">🌐 巡检线上 PDF 链接</button>
+    </div>
+
+    <div class="draft-banner" id="draftBanner">
+      <span id="draftBannerText">已自动恢复您上次未导出的本地修改草稿。</span>
       <button class="btn btn-sm" id="btnDiscardDraft">放弃草稿，恢复初始版本</button>
     </div>
-  </div>
 
-  <!-- KPI strip -->
-  <section class="kpi-grid">
-    <div class="kpi-card">
-      <div class="kpi-label">在售认证产品系列</div>
-      <div class="kpi-value" id="kpiActive">0</div>
-      <div class="kpi-sub" id="kpiActiveSub">摄像头 0 · 采集卡/转接板 0</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">已停产系列（默认隐藏）</div>
-      <div class="kpi-value" id="kpiDisc">0</div>
-      <div class="kpi-sub" id="kpiTotalSub">总计 0 个产品系列</div>
-    </div>
-    <div class="kpi-card">
-      <div class="kpi-label">已关联参考证书 PDF</div>
-      <div class="kpi-value" id="kpiPdfs">0</div>
-      <div class="kpi-sub" id="kpiOssSub">点击「巡检线上 PDF 链接」可核对线上状态</div>
-    </div>
-    <div class="kpi-card" id="kpiPendingCard">
-      <div class="kpi-label">本次新加水印（待上传 OSS）</div>
-      <div class="kpi-value" id="kpiPending">0</div>
-      <div class="kpi-sub" id="kpiPendingSub">拖入新证书后将在此汇总</div>
-    </div>
-  </section>
-
-  <!-- Filter & search toolbar -->
-  <section class="toolbar">
-    <div class="toolbar-left">
-      <input type="text" class="search-input" id="searchInput" placeholder="搜索主型号、覆盖子型号、别名或产品类型（如 SHW3H、ISX031）..." />
-      <div class="filter-tabs" id="filterTabs">
-        <button class="tab-btn active" data-filter="all">全部产品</button>
-        <button class="tab-btn" data-filter="camera">摄像头</button>
-        <button class="tab-btn" data-filter="hardware">采集卡与转接板</button>
-        <button class="tab-btn" data-filter="active">仅看在售</button>
-        <button class="tab-btn" data-filter="discontinued">仅看已停产</button>
-        <button class="tab-btn" data-filter="pending">有待上传 PDF</button>
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">在售认证产品系列</div>
+        <div class="kpi-value" id="kpiActive">0</div>
+        <div class="kpi-sub" id="kpiActiveSub">摄像头 0 · 采集卡/转接板 0</div>
       </div>
-    </div>
-    <button class="btn btn-primary" id="btnAddProduct">+ 新增产品系列</button>
-  </section>
+      <div class="kpi-card">
+        <div class="kpi-label">已停产系列（默认隐藏）</div>
+        <div class="kpi-value" id="kpiDisc">0</div>
+        <div class="kpi-sub" id="kpiTotalSub">总计 0 个产品系列</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">已关联参考证书 PDF</div>
+        <div class="kpi-value" id="kpiPdfs">0</div>
+        <div class="kpi-sub" id="kpiOssSub">点击「巡检线上 PDF 链接」可核对线上状态</div>
+      </div>
+      <div class="kpi-card" id="kpiPendingCard">
+        <div class="kpi-label">本次新加水印（待上传 OSS）</div>
+        <div class="kpi-value" id="kpiPending">0</div>
+        <div class="kpi-sub" id="kpiPendingSub">拖入新证书后将在此汇总</div>
+      </div>
+    </section>
 
-  <!-- Main table -->
-  <section class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th style="width:52px" class="center">排序</th>
-          <th style="min-width:250px">产品主型号与类型</th>
-          <th class="center">CE<br/><small style="font-weight:400">欧盟</small></th>
-          <th class="center">FCC<br/><small style="font-weight:400">美国</small></th>
-          <th class="center">PSE<br/><small style="font-weight:400">日本</small></th>
-          <th class="center">澳洲认证<br/><small style="font-weight:400">RCM</small></th>
-          <th class="center">KC<br/><small style="font-weight:400">韩国</small></th>
-          <th class="center">RoHS<br/><small style="font-weight:400">环保</small></th>
-          <th style="width:168px;text-align:right">操作</th>
-        </tr>
-      </thead>
-      <tbody id="productTableBody"></tbody>
-    </table>
+    <section class="toolbar">
+      <div class="toolbar-left">
+        <input type="text" class="search-input" id="searchInput" placeholder="搜索主型号、覆盖子型号、别名或产品类型（如 SHW3H、ISX031）..." />
+        <div class="filter-tabs" id="filterTabs">
+          <button class="tab-btn active" data-filter="all">全部产品</button>
+          <button class="tab-btn" data-filter="camera">摄像头</button>
+          <button class="tab-btn" data-filter="hardware">采集卡与转接板</button>
+          <button class="tab-btn" data-filter="active">仅看在售</button>
+          <button class="tab-btn" data-filter="discontinued">仅看已停产</button>
+          <button class="tab-btn" data-filter="pending">有待上传 PDF</button>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="btnAddProduct">+ 新增产品系列</button>
+    </section>
+
+    <section class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:52px" class="center">排序</th>
+            <th style="min-width:250px">产品主型号与类型</th>
+            <th class="center">CE<br/><small style="font-weight:400">欧盟</small></th>
+            <th class="center">FCC<br/><small style="font-weight:400">美国</small></th>
+            <th class="center">PSE<br/><small style="font-weight:400">日本</small></th>
+            <th class="center">澳洲认证<br/><small style="font-weight:400">RCM</small></th>
+            <th class="center">KC<br/><small style="font-weight:400">韩国</small></th>
+            <th class="center">RoHS<br/><small style="font-weight:400">环保</small></th>
+            <th style="width:162px;text-align:right">操作</th>
+          </tr>
+        </thead>
+        <tbody id="productTableBody"></tbody>
+      </table>
+    </section>
   </section>
 </main>
 
-<!-- Product Editor Drawer -->
+<!-- ==================== MODEL EDITOR DRAWER (models.csv) ==================== -->
+<div class="backdrop" id="modelEditorBackdrop">
+  <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="modelEditorTitle">
+    <div class="panel-head">
+      <div>
+        <h2 id="modelEditorTitle">编辑产品资源</h2>
+        <div class="brand-sub">支持直接填文件名（自动补全 OSS 路径）或粘贴完整链接，内置一键测通</div>
+      </div>
+      <button class="close-x" id="btnCloseModelEditor" aria-label="关闭">&times;</button>
+    </div>
+
+    <div class="panel-body" id="modelEditorBody">
+      <div class="section-title">一、产品型号与简介</div>
+      <div class="form-grid">
+        <div class="field full">
+          <label>产品型号（modelName）<span class="req">*</span></label>
+          <input type="text" id="mModelName" placeholder="例如：Astra S56D 或 SG3S-ISX031C-GMSL2F-Hxxx" />
+          <div class="field-hint">客户在「产品资源下载」页面搜索时优先匹配此字段</div>
+        </div>
+        <div class="field full">
+          <label>产品简介（description）</label>
+          <input type="text" id="mDescription" placeholder="例如：3MP GMSL2 Camera. FOV：H30/H60/H100/H120/H190" />
+          <div class="preset-row" id="modelDescPresets"></div>
+        </div>
+        <div class="field full">
+          <label class="switch-row">
+            <input type="checkbox" id="mDiscontinued" />
+            <span><strong>标记为已停产（Discontinued）</strong>（勾选后自动在简介末尾添加 <code>Discontinued</code>，Wiki 资源页将显示灰色停产标签）</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top:18px;">
+        <span>二、各资源下载链接（OSS 文件）</span>
+        <span style="font-size:12px;font-weight:400;color:var(--muted)">可直接填文件名，保存时自动补 OSS 前缀并编码空格</span>
+      </div>
+
+      <div id="modelUrlCards"></div>
+    </div>
+
+    <div class="panel-foot">
+      <span class="field-hint" style="margin:0;">保存后写入本地草稿，最后点右上角「导出 models.csv」上传 OSS</span>
+      <div style="display:flex;gap:8px;">
+        <button class="btn" id="btnCancelModelEditor">取消</button>
+        <button class="btn btn-primary" id="btnSaveModel">保存本型号</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODELS EXPORT MODAL ==================== -->
+<div class="backdrop center-modal" id="modelsExportBackdrop">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modelsExportTitle">
+    <div class="panel-head">
+      <div>
+        <h2 id="modelsExportTitle">导出 models.csv（防乱码防错校验）</h2>
+        <div class="brand-sub">自动输出标准 UTF-8 BOM 格式，Windows Excel 与 Wiki 均不乱码</div>
+      </div>
+      <button class="close-x" id="btnCloseModelsExport" aria-label="关闭">&times;</button>
+    </div>
+
+    <div class="panel-body">
+      <div class="diff-box" id="modelsExportSummary"></div>
+      <ul class="check-list" id="modelsExportChecks"></ul>
+
+      <div class="export-actions">
+        <div class="export-card primary">
+          <div>
+            <strong>📄 直接下载 models.csv（推荐）</strong>
+            <div class="field-hint">覆盖上传至阿里云 OSS Bucket <code>sgword-service</code> 的 <code>configs/models.csv</code> 即刻生效</div>
+          </div>
+          <button class="btn btn-primary" id="btnDownloadModelsCsv">下载 models.csv</button>
+        </div>
+        <div class="export-card">
+          <div>
+            <strong>📦 下载 OSS 上传包（.zip，含中文上传说明）</strong>
+            <div class="field-hint">内含 <code>configs/models.csv</code> 与分步上传核对指南 <code>上传操作说明.txt</code></div>
+          </div>
+          <button class="btn" id="btnDownloadModelsZip">下载 .zip 包</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-foot">
+      <span class="field-hint" style="margin:0;">上传完后可点「巡检全部线上链接」再次复核</span>
+      <button class="btn" id="btnCloseModelsExport2">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== CERT PRODUCT EDITOR DRAWER ==================== -->
 <div class="backdrop" id="editorBackdrop">
   <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
     <div class="panel-head">
@@ -1051,7 +1079,7 @@ details.adv-box[open] summary { margin-bottom: 12px; }
         </div>
         <div class="field">
           <label>英文备注说明（选填）</label>
-          <textarea id="fNoteEn" rows="2" placeholder="选填；不填时英文页不显示备注或仅显示结构化认证信息"></textarea>
+          <textarea id="fNoteEn" rows="2" placeholder="选填；不填时英文页仅显示结构化认证信息"></textarea>
         </div>
       </div>
 
@@ -1086,7 +1114,7 @@ details.adv-box[open] summary { margin-bottom: 12px; }
     </div>
 
     <div class="panel-foot">
-      <div style="font-size:12px;color:var(--muted)" id="editorFootHint">提示：保存后将写入当前清单，请记得最后点击顶部「导出 OSS 上传包」</div>
+      <div style="font-size:12px;color:var(--muted)">提示：保存后将写入当前清单，请记得最后点击顶部「导出上传包」</div>
       <div style="display:flex;gap:8px;">
         <button class="btn" id="btnCancelEditor">取消</button>
         <button class="btn btn-primary" id="btnSaveProduct">保存本产品</button>
@@ -1095,12 +1123,12 @@ details.adv-box[open] summary { margin-bottom: 12px; }
   </div>
 </div>
 
-<!-- Export Modal -->
+<!-- ==================== CERT EXPORT MODAL ==================== -->
 <div class="backdrop center-modal" id="exportBackdrop">
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
     <div class="panel-head">
       <div>
-        <h2 id="exportTitle">导出 OSS 上传包（防呆校验）</h2>
+        <h2 id="exportTitle">导出认证清单 OSS 上传包（防呆校验）</h2>
         <div class="brand-sub">所有 JSON 均由程序自动生成，无需手写代码，100% 保证格式正确</div>
       </div>
       <button class="close-x" id="btnCloseExport" aria-label="关闭">&times;</button>
@@ -1144,13 +1172,13 @@ details.adv-box[open] summary { margin-bottom: 12px; }
   </div>
 </div>
 
-<!-- Quick Standalone Watermark Modal -->
+<!-- ==================== STANDALONE WATERMARK MODAL ==================== -->
 <div class="backdrop center-modal" id="wmBackdrop">
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="wmTitle">
     <div class="panel-head">
       <div>
         <h2 id="wmTitle">单独批量给 PDF 加参考水印</h2>
-        <div class="brand-sub">全程在您的浏览器本地处理，文件不会上传到任何第三方服务器</div>
+        <div class="brand-sub">全程在您的浏览器本地处理，支持检测机构加密证书，文件不会上传任何第三方服务器</div>
       </div>
       <button class="close-x" id="btnCloseWm" aria-label="关闭">&times;</button>
     </div>
@@ -1189,14 +1217,58 @@ details.adv-box[open] summary { margin-bottom: 12px; }
 (function () {
   'use strict';
 
-  // ==================== Seed Data (embedded at build time) ====================
+  // ==================== Build-Time Embedded Seeds ====================
   const SEED_PAYLOAD = /*__SEED_PAYLOAD__*/;
   const SEED_META = /*__SEED_META__*/;
+  const SEED_MODELS = /*__SEED_MODELS__*/;
 
   const OSS_BASE_URL = 'https://sgword-service.oss-cn-heyuan.aliyuncs.com/';
+  const OSS_MODELS_CSV_URL = OSS_BASE_URL + 'configs/models.csv';
   const OSS_JSON_URL = OSS_BASE_URL + 'configs/certifications.json';
-  const DRAFT_STORAGE_KEY = 'sensing_cert_manager_draft_v1';
+
+  const MODELS_DRAFT_KEY = 'sensing_wiki_models_draft_v1';
+  const CERT_DRAFT_KEY = 'sensing_cert_manager_draft_v1';
   const DEFAULT_WATERMARK_TEXT = 'FOR REFERENCE ONLY  ·  SENSING TECH';
+
+  const MODEL_COLS = [
+    'modelName',
+    'description',
+    'datasheetUrl',
+    'datasheetZhUrl',
+    'datasheetEnUrl',
+    'model3dUrl',
+    'registerConfigUrl',
+    'imageSamplesUrl',
+    'sourceCodeUrl',
+  ];
+
+  const MODEL_URL_FIELDS = [
+    { key: 'datasheetZhUrl', label: '规格书（中文 PDF）', defaultPrefix: 'datasheet/huojiaDatasheet/', placeholder: '输入中文文件名如 M3A_cn.pdf 或粘贴完整 OSS 链接' },
+    { key: 'datasheetEnUrl', label: '规格书（英文 PDF）', defaultPrefix: 'datasheet/huojiaDatasheet/', placeholder: '输入英文文件名如 M3A_en.pdf 或粘贴完整 OSS 链接' },
+    { key: 'model3dUrl', label: '3D 数模（model3dUrl）', defaultPrefix: '3d-models/', placeholder: '输入文件名如 SG5-NEW.zip 或粘贴完整 OSS 链接' },
+    { key: 'registerConfigUrl', label: 'SerDes 初始化脚本（registerConfigUrl）', defaultPrefix: 'serdesConfigs/', placeholder: '可从下方快捷选择常用通用脚本，或填文件名/链接', hasSerdesPresets: true },
+    { key: 'imageSamplesUrl', label: '图像样张（imageSamplesUrl）', defaultPrefix: 'samples/', placeholder: '输入文件名或粘贴完整 OSS 链接（选填）' },
+    { key: 'sourceCodeUrl', label: '参考源码（sourceCodeUrl）', defaultPrefix: 'sourceCode/', placeholder: '输入文件名或粘贴完整 OSS 链接（选填）' },
+  ];
+
+  const SERDES_PRESETS = [
+    { label: 'GMSL2 6G 通用脚本 (MAX9295/96717 -> 96712/9296)', url: OSS_BASE_URL + 'serdesConfigs/GMSL2_camera_adapt_to_max96712_or_max9296_SerDes_init_script.zip' },
+    { label: 'GMSL2F 3G 通用脚本 (MAX96717F -> 96712/9296)', url: OSS_BASE_URL + 'serdesConfigs/GMSL2F_3G_camera_adapt_to_max96712_or_max9296_SerDes_init_script.zip' },
+    { label: 'GMSL1 通用脚本 (96712/9296)', url: OSS_BASE_URL + 'serdesConfigs/GMSL1_camera_adapt_to_max96712_or_max9296_SerDes_init_script.zip' },
+    { label: 'GMSL3 通用脚本 (MAX96792)', url: OSS_BASE_URL + 'serdesConfigs/GMSL3_camera_adapt_to_max96792.zip' },
+    { label: 'FPD-Link III 通用脚本 (UB954)', url: OSS_BASE_URL + 'serdesConfigs/FPDLINK3_camera_adapt_to_UB954.zip' },
+  ];
+
+  const MODEL_DESC_PRESETS = [
+    '2MP GMSL2 Camera. FOV：H30/H60/H100/H120/H190',
+    '3MP GMSL2F Camera. FOV：H30/H60/H100/H120/H190',
+    '8MP GMSL2 Camera. FOV：H30/H60/H120',
+    '3MP GMSL2 Stereo Robotics Camera',
+    '5MP GMSL2 Stereo Robotics Camera',
+    'CoaxCapture II 8-Channel GMSL Frame Grabber',
+    'NVIDIA Jetson AGX Orin GMSL2 Adapter Board',
+    'NVIDIA Jetson AGX Thor GMSL2 Adapter Kit',
+  ];
 
   const CERT_LIST = [
     { key: 'ce', code: 'CE', label: 'CE 认证', region: '欧盟' },
@@ -1218,31 +1290,39 @@ details.adv-box[open] summary { margin-bottom: 12px; }
     { zh: 'GMSL2 转接板', en: 'GMSL2 Adapter Board', cat: 'hardware' },
   ];
 
-  // ==================== Application State ====================
+  // ==================== Global State ====================
   const state = {
+    activeModule: 'models', // 'models' | 'certs'
+
+    // Module 1: models.csv
+    modelsBaseline: deepClone(SEED_MODELS),
+    models: deepClone(SEED_MODELS),
+    modelsSearch: '',
+    modelsFilter: 'all',
+    editingModelIdx: -1,
+    modelUrlStatus: {}, // url -> 'ok' | 'broken' | 'err'
+
+    // Module 2: certifications.json
     baseline: deepClone(SEED_PAYLOAD),
     data: deepClone(SEED_PAYLOAD),
     search: '',
     filter: 'all',
-    editingIndex: -1, // -1 = new product
-    editingOriginal: null, // preserves advanced fields not exposed in simple inputs
-    editorCertPdfs: {}, // certKey -> relPath
-    pendingPdfs: {}, // relPath -> { bytes: Uint8Array, pages: number, originalName: string, size: number }
-    ossStatus: {}, // relPath -> 'ok' | 'missing' | 'checking' | 'err'
-    wmBatch: [], // standalone watermark tool items
+    editingIndex: -1,
+    editingOriginal: null,
+    editorCertPdfs: {},
+    pendingPdfs: {},
+    ossStatus: {},
+    wmBatch: [],
   };
 
-  // ==================== Helpers ====================
+  // ==================== Common Utilities ====================
   function deepClone(obj) {
     return JSON.parse(JSON.stringify(obj));
   }
 
   function todayIso() {
     const d = new Date();
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${y}-${m}-${day}`;
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
 
   function escapeHtml(str) {
@@ -1256,9 +1336,7 @@ details.adv-box[open] summary { margin-bottom: 12px; }
 
   function toast(msg, type = '') {
     const wrap = document.getElementById('toastWrap');
-    while (wrap.children.length >= 3) {
-      wrap.firstElementChild.remove();
-    }
+    while (wrap.children.length >= 3) wrap.firstElementChild.remove();
     const el = document.createElement('div');
     el.className = 'toast' + (type ? ' ' + type : '');
     el.textContent = msg;
@@ -1276,12 +1354,717 @@ details.adv-box[open] summary { margin-bottom: 12px; }
     return (n / (1024 * 1024)).toFixed(2) + ' MB';
   }
 
+  function triggerDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      a.remove();
+      URL.revokeObjectURL(url);
+    }, 1000);
+  }
+
+  function previewPdfBytes(bytes) {
+    const blob = new Blob([bytes], { type: 'application/pdf' });
+    window.open(URL.createObjectURL(blob), '_blank', 'noopener,noreferrer');
+  }
+
+  // ==================== Pure-JS RFC-4180 CSV Parser & Serializer ====================
+  function parseCsvText(rawText) {
+    const text = String(rawText || '').replace(/^\uFEFF/, '');
+    const rows = [];
+    let row = [];
+    let field = '';
+    let inQuotes = false;
+
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (inQuotes) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') {
+            field += '"';
+            i++;
+          } else {
+            inQuotes = false;
+          }
+        } else {
+          field += ch;
+        }
+      } else {
+        if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ',') {
+          row.push(field);
+          field = '';
+        } else if (ch === '\r') {
+          if (text[i + 1] === '\n') i++;
+          row.push(field);
+          rows.push(row);
+          row = [];
+          field = '';
+        } else if (ch === '\n') {
+          row.push(field);
+          rows.push(row);
+          row = [];
+          field = '';
+        } else {
+          field += ch;
+        }
+      }
+    }
+    if (field.length > 0 || row.length > 0) {
+      row.push(field);
+      rows.push(row);
+    }
+
+    if (rows.length === 0) return [];
+    const headers = rows[0].map((h) => h.trim());
+    const idxMap = {};
+    headers.forEach((h, i) => { idxMap[h] = i; });
+    if (idxMap.modelName === undefined) {
+      throw new Error('CSV 缺少必需表头 modelName（请确认是 models.csv 文件）');
+    }
+
+    const out = [];
+    for (let r = 1; r < rows.length; r++) {
+      const cols = rows[r];
+      if (!cols || cols.every((c) => !String(c || '').trim())) continue;
+      const item = {};
+      for (const key of MODEL_COLS) {
+        const val = idxMap[key] !== undefined ? (cols[idxMap[key]] || '') : '';
+        item[key] = key === 'description' ? val.trim() : val.replace(/[\r\n]+/g, '').trim();
+      }
+      // Backward compatibility when importing legacy 7-column models.csv
+      if (!item.datasheetZhUrl && !item.datasheetEnUrl && item.datasheetUrl) {
+        if (/_cn\.pdf|-cn\.pdf|[\u4e00-\u9fff]/i.test(decodeSafe(item.datasheetUrl))) {
+          item.datasheetZhUrl = item.datasheetUrl;
+        } else {
+          item.datasheetEnUrl = item.datasheetUrl;
+        }
+      }
+      if (item.modelName) out.push(item);
+    }
+    return out;
+  }
+
+  function csvEscape(val) {
+    const s = String(val == null ? '' : val);
+    if (/[",\r\n]/.test(s)) {
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    return s;
+  }
+
+  function serializeModelsCsv(models) {
+    const lines = [MODEL_COLS.join(',')];
+    for (const m of models) {
+      const row = {
+        ...m,
+        datasheetUrl: m.datasheetEnUrl || m.datasheetZhUrl || m.datasheetUrl || '',
+      };
+      lines.push(MODEL_COLS.map((c) => csvEscape(row[c] || '')).join(','));
+    }
+    return '\uFEFF' + lines.join('\r\n') + '\r\n';
+  }
+
+  function normalizeOssUrl(raw, defaultPrefix) {
+    let s = String(raw || '').replace(/[\r\n]+/g, '').trim();
+    if (!s) return '';
+    // If user entered only a filename or relative path (no http:// or https://)
+    if (!/^https?:\/\//i.test(s)) {
+      s = s.replace(/^\/+/, '');
+      if (!s.includes('/') && defaultPrefix) {
+        s = defaultPrefix + s;
+      }
+      const encoded = s
+        .split('/')
+        .map((seg) => encodeURIComponent(decodeSafe(seg)))
+        .join('/');
+      return OSS_BASE_URL + encoded;
+    }
+    // Encode raw spaces inside full URLs
+    return s.replace(/ /g, '%20');
+  }
+
+  function decodeSafe(s) {
+    try { return decodeURIComponent(s); } catch { return s; }
+  }
+
+  // ==================== Pure-JS Standard ZIP Writer (STORE + UTF-8) ====================
+  const CRC_TABLE = (() => {
+    const t = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+
+  function crc32(bytes) {
+    let c = 0xffffffff;
+    for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+  }
+
+  function buildZipBlob(entries) {
+    const encoder = new TextEncoder();
+    const now = new Date();
+    const dosTime = ((now.getHours() & 0x1f) << 11) | ((now.getMinutes() & 0x3f) << 5) | ((now.getSeconds() >> 1) & 0x1f);
+    const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 0x7f) << 9) | (((now.getMonth() + 1) & 0x0f) << 5) | (now.getDate() & 0x1f);
+
+    const localParts = [];
+    const centralParts = [];
+    let offset = 0;
+
+    for (const entry of entries) {
+      const nameBytes = encoder.encode(entry.name.replace(/\\/g, '/'));
+      const dataBytes = typeof entry.data === 'string' ? encoder.encode(entry.data) : entry.data;
+      const crc = crc32(dataBytes);
+      const size = dataBytes.length;
+
+      const lh = new Uint8Array(30 + nameBytes.length);
+      const lv = new DataView(lh.buffer);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true);
+      lv.setUint16(10, dosTime, true);
+      lv.setUint16(12, dosDate, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, size, true);
+      lv.setUint32(22, size, true);
+      lv.setUint16(26, nameBytes.length, true);
+      lv.setUint16(28, 0, true);
+      lh.set(nameBytes, 30);
+      localParts.push(lh, dataBytes);
+
+      const ch = new Uint8Array(46 + nameBytes.length);
+      const cv = new DataView(ch.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, dosTime, true);
+      cv.setUint16(14, dosDate, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, size, true);
+      cv.setUint32(24, size, true);
+      cv.setUint16(28, nameBytes.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      ch.set(nameBytes, 46);
+      centralParts.push(ch);
+
+      offset += lh.length + size;
+    }
+
+    let centralSize = 0;
+    for (const c of centralParts) centralSize += c.length;
+    const eocd = new Uint8Array(22);
+    const ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(4, 0, true);
+    ev.setUint16(6, 0, true);
+    ev.setUint16(8, entries.length, true);
+    ev.setUint16(10, entries.length, true);
+    ev.setUint32(12, centralSize, true);
+    ev.setUint32(16, offset, true);
+    ev.setUint16(20, 0, true);
+
+    return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+  }
+
+  // ==================== Module Switching ====================
+  function switchModule(mod) {
+    state.activeModule = mod;
+    document.querySelectorAll('.mod-tab').forEach((btn) => {
+      const isAct = btn.dataset.module === mod;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-selected', String(isAct));
+    });
+    document.getElementById('viewModels').classList.toggle('active', mod === 'models');
+    document.getElementById('viewCerts').classList.toggle('active', mod === 'certs');
+    document.getElementById('actionsModels').classList.toggle('active', mod === 'models');
+    document.getElementById('actionsCerts').classList.toggle('active', mod === 'certs');
+  }
+
+  // ==================== MODULE 1: PRODUCT RESOURCES (models.csv) ====================
+  function saveModelsDraft() {
+    try {
+      localStorage.setItem(MODELS_DRAFT_KEY, JSON.stringify({
+        savedAt: new Date().toISOString(),
+        models: state.models,
+      }));
+    } catch { /* ignore */ }
+  }
+
+  function clearModelsDraft() {
+    try { localStorage.removeItem(MODELS_DRAFT_KEY); } catch { /* ignore */ }
+    document.getElementById('modelsDraftBanner').classList.remove('show');
+  }
+
+  function isModelDiscontinued(m) {
+    return /discontinued|停产/i.test(m.description || '');
+  }
+
+  function getModelUrlIssue(url) {
+    if (!url) return null;
+    if (!url.startsWith('https://')) return 'http';
+    const st = state.modelUrlStatus[url];
+    if (st === 'broken' || st === 'err') return 'broken';
+    return null;
+  }
+
+  function modelHasAnyIssue(m) {
+    return MODEL_URL_FIELDS.some((f) => Boolean(getModelUrlIssue(m[f.key])));
+  }
+
+  function renderModelsKpis() {
+    const list = state.models;
+    const disc = list.filter(isModelDiscontinued).length;
+    const noDesc = list.filter((m) => !(m.description || '').trim()).length;
+
+    let urlCount = 0;
+    let zhDs = 0;
+    let enDs = 0;
+    let issueCount = 0;
+
+    for (const m of list) {
+      if (m.datasheetZhUrl) zhDs++;
+      if (m.datasheetEnUrl) enDs++;
+      for (const f of MODEL_URL_FIELDS) {
+        const u = m[f.key];
+        if (!u) continue;
+        urlCount++;
+        if (getModelUrlIssue(u)) issueCount++;
+      }
+    }
+
+    document.getElementById('tabModelsCount').textContent = list.length;
+    document.getElementById('mkpiTotal').textContent = list.length;
+    document.getElementById('mkpiTotalSub').textContent = `在售 ${list.length - disc} · 已停产 ${disc}`;
+    document.getElementById('mkpiNoDesc').textContent = noDesc;
+    document.getElementById('mkpiUrls').textContent = urlCount;
+    document.getElementById('mkpiUrlsSub').textContent = `中文规格书 ${zhDs} 份 · 英文规格书 ${enDs} 份`;
+    document.getElementById('mkpiIssues').textContent = issueCount;
+
+    const issueCard = document.getElementById('mkpiIssueCard');
+    issueCard.classList.toggle('danger-hl', issueCount > 0);
+  }
+
+  function getFilteredModels() {
+    const q = state.modelsSearch.trim().toLowerCase();
+    const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+    return state.models
+      .map((m, idx) => ({ item: m, index: idx }))
+      .filter(({ item: m }) => {
+        if (state.modelsFilter === 'nodesc' && (m.description || '').trim()) return false;
+        if (state.modelsFilter === 'issues' && !modelHasAnyIssue(m)) return false;
+        if (state.modelsFilter === 'discontinued' && !isModelDiscontinued(m)) return false;
+        if (state.modelsFilter === 'pdf' && !/\.pdf$/i.test(m.datasheetZhUrl || '') && !/\.pdf$/i.test(m.datasheetEnUrl || '')) return false;
+        if (state.modelsFilter === 'reg' && !(m.registerConfigUrl || '').trim()) return false;
+        if (tokens.length > 0) {
+          const hay = MODEL_COLS.map((c) => m[c] || '').join(' ').toLowerCase();
+          if (!tokens.every((tk) => hay.includes(tk))) return false;
+        }
+        return true;
+      });
+  }
+
+  function renderFileCell(url, colKey, rowIdx) {
+    if (!url) {
+      return `<td class="center"><span class="cert-pill none" data-maction="edit" data-idx="${rowIdx}" title="点击编辑添加文件">—</span></td>`;
+    }
+    const issue = getModelUrlIssue(url);
+    const fname = decodeSafe(url.split('/').pop() || url);
+    if (issue === 'broken') {
+      return `<td class="center"><span class="cert-pill pdf-miss" data-maction="edit" data-idx="${rowIdx}" title="线上返回 404/错误：${escapeHtml(url)}">! 404</span></td>`;
+    }
+    if (issue === 'http') {
+      return `<td class="center"><span class="cert-pill pdf-new" data-maction="edit" data-idx="${rowIdx}" title="明文 HTTP 链接（建议改 HTTPS OSS）：${escapeHtml(url)}">! HTTP</span></td>`;
+    }
+    const st = state.modelUrlStatus[url];
+    const ext = /\.pdf$/i.test(url) ? 'PDF' : /\.zip$/i.test(url) ? 'ZIP' : /\.stp$|\.step$/i.test(url) ? 'STP' : '文件';
+    if (st === 'ok') {
+      return `<td class="center"><span class="cert-pill pdf-ok" data-maction="edit" data-idx="${rowIdx}" title="线上正常 (200)：${escapeHtml(fname)}">✓ ${ext}</span></td>`;
+    }
+    return `<td class="center"><span class="cert-pill res-set" data-maction="edit" data-idx="${rowIdx}" title="${escapeHtml(fname)}">${ext}</span></td>`;
+  }
+
+  function renderModelsTable() {
+    renderModelsKpis();
+    const tbody = document.getElementById('modelsTableBody');
+    const rows = getFilteredModels();
+    if (rows.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="9"><div class="empty-state">没有符合当前筛选条件的产品型号。</div></td></tr>';
+      return;
+    }
+
+    const total = state.models.length;
+    tbody.innerHTML = rows
+      .map(({ item: m, index }) => {
+        const disc = isModelDiscontinued(m);
+        const descHtml = (m.description || '').trim()
+          ? `<div class="model-meta">${escapeHtml(m.description)}</div>`
+          : '<div class="model-meta missing">（暂无简介，点击编辑可快速补齐）</div>';
+        return `
+          <tr class="${disc ? 'discontinued-row' : ''}">
+            <td class="center">
+              <div class="order-btns">
+                <button class="icon-btn" data-maction="up" data-idx="${index}" ${index === 0 ? 'disabled' : ''} title="上移">▲</button>
+                <button class="icon-btn" data-maction="down" data-idx="${index}" ${index === total - 1 ? 'disabled' : ''} title="下移">▼</button>
+              </div>
+            </td>
+            <td class="model-cell" data-maction="edit" data-idx="${index}">
+              <div class="model-name">
+                <span>${escapeHtml(m.modelName)}</span>
+                ${disc ? '<span class="tag tag-disc">已停产</span>' : ''}
+              </div>
+              ${descHtml}
+            </td>
+            ${renderFileCell(m.datasheetZhUrl, 'datasheetZhUrl', index)}
+            ${renderFileCell(m.datasheetEnUrl, 'datasheetEnUrl', index)}
+            ${renderFileCell(m.model3dUrl, 'model3dUrl', index)}
+            ${renderFileCell(m.registerConfigUrl, 'registerConfigUrl', index)}
+            ${renderFileCell(m.imageSamplesUrl, 'imageSamplesUrl', index)}
+            ${renderFileCell(m.sourceCodeUrl, 'sourceCodeUrl', index)}
+            <td>
+              <div class="row-actions">
+                <button class="btn btn-sm btn-soft" data-maction="edit" data-idx="${index}">编辑</button>
+                <button class="btn btn-sm" data-maction="dup" data-idx="${index}">复制</button>
+                <button class="btn btn-sm btn-danger" data-maction="del" data-idx="${index}">删除</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      })
+      .join('');
+  }
+
+  function renderModelDescPresets() {
+    const box = document.getElementById('modelDescPresets');
+    box.innerHTML =
+      '<span style="font-size:11.5px;color:var(--muted);align-self:center;">常用简介模板：</span>' +
+      MODEL_DESC_PRESETS.map(
+        (txt, i) => `<button type="button" class="preset-chip" data-mdesc-preset="${i}">${escapeHtml(txt.split('.')[0])}</button>`
+      ).join('');
+  }
+
+  function renderModelUrlCards(item) {
+    const box = document.getElementById('modelUrlCards');
+    box.innerHTML = MODEL_URL_FIELDS.map((f) => {
+      const val = item[f.key] || '';
+      const isLegacyHttp = val.startsWith('http://docs.sensing-world.com/');
+      return `
+        <div class="res-url-card">
+          <div class="res-url-head">
+            <label style="margin:0;font-weight:700;font-size:13px;">${escapeHtml(f.label)}</label>
+            <span style="font-size:11.5px;color:var(--muted);">默认目录：<code>${escapeHtml(f.defaultPrefix)}</code></span>
+          </div>
+          <div class="res-url-row">
+            <input type="text" data-murl-input="${f.key}" value="${escapeHtml(val)}" placeholder="${escapeHtml(f.placeholder)}" />
+            <button type="button" class="btn btn-sm" data-murl-act="normalize" data-murl-key="${f.key}" title="把短文件名补全为标准 HTTPS OSS 路径，并转换空格">补全OSS</button>
+            <button type="button" class="btn btn-sm btn-soft" data-murl-act="test" data-murl-key="${f.key}" title="实时检测此链接在 OSS 上是否返回 HTTP 200">测试</button>
+            <button type="button" class="btn btn-sm" data-murl-act="open" data-murl-key="${f.key}">打开</button>
+          </div>
+          ${
+            f.hasSerdesPresets
+              ? `<div style="margin-top:6px;">
+                  <select data-serdes-preset style="width:100%;padding:6px 8px;font-size:12.5px;border:1px solid var(--border);border-radius:7px;background:#fff;">
+                    <option value="">⚡ 快捷填入常用通用 SerDes 初始化脚本（点击即填）...</option>
+                    ${SERDES_PRESETS.map((p) => `<option value="${escapeHtml(p.url)}">${escapeHtml(p.label)}</option>`).join('')}
+                  </select>
+                </div>`
+              : ''
+          }
+          <div class="url-probe-msg ${isLegacyHttp ? 'warn' : ''}" data-murl-msg="${f.key}">
+            ${isLegacyHttp ? '⚠️ 当前为明文 http:// 旧域名链接，建议点击「补全OSS」一键切换为 HTTPS OSS 地址' : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function openModelEditor(idx) {
+    state.editingModelIdx = idx;
+    const isNew = idx < 0;
+    const item = isNew
+      ? { modelName: '', description: '', datasheetUrl: '', datasheetZhUrl: '', datasheetEnUrl: '', model3dUrl: '', registerConfigUrl: '', imageSamplesUrl: '', sourceCodeUrl: '' }
+      : deepClone(state.models[idx]);
+
+    document.getElementById('modelEditorTitle').textContent = isNew ? '新增产品资源型号' : `编辑资源：${item.modelName}`;
+    document.getElementById('mModelName').value = item.modelName || '';
+    document.getElementById('mDescription').value = item.description || '';
+    document.getElementById('mDiscontinued').checked = isModelDiscontinued(item);
+    renderModelUrlCards(item);
+    document.getElementById('modelEditorBackdrop').classList.add('open');
+    document.getElementById('modelEditorBody').scrollTop = 0;
+  }
+
+  function closeModelEditor() {
+    document.getElementById('modelEditorBackdrop').classList.remove('open');
+  }
+
+  function saveModelEditor() {
+    const modelName = document.getElementById('mModelName').value.trim();
+    if (!modelName) {
+      toast('请填写「产品型号」', 'err');
+      document.getElementById('mModelName').focus();
+      return;
+    }
+
+    const dupIdx = state.models.findIndex(
+      (m, i) => i !== state.editingModelIdx && m.modelName.toLowerCase() === modelName.toLowerCase()
+    );
+    if (dupIdx >= 0) {
+      toast(`型号「${modelName}」已存在于清单中，请避免重复添加`, 'err');
+      return;
+    }
+
+    let description = document.getElementById('mDescription').value.trim();
+    const isDisc = document.getElementById('mDiscontinued').checked;
+    if (isDisc && !/discontinued/i.test(description)) {
+      description = description ? `${description.replace(/[.。]+$/, '')}. Discontinued` : 'Discontinued';
+    } else if (!isDisc && /discontinued/i.test(description)) {
+      description = description.replace(/[\s.。]*discontinued[\s.。]*/gi, '').trim();
+    }
+
+    const next = { modelName, description };
+    for (const f of MODEL_URL_FIELDS) {
+      const inp = document.querySelector(`[data-murl-input="${f.key}"]`);
+      const raw = inp ? inp.value : '';
+      next[f.key] = normalizeOssUrl(raw, f.defaultPrefix);
+    }
+    next.datasheetUrl = next.datasheetEnUrl || next.datasheetZhUrl || '';
+
+    if (state.editingModelIdx < 0) {
+      state.models.unshift(next);
+      toast(`已新增型号：${modelName}`, 'ok');
+    } else {
+      state.models[state.editingModelIdx] = next;
+      toast(`已保存修改：${modelName}`, 'ok');
+    }
+
+    saveModelsDraft();
+    renderModelsTable();
+    closeModelEditor();
+  }
+
+  async function testSingleModelUrl(key) {
+    const f = MODEL_URL_FIELDS.find((x) => x.key === key);
+    const inp = document.querySelector(`[data-murl-input="${key}"]`);
+    const msg = document.querySelector(`[data-murl-msg="${key}"]`);
+    if (!inp || !msg) return;
+
+    const normalized = normalizeOssUrl(inp.value, f.defaultPrefix);
+    inp.value = normalized;
+    if (!normalized) {
+      msg.className = 'url-probe-msg';
+      msg.textContent = '链接为空，无需测试';
+      return;
+    }
+    msg.className = 'url-probe-msg';
+    msg.textContent = '⏳ 正在实时检测 OSS 链接...';
+    try {
+      const r = await fetch(normalized, { method: 'HEAD' });
+      if (r.status === 200) {
+        const size = Number(r.headers.get('content-length') || 0);
+        state.modelUrlStatus[normalized] = 'ok';
+        msg.className = 'url-probe-msg ok';
+        msg.textContent = `✅ 链接正常 (HTTP 200${size ? ' · ' + formatBytes(size) : ''})`;
+      } else {
+        state.modelUrlStatus[normalized] = 'broken';
+        msg.className = 'url-probe-msg err';
+        msg.textContent = `❌ 链接不可访问 (HTTP ${r.status})，请检查文件是否已上传到 OSS 对应目录及大小写拼写`;
+      }
+    } catch (err) {
+      state.modelUrlStatus[normalized] = 'err';
+      msg.className = 'url-probe-msg err';
+      msg.textContent = `❌ 请求失败（可能为非 HTTPS 或网络/跨域拦截）：${err.message}`;
+    }
+  }
+
+  async function syncModelsFromOss() {
+    const btn = document.getElementById('btnSyncModelsOss');
+    btn.disabled = true;
+    btn.textContent = '⏳ 拉取线上 CSV...';
+    try {
+      const res = await fetch(`${OSS_MODELS_CSV_URL}?t=${Date.now()}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      const parsed = parseCsvText(text);
+      state.modelsBaseline = deepClone(parsed);
+      state.models = deepClone(parsed);
+      clearModelsDraft();
+      renderModelsTable();
+      toast(`已同步线上 models.csv（共 ${parsed.length} 个型号）`, 'ok');
+    } catch (err) {
+      toast(`同步线上 CSV 失败：${err.message}`, 'err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '🔄 同步线上 CSV';
+    }
+  }
+
+  async function checkAllModelsOssLinks() {
+    const btn = document.getElementById('btnCheckModelsOss');
+    const uniqueSet = new Set();
+    for (const m of state.models) {
+      for (const f of MODEL_URL_FIELDS) {
+        if (m[f.key]) uniqueSet.add(m[f.key]);
+      }
+    }
+    const urls = Array.from(uniqueSet);
+    if (!urls.length) return toast('当前没有可巡检的链接', 'warn');
+
+    btn.disabled = true;
+    btn.textContent = `⏳ 巡检中 (0/${urls.length})...`;
+    let ok = 0;
+    let bad = 0;
+    let done = 0;
+    const queue = [...urls];
+
+    async function worker() {
+      while (queue.length) {
+        const u = queue.shift();
+        try {
+          const r = await fetch(u, { method: 'HEAD' });
+          if (r.status === 200) {
+            state.modelUrlStatus[u] = 'ok';
+            ok++;
+          } else {
+            state.modelUrlStatus[u] = 'broken';
+            bad++;
+          }
+        } catch {
+          state.modelUrlStatus[u] = 'err';
+          bad++;
+        }
+        done++;
+        btn.textContent = `⏳ 巡检中 (${done}/${urls.length})...`;
+      }
+    }
+
+    await Promise.all(Array.from({ length: Math.min(12, urls.length) }, worker));
+
+    btn.disabled = false;
+    btn.textContent = '🌐 巡检全部线上链接';
+    document.getElementById('mkpiIssueSub').textContent =
+      bad === 0 ? `✅ 巡检通过：${ok}/${urls.length} 个去重链接正常` : `⚠️ 发现 ${bad} 个异常链接（点「有异常链接」筛选）`;
+    renderModelsTable();
+
+    if (bad === 0) {
+      toast(`全量巡检通过！${ok}/${urls.length} 个去重资源链接全部 HTTP 200`, 'ok');
+    } else {
+      toast(`巡检完成：${ok} 个正常，${bad} 个异常（已在表中标红）`, 'warn');
+    }
+  }
+
+  function openModelsExportModal() {
+    const baseMap = new Map(state.modelsBaseline.map((m) => [m.modelName.toLowerCase(), m]));
+    const currMap = new Map(state.models.map((m) => [m.modelName.toLowerCase(), m]));
+    const added = [];
+    const modified = [];
+    const removed = [];
+
+    for (const m of state.models) {
+      const prev = baseMap.get(m.modelName.toLowerCase());
+      if (!prev) added.push(m.modelName);
+      else if (JSON.stringify(prev) !== JSON.stringify(m)) modified.push(m.modelName);
+    }
+    for (const m of state.modelsBaseline) {
+      if (!currMap.has(m.modelName.toLowerCase())) removed.push(m.modelName);
+    }
+
+    const items = [];
+    if (added.length) items.push(`新增型号（${added.length}）：${added.join('、')}`);
+    if (modified.length) items.push(`修改型号（${modified.length}）：${modified.join('、')}`);
+    if (removed.length) items.push(`删除型号（${removed.length}）：${removed.join('、')}`);
+    if (!items.length) items.push('相较于初始/上次同步版本暂无额外变动（可直接导出标准 UTF-8 BOM 文件上传 OSS）。');
+
+    document.getElementById('modelsExportSummary').innerHTML =
+      `<strong>本次导出概览：</strong>共 <strong>${state.models.length}</strong> 个产品型号` +
+      '<ul>' + items.map((x) => `<li>${escapeHtml(x)}</li>`).join('') + '</ul>';
+
+    const errors = [];
+    const warnings = [];
+    const seen = new Set();
+    let httpWarn = 0;
+    let brokenWarn = 0;
+
+    for (const m of state.models) {
+      const k = m.modelName.toLowerCase();
+      if (!k) errors.push('存在空白型号名称行');
+      if (seen.has(k)) errors.push(`型号重复：${m.modelName}`);
+      seen.add(k);
+      for (const f of MODEL_URL_FIELDS) {
+        const u = m[f.key];
+        if (!u) continue;
+        if (!u.startsWith('https://')) httpWarn++;
+        if (state.modelUrlStatus[u] === 'broken' || state.modelUrlStatus[u] === 'err') brokenWarn++;
+      }
+    }
+
+    const checks = [];
+    if (errors.length === 0) {
+      checks.push('<li class="check-ok">✅ CSV 校验通过：UTF-8 BOM 编码防乱码、无重复型号、无单元格脏换行。</li>');
+    } else {
+      for (const e of errors) checks.push(`<li class="check-err">❌ ${escapeHtml(e)}</li>`);
+    }
+    if (brokenWarn > 0) warnings.push(`存在 ${brokenWarn} 条最近巡检未通过（404/异常）的链接，建议确认对应文件已上传 OSS。`);
+    if (httpWarn > 0) warnings.push(`存在 ${httpWarn} 条明文 http:// 链接，建议替换为 https:// OSS 地址。`);
+    for (const w of warnings) checks.push(`<li class="check-warn">⚠️ ${escapeHtml(w)}</li>`);
+
+    document.getElementById('modelsExportChecks').innerHTML = checks.join('');
+    document.getElementById('btnDownloadModelsCsv').disabled = errors.length > 0;
+    document.getElementById('btnDownloadModelsZip').disabled = errors.length > 0;
+    document.getElementById('modelsExportBackdrop').classList.add('open');
+  }
+
+  function downloadModelsCsvOnly() {
+    const csvStr = serializeModelsCsv(state.models);
+    triggerDownload(new Blob([csvStr], { type: 'text/csv;charset=utf-8' }), 'models.csv');
+    toast('已导出标准 UTF-8 BOM 的 models.csv，请覆盖上传至 OSS configs/ 目录', 'ok');
+  }
+
+  function downloadModelsZip() {
+    const csvStr = serializeModelsCsv(state.models);
+    const guide = [
+      '====================================================================',
+      'SENSING Wiki 产品资源清单（models.csv）— 阿里云 OSS 上传说明',
+      '====================================================================',
+      `生成时间：${new Date().toLocaleString('zh-CN')}`,
+      `产品型号总数：${state.models.length} 个`,
+      '',
+      '【上传步骤】',
+      '第 1 步：如有新增规格书/3D 数模/脚本文件，先分别上传到对应 OSS 目录',
+      '         （datasheet/huojiaDatasheet/、3d-models/、serdesConfigs/ 等）；',
+      '第 2 步：进入阿里云 OSS Bucket「sgword-service」的「configs/」目录，',
+      '         上传本包内的 configs/models.csv（同名选择覆盖）；',
+      '第 3 步：打开「产品资源下载」页面刷新，或在工具中点击「巡检全部线上链接」确认全绿：',
+      '         https://wiki.sensing-world.com/zh-Hans/docs/4_0_Resources',
+      '',
+    ].join('\r\n');
+    const blob = buildZipBlob([
+      { name: 'configs/models.csv', data: csvStr },
+      { name: '上传操作说明.txt', data: guide },
+    ]);
+    triggerDownload(blob, `SENSING_产品资源_models上传包_${todayIso().replace(/-/g, '')}.zip`);
+    toast('已导出 models.csv 上传包 (.zip)', 'ok');
+  }
+
+  // ==================== MODULE 2: CERTIFICATIONS (certifications.json + PDF Watermark) ====================
   function slugifyId(model, existingIds, currentId) {
-    let base = String(model || 'product')
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '');
-    if (!base) base = 'product';
+    let base = String(model || 'product').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'product';
     if (base === currentId || !existingIds.has(base)) return base;
     let i = 2;
     while (existingIds.has(`${base}-${i}`)) i++;
@@ -1289,13 +2072,14 @@ details.adv-box[open] summary { margin-bottom: 12px; }
   }
 
   function safeFilenamePrefix(model) {
-    const cleaned = String(model || 'Model')
-      .trim()
-      .replace(/\s*\/\s*/g, '_')
-      .replace(/[^A-Za-z0-9\-_]+/g, '_')
-      .replace(/_+/g, '_')
-      .replace(/^_+|_+$/g, '');
-    return cleaned || 'Model';
+    return (
+      String(model || 'Model')
+        .trim()
+        .replace(/\s*\/\s*/g, '_')
+        .replace(/[^A-Za-z0-9\-_]+/g, '_')
+        .replace(/_+/g, '_')
+        .replace(/^_+|_+$/g, '') || 'Model'
+    );
   }
 
   function recommendedCertPath(model, certCode) {
@@ -1303,24 +2087,12 @@ details.adv-box[open] summary { margin-bottom: 12px; }
   }
 
   function isValidOssPdfPath(relPath) {
-    if (!relPath || typeof relPath !== 'string') return false;
-    return /^[\w\-./%]+\.pdf$/i.test(relPath) && !relPath.includes('..') && !relPath.startsWith('/');
+    return Boolean(relPath && typeof relPath === 'string' && /^[\w\-./%]+\.pdf$/i.test(relPath) && !relPath.includes('..') && !relPath.startsWith('/'));
   }
 
   function parseSubmodelsText(raw) {
-    const parts = String(raw || '')
-      .split(/[\r\n,，、;；]+/)
-      .map((s) => s.trim())
-      .filter(Boolean);
-    const seen = new Set();
-    const out = [];
-    for (const p of parts) {
-      if (!seen.has(p)) {
-        seen.add(p);
-        out.push(p);
-      }
-    }
-    return out;
+    const parts = String(raw || '').split(/[\r\n,，、;；]+/).map((s) => s.trim()).filter(Boolean);
+    return Array.from(new Set(parts));
   }
 
   function autoFallbackEnglishType(zh) {
@@ -1344,34 +2116,18 @@ details.adv-box[open] summary { margin-bottom: 12px; }
     if (!payload || typeof payload !== 'object') return false;
     if (!Array.isArray(payload.products) || payload.products.length === 0) return false;
     return payload.products.every(
-      (p) =>
-        p &&
-        typeof p.id === 'string' &&
-        typeof p.model === 'string' &&
-        p.productType &&
-        typeof p.productType === 'object' &&
-        p.certs &&
-        typeof p.certs === 'object'
+      (p) => p && typeof p.id === 'string' && typeof p.model === 'string' && p.productType && typeof p.productType === 'object' && p.certs && typeof p.certs === 'object'
     );
   }
 
   function saveDraft() {
     try {
-      localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify({
-        savedAt: new Date().toISOString(),
-        data: state.data,
-      }));
-    } catch {
-      // ignore storage quota / file:// restriction
-    }
+      localStorage.setItem(CERT_DRAFT_KEY, JSON.stringify({ savedAt: new Date().toISOString(), data: state.data }));
+    } catch { /* ignore */ }
   }
 
   function clearDraft() {
-    try {
-      localStorage.removeItem(DRAFT_STORAGE_KEY);
-    } catch {
-      // ignore
-    }
+    try { localStorage.removeItem(CERT_DRAFT_KEY); } catch { /* ignore */ }
     document.getElementById('draftBanner').classList.remove('show');
   }
 
@@ -1381,19 +2137,15 @@ details.adv-box[open] summary { margin-bottom: 12px; }
     document.getElementById('lastUpdatedInput').value = t;
   }
 
-  // ==================== Browser-side PDF Watermarking (@cantoo/pdf-lib) ====================
   async function watermarkPdfBytes(arrayBuffer, text = DEFAULT_WATERMARK_TEXT) {
-    if (!window.PDFLib) {
-      throw new Error('离线 PDF 水印引擎未就绪');
-    }
+    if (!window.PDFLib) throw new Error('离线 PDF 水印引擎未就绪');
     const { PDFDocument, StandardFonts, rgb, degrees } = window.PDFLib;
     const safeText = String(text || DEFAULT_WATERMARK_TEXT).replace(/[^\x20-\x7E\u00B7]/g, ' ').trim() || DEFAULT_WATERMARK_TEXT;
 
     let pdfDoc;
     try {
-      // Pass empty user password so owner-encrypted lab certificates (RC4 / AES-128 / AES-256) decrypt cleanly
       pdfDoc = await PDFDocument.load(arrayBuffer, { password: '' });
-    } catch (err) {
+    } catch {
       throw new Error('无法解析该 PDF（可能设置了打开密码或文件损坏）。请先用浏览器「打印 -> 另存为 PDF」后再拖入。');
     }
 
@@ -1402,7 +2154,7 @@ details.adv-box[open] summary { margin-bottom: 12px; }
 
     for (const page of pages) {
       const { width: w, height: h } = page.getSize();
-      const rot = (page.getRotation && page.getRotation().angle) ? page.getRotation().angle : 0;
+      const rot = page.getRotation && page.getRotation().angle ? page.getRotation().angle : 0;
       const fontSize = Math.max(16, Math.min(28, Math.floor(Math.min(w, h) * 0.036)));
       const stepX = Math.max(240, w * 0.56);
       const stepY = Math.max(180, h * 0.30);
@@ -1429,133 +2181,10 @@ details.adv-box[open] summary { margin-bottom: 12px; }
       }
     }
 
-    // useObjectStreams: false prevents compressed object stream issues on legacy lab-generated PDFs
     const outBytes = await pdfDoc.save({ useObjectStreams: false });
-    return {
-      bytes: new Uint8Array(outBytes),
-      pages: pages.length,
-    };
+    return { bytes: new Uint8Array(outBytes), pages: pages.length };
   }
 
-  // ==================== Pure-JS Standard ZIP Writer (STORE + UTF-8) ====================
-  const CRC_TABLE = (() => {
-    const t = new Uint32Array(256);
-    for (let n = 0; n < 256; n++) {
-      let c = n;
-      for (let k = 0; k < 8; k++) {
-        c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
-      }
-      t[n] = c >>> 0;
-    }
-    return t;
-  })();
-
-  function crc32(bytes) {
-    let c = 0xffffffff;
-    for (let i = 0; i < bytes.length; i++) {
-      c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
-    }
-    return (c ^ 0xffffffff) >>> 0;
-  }
-
-  function buildZipBlob(entries) {
-    // entries: [{ name: 'configs/certifications.json', data: Uint8Array | string }]
-    const encoder = new TextEncoder();
-    const now = new Date();
-    const dosTime = ((now.getHours() & 0x1f) << 11) | ((now.getMinutes() & 0x3f) << 5) | ((now.getSeconds() >> 1) & 0x1f);
-    const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 0x7f) << 9) | (((now.getMonth() + 1) & 0x0f) << 5) | (now.getDate() & 0x1f);
-
-    const localParts = [];
-    const centralParts = [];
-    let offset = 0;
-
-    for (const entry of entries) {
-      const nameBytes = encoder.encode(entry.name.replace(/\\/g, '/'));
-      const dataBytes = typeof entry.data === 'string' ? encoder.encode(entry.data) : entry.data;
-      const crc = crc32(dataBytes);
-      const size = dataBytes.length;
-
-      // Local file header (30 bytes + name)
-      const lh = new Uint8Array(30 + nameBytes.length);
-      const lv = new DataView(lh.buffer);
-      lv.setUint32(0, 0x04034b50, true);
-      lv.setUint16(4, 20, true); // version needed
-      lv.setUint16(6, 0x0800, true); // UTF-8 filename flag
-      lv.setUint16(8, 0, true); // method: STORE
-      lv.setUint16(10, dosTime, true);
-      lv.setUint16(12, dosDate, true);
-      lv.setUint32(14, crc, true);
-      lv.setUint32(18, size, true);
-      lv.setUint32(22, size, true);
-      lv.setUint16(26, nameBytes.length, true);
-      lv.setUint16(28, 0, true);
-      lh.set(nameBytes, 30);
-
-      localParts.push(lh, dataBytes);
-
-      // Central directory header (46 bytes + name)
-      const ch = new Uint8Array(46 + nameBytes.length);
-      const cv = new DataView(ch.buffer);
-      cv.setUint32(0, 0x02014b50, true);
-      cv.setUint16(4, 20, true); // version made by
-      cv.setUint16(6, 20, true); // version needed
-      cv.setUint16(8, 0x0800, true); // UTF-8 flag
-      cv.setUint16(10, 0, true); // STORE
-      cv.setUint16(12, dosTime, true);
-      cv.setUint16(14, dosDate, true);
-      cv.setUint32(16, crc, true);
-      cv.setUint32(20, size, true);
-      cv.setUint32(24, size, true);
-      cv.setUint16(28, nameBytes.length, true);
-      cv.setUint16(30, 0, true);
-      cv.setUint16(32, 0, true);
-      cv.setUint16(34, 0, true);
-      cv.setUint16(36, 0, true);
-      cv.setUint32(38, 0, true);
-      cv.setUint32(42, offset, true);
-      ch.set(nameBytes, 46);
-
-      centralParts.push(ch);
-      offset += lh.length + size;
-    }
-
-    let centralSize = 0;
-    for (const c of centralParts) centralSize += c.length;
-
-    const eocd = new Uint8Array(22);
-    const ev = new DataView(eocd.buffer);
-    ev.setUint32(0, 0x06054b50, true);
-    ev.setUint16(4, 0, true);
-    ev.setUint16(6, 0, true);
-    ev.setUint16(8, entries.length, true);
-    ev.setUint16(10, entries.length, true);
-    ev.setUint32(12, centralSize, true);
-    ev.setUint32(16, offset, true);
-    ev.setUint16(20, 0, true);
-
-    return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
-  }
-
-  function triggerDownload(blob, filename) {
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(() => {
-      a.remove();
-      URL.revokeObjectURL(url);
-    }, 1000);
-  }
-
-  function previewPdfBytes(bytes) {
-    const blob = new Blob([bytes], { type: 'application/pdf' });
-    const url = URL.createObjectURL(blob);
-    window.open(url, '_blank', 'noopener,noreferrer');
-  }
-
-  // ==================== Render Main View ====================
   function getReferencedPendingPaths() {
     const used = new Set();
     for (const p of state.data.products) {
@@ -1573,16 +2202,14 @@ details.adv-box[open] summary { margin-bottom: 12px; }
     const activeCam = active.filter((p) => p.category !== 'hardware').length;
     const activeHw = active.filter((p) => p.category === 'hardware').length;
     const disc = products.length - active.length;
-
     let pdfCount = 0;
     for (const p of products) {
       if (!p.certFiles) continue;
-      for (const v of Object.values(p.certFiles)) {
-        if (v) pdfCount++;
-      }
+      for (const v of Object.values(p.certFiles)) if (v) pdfCount++;
     }
-
     const pendingPaths = getReferencedPendingPaths();
+
+    document.getElementById('tabCertsCount').textContent = products.length;
     document.getElementById('kpiActive').textContent = active.length;
     document.getElementById('kpiActiveSub').textContent = `摄像头 ${activeCam} · 采集卡/转接板 ${activeHw}`;
     document.getElementById('kpiDisc').textContent = disc;
@@ -1594,7 +2221,7 @@ details.adv-box[open] summary { margin-bottom: 12px; }
     const badge = document.getElementById('exportBadge');
     if (pendingPaths.length > 0) {
       pendingCard.classList.add('highlight');
-      document.getElementById('kpiPendingSub').textContent = '点右上角「导出 OSS 上传包」自动打包';
+      document.getElementById('kpiPendingSub').textContent = '点右上角「导出上传包」自动打包';
       badge.textContent = pendingPaths.length;
       badge.style.display = 'inline-flex';
     } else {
@@ -1616,10 +2243,7 @@ details.adv-box[open] summary { margin-bottom: 12px; }
         if (state.filter === 'hardware' && p.category !== 'hardware') return false;
         if (state.filter === 'active' && p.discontinued) return false;
         if (state.filter === 'discontinued' && !p.discontinued) return false;
-        if (state.filter === 'pending') {
-          const hasPending = Object.values(p.certFiles || {}).some((fp) => pendingSet.has(fp));
-          if (!hasPending) return false;
-        }
+        if (state.filter === 'pending' && !Object.values(p.certFiles || {}).some((fp) => pendingSet.has(fp))) return false;
         if (tokens.length > 0) {
           const hay = [
             p.model,
@@ -1628,9 +2252,7 @@ details.adv-box[open] summary { margin-bottom: 12px; }
             p.productType?.['zh-Hans'] || '',
             p.productType?.en || '',
             ...CERT_LIST.flatMap((c) => (Array.isArray(p.certs?.[c.key]) ? p.certs[c.key] : [])),
-          ]
-            .join(' ')
-            .toLowerCase();
+          ].join(' ').toLowerCase();
           if (!tokens.every((tk) => hay.includes(tk))) return false;
         }
         return true;
@@ -1641,19 +2263,15 @@ details.adv-box[open] summary { margin-bottom: 12px; }
     renderKpis();
     const tbody = document.getElementById('productTableBody');
     const rows = getFilteredProducts();
-
     if (rows.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state">没有符合当前筛选条件的产品型号，可尝试清空搜索词或切换分类标签。</div></td></tr>`;
+      tbody.innerHTML = '<tr><td colspan="9"><div class="empty-state">没有符合当前筛选条件的已认证产品。</div></td></tr>';
       return;
     }
 
     const totalLen = state.data.products.length;
     tbody.innerHTML = rows
       .map(({ product: p, index }) => {
-        const catTag =
-          p.category === 'hardware'
-            ? '<span class="tag tag-hw">采集卡/转接板</span>'
-            : '<span class="tag tag-cam">摄像头</span>';
+        const catTag = p.category === 'hardware' ? '<span class="tag tag-hw">采集卡/转接板</span>' : '<span class="tag tag-cam">摄像头</span>';
         const discTag = p.discontinued ? '<span class="tag tag-disc">已停产</span>' : '';
         const aliasText = p.aliases && p.aliases.length ? ` · 别名：${p.aliases.join(', ')}` : '';
         const typeZh = p.productType?.['zh-Hans'] || p.productType?.en || '';
@@ -1699,7 +2317,7 @@ details.adv-box[open] summary { margin-bottom: 12px; }
             <td>
               <div class="row-actions">
                 <button class="btn btn-sm btn-soft" data-action="edit" data-idx="${index}">编辑</button>
-                <button class="btn btn-sm" data-action="dup" data-idx="${index}" title="复制一条类似产品再修改">复制</button>
+                <button class="btn btn-sm" data-action="dup" data-idx="${index}">复制</button>
                 <button class="btn btn-sm btn-danger" data-action="del" data-idx="${index}">删除</button>
               </div>
             </td>
@@ -1709,22 +2327,16 @@ details.adv-box[open] summary { margin-bottom: 12px; }
       .join('');
   }
 
-  // ==================== Product Editor Drawer ====================
   function renderTypePresets() {
-    const box = document.getElementById('typePresets');
-    box.innerHTML =
+    document.getElementById('typePresets').innerHTML =
       '<span style="font-size:11.5px;color:var(--muted);align-self:center;">常用类型快捷填入：</span>' +
-      TYPE_PRESETS.map(
-        (p, i) => `<button type="button" class="preset-chip" data-preset="${i}">${escapeHtml(p.zh)}</button>`
-      ).join('');
+      TYPE_PRESETS.map((p, i) => `<button type="button" class="preset-chip" data-preset="${i}">${escapeHtml(p.zh)}</button>`).join('');
   }
 
   function renderCertCards(product) {
-    const container = document.getElementById('certCardsContainer');
-    container.innerHTML = CERT_LIST.map((c) => {
+    document.getElementById('certCardsContainer').innerHTML = CERT_LIST.map((c) => {
       const list = product.certs?.[c.key];
       const active = Array.isArray(list) && list.length > 0;
-      const relPath = product.certFiles?.[c.key] || '';
       const subText = active ? list.join('\n') : '';
       const isRohs = c.key === 'rohs';
 
@@ -1752,13 +2364,8 @@ details.adv-box[open] summary { margin-bottom: 12px; }
               </div>
               <textarea data-cert-submodels="${c.key}" rows="3" placeholder="直接粘贴飞书单元格即可，支持换行/逗号/顿号自动拆行">${escapeHtml(subText)}</textarea>
             </div>
-
             <div class="pdf-box" data-pdf-drop="${c.key}">
-              ${
-                isRohs
-                  ? '<div class="info-note">提示：RoHS 通常为完整测试报告，建议保持无公开 PDF（客户可一键邮件申请）；若确有单页合规证书也可拖入自动加水印。</div>'
-                  : ''
-              }
+              ${isRohs ? '<div class="info-note">提示：RoHS 通常为完整测试报告，建议保持无公开 PDF（客户可一键邮件申请）；若确有单页合规证书也可拖入自动加水印。</div>' : ''}
               <div data-pdf-status="${c.key}"></div>
               <label class="drop-trigger">
                 <span>📄 拖入原版 ${escapeHtml(c.code)} 证书 PDF 到此，或点击选择文件（自动加参考水印）</span>
@@ -1769,10 +2376,7 @@ details.adv-box[open] summary { margin-bottom: 12px; }
         </div>
       `;
     }).join('');
-
-    for (const c of CERT_LIST) {
-      renderCertPdfStatus(c.key);
-    }
+    for (const c of CERT_LIST) renderCertPdfStatus(c.key);
   }
 
   function renderCertPdfStatus(certKey) {
@@ -1780,10 +2384,9 @@ details.adv-box[open] summary { margin-bottom: 12px; }
     if (!slot) return;
     const relPath = state.editorCertPdfs[certKey] || '';
     if (!relPath) {
-      slot.innerHTML = `<div style="font-size:12px;color:var(--muted);margin-bottom:8px;">当前状态：<strong>未绑定公开证书 PDF</strong>（Wiki 将显示为「已认证 · 邮件申请完整报告」）</div>`;
+      slot.innerHTML = '<div style="font-size:12px;color:var(--muted);margin-bottom:8px;">当前状态：<strong>未绑定公开证书 PDF</strong>（Wiki 将显示为「已认证 · 邮件申请完整报告」）</div>';
       return;
     }
-
     const pending = state.pendingPdfs[relPath];
     const validPath = isValidOssPdfPath(relPath);
     const certMeta = CERT_LIST.find((c) => c.key === certKey);
@@ -1792,28 +2395,22 @@ details.adv-box[open] summary { margin-bottom: 12px; }
     if (pending) {
       badgeHtml = `<span class="tag" style="background:var(--warn-soft);color:#9a5204;">✅ 已本地加水印（${pending.pages} 页 · ${formatBytes(pending.size)}）· 待导出上传</span>`;
     } else if (state.ossStatus[relPath] === 'ok') {
-      badgeHtml = `<span class="tag" style="background:var(--ok-soft);color:#0b7451;">✅ 线上 OSS 已就绪</span>`;
+      badgeHtml = '<span class="tag" style="background:var(--ok-soft);color:#0b7451;">✅ 线上 OSS 已就绪</span>';
     } else if (state.ossStatus[relPath] === 'missing') {
-      badgeHtml = `<span class="tag" style="background:var(--danger-soft);color:var(--danger);">⚠️ 线上 OSS 暂未找到此文件</span>`;
+      badgeHtml = '<span class="tag" style="background:var(--danger-soft);color:var(--danger);">⚠️ 线上 OSS 暂未找到此文件</span>';
     } else {
-      badgeHtml = `<span class="tag" style="background:var(--brand-soft);color:var(--brand-dark);">已关联 OSS 路径</span>`;
+      badgeHtml = '<span class="tag" style="background:var(--brand-soft);color:var(--brand-dark);">已关联 OSS 路径</span>';
     }
 
     slot.innerHTML = `
       <div class="pdf-current">
         <div style="flex:1;min-width:220px;">
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
-            ${badgeHtml}
-          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">${badgeHtml}</div>
           <div class="pdf-path-row">
             <input type="text" data-pdf-path-input="${certKey}" value="${escapeHtml(relPath)}" placeholder="certifications/Model_${certMeta.code}.pdf" />
             <button type="button" class="btn btn-sm" data-pdf-action="reset-name" data-cert="${certKey}" title="按当前主型号自动生成安全纯英文文件名">推荐名</button>
           </div>
-          ${
-            !validPath
-              ? '<div style="color:var(--danger);font-size:12px;margin-top:4px;">文件名只能包含英文字母、数字、下划线、短横线且必须以 .pdf 结尾（不能含中文或空格）！</div>'
-              : ''
-          }
+          ${!validPath ? '<div style="color:var(--danger);font-size:12px;margin-top:4px;">文件名只能包含英文字母、数字、下划线、短横线且必须以 .pdf 结尾！</div>' : ''}
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           ${
@@ -1832,25 +2429,12 @@ details.adv-box[open] summary { margin-bottom: 12px; }
     state.editingIndex = index;
     const isNew = index < 0;
     const product = isNew
-      ? {
-          id: '',
-          model: '',
-          aliases: [],
-          category: 'camera',
-          productType: { en: '', 'zh-Hans': '' },
-          discontinued: false,
-          resourceModel: '',
-          note: null,
-          certFiles: {},
-          certs: { ce: null, fcc: null, pse: null, rcm: null, kc: null, rohs: null },
-        }
+      ? { id: '', model: '', aliases: [], category: 'camera', productType: { en: '', 'zh-Hans': '' }, discontinued: false, resourceModel: '', note: null, certFiles: {}, certs: { ce: null, fcc: null, pse: null, rcm: null, kc: null, rohs: null } }
       : deepClone(state.data.products[index]);
 
     state.editingOriginal = deepClone(product);
     state.editorCertPdfs = {};
-    for (const c of CERT_LIST) {
-      state.editorCertPdfs[c.key] = product.certFiles?.[c.key] || '';
-    }
+    for (const c of CERT_LIST) state.editorCertPdfs[c.key] = product.certFiles?.[c.key] || '';
 
     document.getElementById('editorTitle').textContent = isNew ? '新增认证产品系列' : `编辑：${product.model}`;
     document.getElementById('fModel').value = product.model || '';
@@ -1862,8 +2446,6 @@ details.adv-box[open] summary { margin-bottom: 12px; }
     document.getElementById('fDiscontinued').checked = Boolean(product.discontinued);
     document.getElementById('fNoteZh').value = product.note?.['zh-Hans'] || '';
     document.getElementById('fNoteEn').value = product.note?.en || '';
-
-    // Advanced fields
     document.getElementById('fId').value = product.id || '';
     document.getElementById('fDocPath').value = product.docPath || '';
     document.getElementById('fExtraResource').value = product.extraResourceModel || '';
@@ -1882,10 +2464,8 @@ details.adv-box[open] summary { margin-bottom: 12px; }
   async function handleCertPdfUpload(certKey, file) {
     if (!file) return;
     if (!file.name.toLowerCase().endsWith('.pdf') && file.type !== 'application/pdf') {
-      toast('请上传 PDF 格式的证书文件', 'err');
-      return;
+      return toast('请上传 PDF 格式的证书文件', 'err');
     }
-
     const model = document.getElementById('fModel').value.trim();
     const certMeta = CERT_LIST.find((c) => c.key === certKey);
     const existingPath = state.editorCertPdfs[certKey];
@@ -1896,23 +2476,14 @@ details.adv-box[open] summary { margin-bottom: 12px; }
 
     toast(`正在为 ${certMeta.code} 证书添加参考水印...`);
     try {
-      const buf = await file.arrayBuffer();
-      const { bytes, pages } = await watermarkPdfBytes(buf, DEFAULT_WATERMARK_TEXT);
-      state.pendingPdfs[targetRelPath] = {
-        bytes,
-        pages,
-        originalName: file.name,
-        size: bytes.length,
-      };
+      const { bytes, pages } = await watermarkPdfBytes(await file.arrayBuffer(), DEFAULT_WATERMARK_TEXT);
+      state.pendingPdfs[targetRelPath] = { bytes, pages, originalName: file.name, size: bytes.length };
       state.editorCertPdfs[certKey] = targetRelPath;
-
-      // Auto-check the certification if user dropped a PDF
       const chk = document.querySelector(`[data-cert-enable="${certKey}"]`);
       if (chk && !chk.checked) {
         chk.checked = true;
         document.querySelector(`[data-cert-card="${certKey}"]`)?.classList.add('active');
       }
-
       renderCertPdfStatus(certKey);
       toast(`已自动添加参考水印（共 ${pages} 页），导出时将自动打包`, 'ok');
     } catch (err) {
@@ -1927,7 +2498,6 @@ details.adv-box[open] summary { margin-bottom: 12px; }
       document.getElementById('fModel').focus();
       return;
     }
-
     const typeZh = document.getElementById('fTypeZh').value.trim();
     let typeEn = document.getElementById('fTypeEn').value.trim();
     if (!typeZh && !typeEn) {
@@ -1935,19 +2505,11 @@ details.adv-box[open] summary { margin-bottom: 12px; }
       document.getElementById('fTypeZh').focus();
       return;
     }
-    if (!typeEn) {
-      typeEn = autoFallbackEnglishType(typeZh);
-    }
+    if (!typeEn) typeEn = autoFallbackEnglishType(typeZh);
 
-    const existingIds = new Set(
-      state.data.products
-        .filter((_, idx) => idx !== state.editingIndex)
-        .map((p) => p.id)
-    );
+    const existingIds = new Set(state.data.products.filter((_, idx) => idx !== state.editingIndex).map((p) => p.id));
     const rawId = document.getElementById('fId').value.trim();
-    const id = rawId && !existingIds.has(rawId)
-      ? rawId
-      : slugifyId(model, existingIds, state.editingOriginal?.id);
+    const id = rawId && !existingIds.has(rawId) ? rawId : slugifyId(model, existingIds, state.editingOriginal?.id);
 
     const aliases = parseSubmodelsText(document.getElementById('fAliases').value);
     const category = document.getElementById('fCategory').value;
@@ -1955,16 +2517,13 @@ details.adv-box[open] summary { margin-bottom: 12px; }
     const resourceModel = document.getElementById('fResourceModel').value.trim();
     const noteZh = document.getElementById('fNoteZh').value.trim();
     const noteEn = document.getElementById('fNoteEn').value.trim();
-
     const docPath = document.getElementById('fDocPath').value.trim();
     const extraResourceModel = document.getElementById('fExtraResource').value.trim();
     const replacement = document.getElementById('fReplacement').value.trim();
 
-    // Collect certs and certFiles
     const certs = {};
     const certFiles = {};
     let hasAnyCert = false;
-
     for (const c of CERT_LIST) {
       const enabled = document.querySelector(`[data-cert-enable="${c.key}"]`)?.checked;
       if (!enabled) {
@@ -1972,112 +2531,78 @@ details.adv-box[open] summary { margin-bottom: 12px; }
         continue;
       }
       hasAnyCert = true;
-      const rawSub = document.querySelector(`[data-cert-submodels="${c.key}"]`)?.value || '';
-      let subs = parseSubmodelsText(rawSub);
-      if (subs.length === 0) {
-        subs = [model];
-      }
+      let subs = parseSubmodelsText(document.querySelector(`[data-cert-submodels="${c.key}"]`)?.value || '');
+      if (subs.length === 0) subs = [model];
       certs[c.key] = subs;
 
       const relPath = (state.editorCertPdfs[c.key] || '').trim();
       if (relPath) {
         if (!isValidOssPdfPath(relPath)) {
-          toast(`${c.label} 证书文件名格式不合法（只能含英文字母、数字、_- 且以 .pdf 结尾）`, 'err');
-          return;
+          return toast(`${c.label} 证书文件名格式不合法（只能含英文字母、数字、_- 且以 .pdf 结尾）`, 'err');
         }
         certFiles[c.key] = relPath;
       }
     }
+    if (!hasAnyCert) return toast('请至少勾选一项已通过的认证', 'warn');
 
-    if (!hasAnyCert) {
-      toast('请至少勾选一项已通过的认证', 'warn');
-      return;
-    }
-
-    // Preserve untouched advanced fields from original record (e.g., pdfFile, pdfLabel, relatedDocs)
     const nextProduct = deepClone(state.editingOriginal || {});
     nextProduct.id = id;
     nextProduct.model = model;
-    if (aliases.length > 0) nextProduct.aliases = aliases;
+    if (aliases.length) nextProduct.aliases = aliases;
     else delete nextProduct.aliases;
-
     nextProduct.category = category;
-    nextProduct.productType = {
-      en: typeEn,
-      'zh-Hans': typeZh || typeEn,
-    };
+    nextProduct.productType = { en: typeEn, 'zh-Hans': typeZh || typeEn };
     nextProduct.discontinued = discontinued;
-
     if (docPath) nextProduct.docPath = docPath;
     else delete nextProduct.docPath;
-
     nextProduct.resourceModel = resourceModel || null;
-
     if (extraResourceModel) nextProduct.extraResourceModel = extraResourceModel;
     else delete nextProduct.extraResourceModel;
-
     if (replacement) nextProduct.replacement = replacement;
     else delete nextProduct.replacement;
-
-    if (noteZh || noteEn) {
-      nextProduct.note = {
-        en: noteEn || noteZh,
-        'zh-Hans': noteZh || noteEn,
-      };
-    } else {
-      delete nextProduct.note;
-    }
-
-    if (Object.keys(certFiles).length > 0) {
-      nextProduct.certFiles = certFiles;
-    } else {
-      delete nextProduct.certFiles;
-    }
+    if (noteZh || noteEn) nextProduct.note = { en: noteEn || noteZh, 'zh-Hans': noteZh || noteEn };
+    else delete nextProduct.note;
+    if (Object.keys(certFiles).length) nextProduct.certFiles = certFiles;
+    else delete nextProduct.certFiles;
     nextProduct.certs = certs;
 
     if (state.editingIndex < 0) {
       state.data.products.push(nextProduct);
-      toast(`已新增产品：${model}`, 'ok');
+      toast(`已新增认证产品：${model}`, 'ok');
     } else {
       state.data.products[state.editingIndex] = nextProduct;
       toast(`已保存修改：${model}`, 'ok');
     }
-
     touchUpdatedDate();
     saveDraft();
     renderTable();
     closeEditor();
   }
 
-  // ==================== OSS Sync & Online Check ====================
   async function syncFromOss() {
     const btn = document.getElementById('btnSyncOss');
     btn.disabled = true;
-    btn.textContent = '⏳ 正在拉取线上清单...';
+    btn.textContent = '⏳ 拉取中...';
     try {
       const res = await fetch(`${OSS_JSON_URL}?t=${Date.now()}`);
       if (res.status === 404) {
         toast('线上 OSS 尚未首次上传 configs/certifications.json，当前已内置最新清单，可直接编辑后导出上传', 'warn');
         return;
       }
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status}`);
-      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const payload = await res.json();
-      if (!isValidPayload(payload)) {
-        throw new Error('线上 JSON 数据结构不符合预期');
-      }
+      if (!isValidPayload(payload)) throw new Error('线上 JSON 数据结构不符合预期');
       state.baseline = deepClone(payload);
       state.data = deepClone(payload);
       document.getElementById('lastUpdatedInput').value = state.data.lastUpdated || todayIso();
       clearDraft();
       renderTable();
-      toast(`已同步线上最新清单（${payload.products.length} 个产品，更新日期 ${payload.lastUpdated}）`, 'ok');
+      toast(`已同步线上最新认证清单（${payload.products.length} 个产品）`, 'ok');
     } catch (err) {
-      toast(`从线上同步失败：${err.message}（可继续基于当前清单编辑或导入本地 JSON）`, 'err');
+      toast(`同步失败：${err.message}`, 'err');
     } finally {
       btn.disabled = false;
-      btn.textContent = '🔄 从线上同步';
+      btn.textContent = '🔄 同步线上';
     }
   }
 
@@ -2090,31 +2615,21 @@ details.adv-box[open] summary { margin-bottom: 12px; }
         if (relPath && !state.pendingPdfs[relPath]) paths.push(relPath);
       }
     }
-    if (paths.length === 0) {
-      toast('当前没有需要巡检的线上 PDF 链接', 'warn');
-      return;
-    }
+    if (!paths.length) return toast('当前没有需要巡检的线上 PDF 链接', 'warn');
 
     btn.disabled = true;
     btn.textContent = `⏳ 巡检中 (0/${paths.length})...`;
     let okCount = 0;
     let missCount = 0;
     let done = 0;
-
-    // Concurrency pool of 8
     const queue = [...paths];
     async function worker() {
-      while (queue.length > 0) {
+      while (queue.length) {
         const relPath = queue.shift();
         try {
-          const res = await fetch(OSS_BASE_URL + relPath, { method: 'HEAD' });
-          if (res.status === 200) {
-            state.ossStatus[relPath] = 'ok';
-            okCount++;
-          } else {
-            state.ossStatus[relPath] = 'missing';
-            missCount++;
-          }
+          const r = await fetch(OSS_BASE_URL + relPath, { method: 'HEAD' });
+          if (r.status === 200) { state.ossStatus[relPath] = 'ok'; okCount++; }
+          else { state.ossStatus[relPath] = 'missing'; missCount++; }
         } catch {
           state.ossStatus[relPath] = 'err';
           missCount++;
@@ -2123,100 +2638,43 @@ details.adv-box[open] summary { margin-bottom: 12px; }
         btn.textContent = `⏳ 巡检中 (${done}/${paths.length})...`;
       }
     }
-
     await Promise.all(Array.from({ length: Math.min(8, paths.length) }, worker));
 
     btn.disabled = false;
     btn.textContent = '🌐 巡检线上 PDF 链接';
     document.getElementById('kpiOssSub').textContent =
-      missCount === 0
-        ? `✅ 巡检通过：${okCount}/${paths.length} 份线上正常`
-        : `⚠️ 正常 ${okCount} 份，缺失/异常 ${missCount} 份（红色标记）`;
+      missCount === 0 ? `✅ 巡检通过：${okCount}/${paths.length} 份线上正常` : `⚠️ 正常 ${okCount} 份，缺失/异常 ${missCount} 份`;
     renderTable();
-
-    if (missCount === 0) {
-      toast(`线上巡检全部通过！${okCount}/${paths.length} 份证书均可正常访问`, 'ok');
-    } else {
-      toast(`巡检完成：${okCount} 份正常，${missCount} 份尚未上传到 OSS 或异常（表格中已标红）`, 'warn');
-    }
+    toast(missCount === 0 ? `线上巡检全部通过！${okCount}/${paths.length} 份证书正常` : `巡检完成：${okCount} 份正常，${missCount} 份异常`, missCount === 0 ? 'ok' : 'warn');
   }
 
-  // ==================== Export & Pre-flight Validation ====================
-  function runValidation() {
+  function runCertValidation() {
     const errors = [];
     const warnings = [];
     const seenIds = new Set();
-
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(state.data.lastUpdated || '')) {
-      errors.push('顶部「更新日期」格式不正确，请重新选择日期。');
-    }
-    if (!state.data.products.length) {
-      errors.push('产品清单不能为空。');
-    }
-
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(state.data.lastUpdated || '')) errors.push('顶部「更新日期」格式不正确。');
+    if (!state.data.products.length) errors.push('产品清单不能为空。');
     for (const p of state.data.products) {
-      if (!p.model || !p.model.trim()) {
-        errors.push(`存在未填写主型号的记录（id=${p.id}）。`);
-      }
-      if (!p.id || seenIds.has(p.id)) {
-        errors.push(`产品 ID 重复或缺失：${p.id || p.model}。`);
-      }
+      if (!p.model || !p.model.trim()) errors.push(`存在未填写主型号的记录（id=${p.id}）。`);
+      if (!p.id || seenIds.has(p.id)) errors.push(`产品 ID 重复或缺失：${p.id || p.model}。`);
       seenIds.add(p.id);
-
-      let anyCert = false;
-      for (const c of CERT_LIST) {
-        const list = p.certs?.[c.key];
-        if (Array.isArray(list) && list.length > 0) anyCert = true;
-      }
-      if (!anyCert) {
+      if (!CERT_LIST.some((c) => Array.isArray(p.certs?.[c.key]) && p.certs[c.key].length > 0)) {
         warnings.push(`「${p.model}」目前未勾选任何认证项。`);
       }
-
       if (p.certFiles) {
         for (const [k, fp] of Object.entries(p.certFiles)) {
-          if (!fp) continue;
-          if (!isValidOssPdfPath(fp)) {
-            errors.push(`「${p.model}」的 ${k.toUpperCase()} 证书路径不合规：${fp}（仅允许纯英文/数字/_/-/.pdf）`);
-          }
+          if (fp && !isValidOssPdfPath(fp)) errors.push(`「${p.model}」的 ${k.toUpperCase()} 证书路径不合规：${fp}`);
         }
       }
     }
-
     return { errors, warnings };
   }
 
-  function computeDiffSummary() {
-    const baseMap = new Map(state.baseline.products.map((p) => [p.id, p]));
-    const currMap = new Map(state.data.products.map((p) => [p.id, p]));
-
-    const added = [];
-    const modified = [];
-    const removed = [];
-
-    for (const p of state.data.products) {
-      const prev = baseMap.get(p.id);
-      if (!prev) {
-        added.push(p.model);
-      } else if (JSON.stringify(prev) !== JSON.stringify(p)) {
-        modified.push(p.model);
-      }
-    }
-    for (const p of state.baseline.products) {
-      if (!currMap.has(p.id)) removed.push(p.model);
-    }
-
-    return { added, modified, removed };
-  }
-
   function buildFinalPayload() {
-    return {
-      schemaVersion: 1,
-      lastUpdated: state.data.lastUpdated || todayIso(),
-      products: state.data.products,
-    };
+    return { schemaVersion: 1, lastUpdated: state.data.lastUpdated || todayIso(), products: state.data.products };
   }
 
-  function buildUploadGuideText(payload, pendingPaths) {
+  function buildCertUploadGuide(payload, pendingPaths) {
     const lines = [
       '====================================================================',
       'SENSING Wiki 产品认证清单 — 阿里云 OSS 上传操作指南',
@@ -2231,107 +2689,88 @@ details.adv-box[open] summary { margin-bottom: 12px; }
       '第 1 步：登录阿里云 OSS 控制台，进入 Bucket「sgword-service」。',
       '',
     ];
-
     if (pendingPaths.length > 0) {
       lines.push('第 2 步：上传本次新加水印的证书 PDF 到「certifications/」目录：');
-      lines.push('  （请将本压缩包 certifications/ 文件夹下的以下文件全部上传，同名选择覆盖）');
-      for (const relPath of pendingPaths) {
-        lines.push(`  - ${relPath}`);
-      }
+      for (const relPath of pendingPaths) lines.push(`  - ${relPath}`);
       lines.push('');
       lines.push('第 3 步：上传最新的清单配置文件到「configs/」目录（选择覆盖原文件）：');
     } else {
       lines.push('第 2 步：上传最新的清单配置文件到「configs/」目录（选择覆盖原文件）：');
     }
-
     lines.push('  - configs/certifications.json');
     lines.push('');
     lines.push('【上传完成后的核对方法】');
-    lines.push('1. 回到「SENSING-产品认证清单维护工具.html」，点击顶部「巡检线上 PDF 链接」确认全绿；');
-    lines.push('2. 打开 Wiki 认证清单页面刷新检查（中文 / 英文均实时同步）：');
+    lines.push('1. 回到工具切换到「产品认证清单」，点击「巡检线上 PDF 链接」确认全绿；');
+    lines.push('2. 打开 Wiki 认证清单页面刷新检查：');
     lines.push('   https://wiki.sensing-world.com/zh-Hans/docs/4_1_Product_Certifications');
-    lines.push('   https://wiki.sensing-world.com/docs/4_1_Product_Certifications');
     lines.push('');
     return lines.join('\r\n');
   }
 
   function openExportModal() {
     const payload = buildFinalPayload();
-    const { errors, warnings } = runValidation();
-    const diff = computeDiffSummary();
+    const { errors, warnings } = runCertValidation();
     const pendingPaths = getReferencedPendingPaths();
 
-    const summaryLines = [
-      `<strong>本次导出概览：</strong>更新日期 <code>${escapeHtml(payload.lastUpdated)}</code> · 共 <strong>${payload.products.length}</strong> 个产品系列 · 待上传新水印 PDF <strong>${pendingPaths.length}</strong> 份`,
-    ];
+    const baseMap = new Map(state.baseline.products.map((p) => [p.id, p]));
+    const currMap = new Map(state.data.products.map((p) => [p.id, p]));
+    const added = [], modified = [], removed = [];
+    for (const p of state.data.products) {
+      const prev = baseMap.get(p.id);
+      if (!prev) added.push(p.model);
+      else if (JSON.stringify(prev) !== JSON.stringify(p)) modified.push(p.model);
+    }
+    for (const p of state.baseline.products) if (!currMap.has(p.id)) removed.push(p.model);
+
     const items = [];
-    if (diff.added.length) items.push(`新增产品（${diff.added.length}）：${diff.added.join('、')}`);
-    if (diff.modified.length) items.push(`修改产品（${diff.modified.length}）：${diff.modified.join('、')}`);
-    if (diff.removed.length) items.push(`删除产品（${diff.removed.length}）：${diff.removed.join('、')}`);
+    if (added.length) items.push(`新增产品（${added.length}）：${added.join('、')}`);
+    if (modified.length) items.push(`修改产品（${modified.length}）：${modified.join('、')}`);
+    if (removed.length) items.push(`删除产品（${removed.length}）：${removed.join('、')}`);
     if (pendingPaths.length) items.push(`本次新加水印待上传 PDF（${pendingPaths.length}）：${pendingPaths.map((p) => p.replace(/^certifications\//, '')).join('、')}`);
-    if (!items.length) items.push('相较于初始/上次同步版本暂无内容变动（仍可直接导出当前完整配置用于首次上传 OSS）。');
+    if (!items.length) items.push('相较于初始/上次同步版本暂无内容变动（仍可直接导出用于首次上传 OSS）。');
 
     document.getElementById('exportSummaryBox').innerHTML =
-      summaryLines.join('') +
-      '<ul>' +
-      items.map((x) => `<li>${escapeHtml(x)}</li>`).join('') +
-      '</ul>';
+      `<strong>本次导出概览：</strong>更新日期 <code>${escapeHtml(payload.lastUpdated)}</code> · 共 <strong>${payload.products.length}</strong> 个产品系列 · 待上传新水印 PDF <strong>${pendingPaths.length}</strong> 份` +
+      '<ul>' + items.map((x) => `<li>${escapeHtml(x)}</li>`).join('') + '</ul>';
 
     const checksHtml = [];
-    if (errors.length === 0) {
-      checksHtml.push('<li class="check-ok">✅ 自动防呆校验全部通过：JSON 语法合法、产品 ID 无重复、所有 PDF 文件名符合线上规范。</li>');
-    } else {
-      for (const e of errors) checksHtml.push(`<li class="check-err">❌ ${escapeHtml(e)}</li>`);
-    }
-    for (const w of warnings) {
-      checksHtml.push(`<li class="check-warn">⚠️ ${escapeHtml(w)}</li>`);
-    }
+    if (errors.length === 0) checksHtml.push('<li class="check-ok">✅ 自动防呆校验全部通过：JSON 语法合法、产品 ID 无重复、所有 PDF 文件名符合线上规范。</li>');
+    else for (const e of errors) checksHtml.push(`<li class="check-err">❌ ${escapeHtml(e)}</li>`);
+    for (const w of warnings) checksHtml.push(`<li class="check-warn">⚠️ ${escapeHtml(w)}</li>`);
     document.getElementById('exportChecksList').innerHTML = checksHtml.join('');
 
     const hasErr = errors.length > 0;
     document.getElementById('btnDownloadZip').disabled = hasErr;
     document.getElementById('btnDownloadJsonOnly').disabled = hasErr;
     document.getElementById('btnDownloadJs').disabled = hasErr;
-
     document.getElementById('exportBackdrop').classList.add('open');
   }
 
   function downloadZipBundle() {
     const payload = buildFinalPayload();
     const pendingPaths = getReferencedPendingPaths();
-    const jsonStr = JSON.stringify(payload, null, 2) + '\n';
-    const guideStr = buildUploadGuideText(payload, pendingPaths);
-
     const entries = [
-      { name: 'configs/certifications.json', data: jsonStr },
-      { name: '上传操作说明.txt', data: guideStr },
+      { name: 'configs/certifications.json', data: JSON.stringify(payload, null, 2) + '\n' },
+      { name: '上传操作说明.txt', data: buildCertUploadGuide(payload, pendingPaths) },
     ];
     for (const relPath of pendingPaths) {
-      const info = state.pendingPdfs[relPath];
-      if (info && info.bytes) {
-        entries.push({ name: relPath, data: info.bytes });
-      }
+      if (state.pendingPdfs[relPath]?.bytes) entries.push({ name: relPath, data: state.pendingPdfs[relPath].bytes });
     }
-
-    const blob = buildZipBlob(entries);
-    const stamp = (payload.lastUpdated || todayIso()).replace(/-/g, '');
-    triggerDownload(blob, `SENSING_认证清单_OSS上传包_${stamp}.zip`);
+    triggerDownload(buildZipBlob(entries), `SENSING_认证清单_OSS上传包_${(payload.lastUpdated || todayIso()).replace(/-/g, '')}.zip`);
     toast(`已导出 OSS 上传包（含 certifications.json 及 ${pendingPaths.length} 份水印 PDF）`, 'ok');
   }
 
   function downloadJsonOnly() {
-    const payload = buildFinalPayload();
-    const jsonStr = JSON.stringify(payload, null, 2) + '\n';
-    triggerDownload(new Blob([jsonStr], { type: 'application/json;charset=utf-8' }), 'certifications.json');
+    triggerDownload(new Blob([JSON.stringify(buildFinalPayload(), null, 2) + '\n'], { type: 'application/json;charset=utf-8' }), 'certifications.json');
     toast('已下载 certifications.json，请覆盖上传至 OSS configs/ 目录', 'ok');
   }
 
   function downloadCertifiedProductsJs() {
     const payload = buildFinalPayload();
-    const header = [
+    const out = [
       '/**',
       ' * SENSING Certified Products Registry',
-      ' * Exported from SENSING Product Certifications Visual Manager.',
+      ' * Exported from SENSING Wiki Visual Data Manager.',
       ` * Last updated: ${payload.lastUpdated}`,
       ' */',
       '',
@@ -2344,21 +2783,17 @@ details.adv-box[open] summary { margin-bottom: 12px; }
       `export const CERTIFIED_PRODUCTS = ${JSON.stringify(payload.products, null, 2)};`,
       '',
     ].join('\n');
-    triggerDownload(new Blob([header], { type: 'application/javascript;charset=utf-8' }), 'certifiedProducts.js');
-    toast('已导出 certifiedProducts.js（可用于替换仓库 src/data/certifiedProducts.js）', 'ok');
+    triggerDownload(new Blob([out], { type: 'application/javascript;charset=utf-8' }), 'certifiedProducts.js');
+    toast('已导出 certifiedProducts.js', 'ok');
   }
 
-  // ==================== Standalone Batch Watermark Tool ====================
   function renderWmBatch() {
     const list = document.getElementById('wmResultsList');
-    const dlAllBtn = document.getElementById('btnDownloadWmZip');
-    dlAllBtn.disabled = state.wmBatch.length === 0;
-
-    if (state.wmBatch.length === 0) {
+    document.getElementById('btnDownloadWmZip').disabled = state.wmBatch.length === 0;
+    if (!state.wmBatch.length) {
       list.innerHTML = '<div class="field-hint" style="text-align:center;padding:8px 0;">暂未添加文件，拖入 PDF 后将自动完成加水印。</div>';
       return;
     }
-
     list.innerHTML = state.wmBatch
       .map(
         (item, i) => `
@@ -2372,38 +2807,24 @@ details.adv-box[open] summary { margin-bottom: 12px; }
           <button type="button" class="btn btn-sm btn-primary" data-wm-act="download" data-wm-idx="${i}">⬇️ 下载</button>
           <button type="button" class="btn btn-sm btn-danger" data-wm-act="remove" data-wm-idx="${i}">删除</button>
         </div>
-      </div>
-    `
+      </div>`
       )
       .join('');
   }
 
   async function processStandaloneFiles(fileList) {
     const text = document.getElementById('wmTextInput').value.trim() || DEFAULT_WATERMARK_TEXT;
-    const files = Array.from(fileList || []);
-    if (!files.length) return;
-
     let ok = 0;
-    for (const f of files) {
+    for (const f of Array.from(fileList || [])) {
       if (!f.name.toLowerCase().endsWith('.pdf') && f.type !== 'application/pdf') {
         toast(`跳过非 PDF 文件：${f.name}`, 'warn');
         continue;
       }
       try {
-        const buf = await f.arrayBuffer();
-        const { bytes, pages } = await watermarkPdfBytes(buf, text);
+        const { bytes, pages } = await watermarkPdfBytes(await f.arrayBuffer(), text);
         const safeOut =
-          f.name
-            .replace(/\.pdf$/i, '')
-            .replace(/[^A-Za-z0-9\-_]+/g, '_')
-            .replace(/_+/g, '_')
-            .replace(/^_+|_+$/g, '') + '.pdf';
-        state.wmBatch.push({
-          originalName: f.name,
-          outName: safeOut || 'watermarked.pdf',
-          bytes,
-          pages,
-        });
+          f.name.replace(/\.pdf$/i, '').replace(/[^A-Za-z0-9\-_]+/g, '_').replace(/_+/g, '_').replace(/^_+|_+$/g, '') + '.pdf';
+        state.wmBatch.push({ originalName: f.name, outName: safeOut || 'watermarked.pdf', bytes, pages });
         ok++;
       } catch (err) {
         toast(`${f.name} 处理失败：${err.message}`, 'err');
@@ -2413,55 +2834,190 @@ details.adv-box[open] summary { margin-bottom: 12px; }
     if (ok > 0) toast(`已完成 ${ok} 份 PDF 加水印`, 'ok');
   }
 
-  // ==================== Event Bindings ====================
+  // ==================== Bind All Events ====================
   function bindEvents() {
+    // Module switcher
+    document.querySelectorAll('.mod-tab').forEach((btn) => {
+      btn.addEventListener('click', () => switchModule(btn.dataset.module));
+    });
+
+    // ---- Module 1 (models.csv) Events ----
+    document.getElementById('btnSyncModelsOss').addEventListener('click', syncModelsFromOss);
+    document.getElementById('btnCheckModelsOss').addEventListener('click', checkAllModelsOssLinks);
+    document.getElementById('btnAddModel').addEventListener('click', () => openModelEditor(-1));
+    document.getElementById('btnOpenModelsExport').addEventListener('click', openModelsExportModal);
+
+    document.getElementById('btnImportModelsCsv').addEventListener('click', () => {
+      document.getElementById('importModelsCsvInput').click();
+    });
+    document.getElementById('importModelsCsvInput').addEventListener('change', async (e) => {
+      const f = e.target.files?.[0];
+      e.target.value = '';
+      if (!f) return;
+      try {
+        const buf = await f.arrayBuffer();
+        let text;
+        try {
+          text = new TextDecoder('utf-8', { fatal: true }).decode(buf);
+        } catch {
+          text = new TextDecoder('gb18030').decode(buf);
+          toast('检测到 Excel GBK 编码 CSV，已自动无损转码为 UTF-8', 'ok');
+        }
+        const parsed = parseCsvText(text);
+        state.modelsBaseline = deepClone(parsed);
+        state.models = deepClone(parsed);
+        saveModelsDraft();
+        renderModelsTable();
+        toast(`已导入本地 models.csv（共 ${parsed.length} 个型号）`, 'ok');
+      } catch (err) {
+        toast(`导入 CSV 失败：${err.message}`, 'err');
+      }
+    });
+
+    document.getElementById('btnDiscardModelsDraft').addEventListener('click', () => {
+      if (!confirm('确认放弃 models.csv 本地草稿并恢复初始版本吗？')) return;
+      state.models = deepClone(state.modelsBaseline);
+      clearModelsDraft();
+      renderModelsTable();
+      toast('已恢复初始 models.csv', 'ok');
+    });
+
+    document.getElementById('modelsSearchInput').addEventListener('input', (e) => {
+      state.modelsSearch = e.target.value;
+      renderModelsTable();
+    });
+
+    document.getElementById('modelsFilterTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      document.querySelectorAll('#modelsFilterTabs .tab-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.modelsFilter = btn.dataset.mfilter;
+      renderModelsTable();
+    });
+
+    document.getElementById('modelsTableBody').addEventListener('click', (e) => {
+      const el = e.target.closest('[data-maction]');
+      if (!el) return;
+      const act = el.dataset.maction;
+      const idx = Number(el.dataset.idx);
+      if (Number.isNaN(idx)) return;
+      if (act === 'edit') openModelEditor(idx);
+      else if (act === 'up' && idx > 0) {
+        [state.models[idx - 1], state.models[idx]] = [state.models[idx], state.models[idx - 1]];
+        saveModelsDraft();
+        renderModelsTable();
+      } else if (act === 'down' && idx < state.models.length - 1) {
+        [state.models[idx + 1], state.models[idx]] = [state.models[idx], state.models[idx + 1]];
+        saveModelsDraft();
+        renderModelsTable();
+      } else if (act === 'dup') {
+        const copy = deepClone(state.models[idx]);
+        copy.modelName = copy.modelName + '-COPY';
+        state.models.splice(idx + 1, 0, copy);
+        saveModelsDraft();
+        renderModelsTable();
+        openModelEditor(idx + 1);
+      } else if (act === 'del') {
+        const m = state.models[idx];
+        if (!confirm(`确认从 models.csv 删除「${m.modelName}」吗？\n（如产品仅停产，更建议点编辑勾选「已停产」）`)) return;
+        state.models.splice(idx, 1);
+        saveModelsDraft();
+        renderModelsTable();
+        toast(`已删除：${m.modelName}`, 'warn');
+      }
+    });
+
+    document.getElementById('btnCloseModelEditor').addEventListener('click', closeModelEditor);
+    document.getElementById('btnCancelModelEditor').addEventListener('click', closeModelEditor);
+    document.getElementById('btnSaveModel').addEventListener('click', saveModelEditor);
+
+    document.getElementById('modelDescPresets').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-mdesc-preset]');
+      if (!btn) return;
+      const txt = MODEL_DESC_PRESETS[Number(btn.dataset.mdescPreset)];
+      if (txt) document.getElementById('mDescription').value = txt;
+    });
+
+    document.getElementById('modelUrlCards').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-murl-act]');
+      if (!btn) return;
+      const act = btn.dataset.murlAct;
+      const key = btn.dataset.murlKey;
+      const f = MODEL_URL_FIELDS.find((x) => x.key === key);
+      const inp = document.querySelector(`[data-murl-input="${key}"]`);
+      const msg = document.querySelector(`[data-murl-msg="${key}"]`);
+      if (!inp) return;
+
+      if (act === 'normalize') {
+        let v = inp.value.replace(/[\r\n]+/g, '').trim();
+        if (v.startsWith('http://docs.sensing-world.com/')) {
+          v = OSS_BASE_URL + v.slice('http://docs.sensing-world.com/'.length);
+        }
+        inp.value = normalizeOssUrl(v, f.defaultPrefix);
+        if (msg) { msg.className = 'url-probe-msg ok'; msg.textContent = '已规范化为标准 HTTPS OSS 链接（可点「测试」验证）'; }
+      } else if (act === 'test') {
+        testSingleModelUrl(key);
+      } else if (act === 'open') {
+        const u = normalizeOssUrl(inp.value, f.defaultPrefix);
+        if (!u) return toast('链接为空', 'warn');
+        window.open(u, '_blank', 'noopener,noreferrer');
+      }
+    });
+
+    document.getElementById('modelUrlCards').addEventListener('change', (e) => {
+      const sel = e.target.closest('[data-serdes-preset]');
+      if (!sel || !sel.value) return;
+      const inp = document.querySelector('[data-murl-input="registerConfigUrl"]');
+      if (inp) inp.value = sel.value;
+      sel.value = '';
+      toast('已填入通用 SerDes 初始化脚本', 'ok');
+    });
+
+    document.getElementById('btnCloseModelsExport').addEventListener('click', () => {
+      document.getElementById('modelsExportBackdrop').classList.remove('open');
+    });
+    document.getElementById('btnCloseModelsExport2').addEventListener('click', () => {
+      document.getElementById('modelsExportBackdrop').classList.remove('open');
+    });
+    document.getElementById('btnDownloadModelsCsv').addEventListener('click', downloadModelsCsvOnly);
+    document.getElementById('btnDownloadModelsZip').addEventListener('click', downloadModelsZip);
+
+    // ---- Module 2 (certifications.json) Events ----
     document.getElementById('lastUpdatedInput').addEventListener('change', (e) => {
       state.data.lastUpdated = e.target.value || todayIso();
       saveDraft();
     });
-
     document.getElementById('btnSyncOss').addEventListener('click', syncFromOss);
     document.getElementById('btnCheckOss').addEventListener('click', checkOssPdfs);
-
-    document.getElementById('btnImportJson').addEventListener('click', () => {
-      document.getElementById('importJsonInput').click();
-    });
+    document.getElementById('btnImportJson').addEventListener('click', () => document.getElementById('importJsonInput').click());
     document.getElementById('importJsonInput').addEventListener('change', async (e) => {
       const f = e.target.files?.[0];
       e.target.value = '';
       if (!f) return;
       try {
-        const text = await f.text();
-        const parsed = JSON.parse(text);
-        if (!isValidPayload(parsed)) {
-          throw new Error('文件结构不是有效的 certifications.json');
-        }
+        const parsed = JSON.parse(await f.text());
+        if (!isValidPayload(parsed)) throw new Error('不是有效的 certifications.json');
         state.baseline = deepClone(parsed);
         state.data = deepClone(parsed);
         document.getElementById('lastUpdatedInput').value = state.data.lastUpdated || todayIso();
         saveDraft();
         renderTable();
-        toast(`已导入本地清单（${parsed.products.length} 个产品）`, 'ok');
+        toast(`已导入本地认证清单（${parsed.products.length} 个产品）`, 'ok');
       } catch (err) {
         toast(`导入失败：${err.message}`, 'err');
       }
     });
-
     document.getElementById('btnDiscardDraft').addEventListener('click', () => {
-      if (!confirm('确认放弃本地草稿并恢复为初始内置清单吗？')) return;
+      if (!confirm('确认放弃认证清单本地草稿并恢复初始版本吗？')) return;
       state.data = deepClone(state.baseline);
       state.pendingPdfs = {};
       document.getElementById('lastUpdatedInput').value = state.data.lastUpdated || todayIso();
       clearDraft();
       renderTable();
-      toast('已恢复为初始清单', 'ok');
+      toast('已恢复为初始认证清单', 'ok');
     });
-
-    document.getElementById('searchInput').addEventListener('input', (e) => {
-      state.search = e.target.value;
-      renderTable();
-    });
-
+    document.getElementById('searchInput').addEventListener('input', (e) => { state.search = e.target.value; renderTable(); });
     document.getElementById('filterTabs').addEventListener('click', (e) => {
       const btn = e.target.closest('.tab-btn');
       if (!btn) return;
@@ -2470,55 +3026,35 @@ details.adv-box[open] summary { margin-bottom: 12px; }
       state.filter = btn.dataset.filter;
       renderTable();
     });
-
     document.getElementById('btnAddProduct').addEventListener('click', () => openEditor(-1));
-
-    // Table actions (event delegation)
     document.getElementById('productTableBody').addEventListener('click', (e) => {
       const el = e.target.closest('[data-action]');
       if (!el) return;
       const action = el.dataset.action;
       const idx = Number(el.dataset.idx);
       if (Number.isNaN(idx)) return;
-
-      if (action === 'edit') {
-        openEditor(idx);
-      } else if (action === 'up' && idx > 0) {
-        const arr = state.data.products;
-        [arr[idx - 1], arr[idx]] = [arr[idx], arr[idx - 1]];
-        saveDraft();
-        renderTable();
+      if (action === 'edit') openEditor(idx);
+      else if (action === 'up' && idx > 0) {
+        [state.data.products[idx - 1], state.data.products[idx]] = [state.data.products[idx], state.data.products[idx - 1]];
+        saveDraft(); renderTable();
       } else if (action === 'down' && idx < state.data.products.length - 1) {
-        const arr = state.data.products;
-        [arr[idx + 1], arr[idx]] = [arr[idx], arr[idx + 1]];
-        saveDraft();
-        renderTable();
+        [state.data.products[idx + 1], state.data.products[idx]] = [state.data.products[idx], state.data.products[idx + 1]];
+        saveDraft(); renderTable();
       } else if (action === 'dup') {
         const copy = deepClone(state.data.products[idx]);
-        const ids = new Set(state.data.products.map((p) => p.id));
         copy.model = copy.model + '-COPY';
-        copy.id = slugifyId(copy.model, ids, '');
+        copy.id = slugifyId(copy.model, new Set(state.data.products.map((p) => p.id)), '');
         copy.certFiles = {};
         state.data.products.splice(idx + 1, 0, copy);
-        touchUpdatedDate();
-        saveDraft();
-        renderTable();
-        openEditor(idx + 1);
-        toast('已复制产品条目，请修改型号并重新拖入对应证书 PDF', 'ok');
+        touchUpdatedDate(); saveDraft(); renderTable(); openEditor(idx + 1);
       } else if (action === 'del') {
         const p = state.data.products[idx];
-        if (!confirm(`确定要从认证清单中删除「${p.model}」吗？\n（如产品仅是停产，更建议点击编辑并勾选「已停产」以保留老客户查询记录）`)) {
-          return;
-        }
+        if (!confirm(`确定删除认证产品「${p.model}」吗？`)) return;
         state.data.products.splice(idx, 1);
-        touchUpdatedDate();
-        saveDraft();
-        renderTable();
-        toast(`已删除：${p.model}`, 'warn');
+        touchUpdatedDate(); saveDraft(); renderTable();
       }
     });
 
-    // Editor drawer events
     document.getElementById('btnCloseEditor').addEventListener('click', closeEditor);
     document.getElementById('btnCancelEditor').addEventListener('click', closeEditor);
     document.getElementById('btnSaveProduct').addEventListener('click', saveEditorProduct);
@@ -2527,7 +3063,6 @@ details.adv-box[open] summary { margin-bottom: 12px; }
       if (!m) return toast('请先填写产品主型号', 'warn');
       document.getElementById('fResourceModel').value = m;
     });
-
     document.getElementById('typePresets').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-preset]');
       if (!btn) return;
@@ -2539,25 +3074,20 @@ details.adv-box[open] summary { margin-bottom: 12px; }
     });
 
     const certContainer = document.getElementById('certCardsContainer');
-
     certContainer.addEventListener('change', (e) => {
       const enableChk = e.target.closest('[data-cert-enable]');
       if (enableChk) {
-        const key = enableChk.dataset.certEnable;
-        const card = certContainer.querySelector(`[data-cert-card="${key}"]`);
-        if (card) card.classList.toggle('active', enableChk.checked);
+        certContainer.querySelector(`[data-cert-card="${enableChk.dataset.certEnable}"]`)?.classList.toggle('active', enableChk.checked);
         return;
       }
-
       const fileInput = e.target.closest('[data-pdf-file]');
       if (fileInput && fileInput.files?.[0]) {
         const key = fileInput.dataset.pdfFile;
-        const file = fileInput.files[0];
+        const f = fileInput.files[0];
         fileInput.value = '';
-        handleCertPdfUpload(key, file);
+        handleCertPdfUpload(key, f);
       }
     });
-
     certContainer.addEventListener('input', (e) => {
       const pathInp = e.target.closest('[data-pdf-path-input]');
       if (!pathInp) return;
@@ -2569,11 +3099,8 @@ details.adv-box[open] summary { margin-bottom: 12px; }
         delete state.pendingPdfs[oldPath];
       }
       state.editorCertPdfs[key] = newPath;
-      // Only re-validate inline without losing cursor focus
-      const valid = isValidOssPdfPath(newPath);
-      pathInp.style.borderColor = valid ? '' : 'var(--danger)';
+      pathInp.style.borderColor = isValidOssPdfPath(newPath) ? '' : 'var(--danger)';
     });
-
     certContainer.addEventListener('click', (e) => {
       const subBtn = e.target.closest('[data-sub-action]');
       if (subBtn) {
@@ -2583,47 +3110,35 @@ details.adv-box[open] summary { margin-bottom: 12px; }
         if (!ta) return;
         if (act === 'fill-main') {
           const m = document.getElementById('fModel').value.trim();
-          if (!m) return toast('请先在上方填写产品主型号', 'warn');
+          if (!m) return toast('请先填写主型号', 'warn');
           ta.value = m;
         } else if (act === 'clean') {
           ta.value = parseSubmodelsText(ta.value).join('\n');
           toast('已自动拆分整理并去重', 'ok');
         } else if (act === 'copy-other') {
-          let sourceVal = '';
-          let sourceName = '';
           for (const c of CERT_LIST) {
             if (c.key === key) continue;
-            const otherTa = certContainer.querySelector(`[data-cert-submodels="${c.key}"]`);
-            if (otherTa && otherTa.value.trim()) {
-              sourceVal = otherTa.value.trim();
-              sourceName = c.code;
-              break;
+            const other = certContainer.querySelector(`[data-cert-submodels="${c.key}"]`);
+            if (other && other.value.trim()) {
+              ta.value = other.value.trim();
+              return toast(`已从 ${c.code} 复制子型号`, 'ok');
             }
           }
-          if (!sourceVal) return toast('其他认证卡片暂未填写子型号', 'warn');
-          ta.value = sourceVal;
-          toast(`已从 ${sourceName} 复制覆盖子型号列表`, 'ok');
+          toast('其他认证卡片暂未填写子型号', 'warn');
         }
         return;
       }
-
       const pdfBtn = e.target.closest('[data-pdf-action]');
       if (pdfBtn) {
         const act = pdfBtn.dataset.pdfAction;
         const key = pdfBtn.dataset.cert;
         const relPath = state.editorCertPdfs[key];
         const certMeta = CERT_LIST.find((c) => c.key === key);
-
-        if (act === 'preview-local' && state.pendingPdfs[relPath]) {
-          previewPdfBytes(state.pendingPdfs[relPath].bytes);
-        } else if (act === 'download-local' && state.pendingPdfs[relPath]) {
-          const fname = relPath.split('/').pop();
-          triggerDownload(new Blob([state.pendingPdfs[relPath].bytes], { type: 'application/pdf' }), fname);
-        } else if (act === 'preview-oss' && relPath) {
-          window.open(OSS_BASE_URL + relPath, '_blank', 'noopener,noreferrer');
-        } else if (act === 'reset-name') {
-          const m = document.getElementById('fModel').value.trim() || 'Model';
-          const nextPath = recommendedCertPath(m, certMeta.code);
+        if (act === 'preview-local' && state.pendingPdfs[relPath]) previewPdfBytes(state.pendingPdfs[relPath].bytes);
+        else if (act === 'download-local' && state.pendingPdfs[relPath]) triggerDownload(new Blob([state.pendingPdfs[relPath].bytes], { type: 'application/pdf' }), relPath.split('/').pop());
+        else if (act === 'preview-oss' && relPath) window.open(OSS_BASE_URL + relPath, '_blank', 'noopener,noreferrer');
+        else if (act === 'reset-name') {
+          const nextPath = recommendedCertPath(document.getElementById('fModel').value.trim() || 'Model', certMeta.code);
           if (relPath && relPath !== nextPath && state.pendingPdfs[relPath]) {
             state.pendingPdfs[nextPath] = state.pendingPdfs[relPath];
             delete state.pendingPdfs[relPath];
@@ -2637,13 +3152,9 @@ details.adv-box[open] summary { margin-bottom: 12px; }
         }
       }
     });
-
-    // Drag & drop PDF onto cert card
     certContainer.addEventListener('dragover', (e) => {
       const box = e.target.closest('[data-pdf-drop]');
-      if (!box) return;
-      e.preventDefault();
-      box.classList.add('dragover');
+      if (box) { e.preventDefault(); box.classList.add('dragover'); }
     });
     certContainer.addEventListener('dragleave', (e) => {
       const box = e.target.closest('[data-pdf-drop]');
@@ -2654,89 +3165,52 @@ details.adv-box[open] summary { margin-bottom: 12px; }
       if (!box) return;
       e.preventDefault();
       box.classList.remove('dragover');
-      const file = e.dataTransfer?.files?.[0];
-      if (file) handleCertPdfUpload(box.dataset.pdfDrop, file);
+      if (e.dataTransfer?.files?.[0]) handleCertPdfUpload(box.dataset.pdfDrop, e.dataTransfer.files[0]);
     });
 
-    // Export modal
     document.getElementById('btnOpenExport').addEventListener('click', openExportModal);
-    document.getElementById('btnCloseExport').addEventListener('click', () => {
-      document.getElementById('exportBackdrop').classList.remove('open');
-    });
-    document.getElementById('btnCloseExport2').addEventListener('click', () => {
-      document.getElementById('exportBackdrop').classList.remove('open');
-    });
+    document.getElementById('btnCloseExport').addEventListener('click', () => document.getElementById('exportBackdrop').classList.remove('open'));
+    document.getElementById('btnCloseExport2').addEventListener('click', () => document.getElementById('exportBackdrop').classList.remove('open'));
     document.getElementById('btnDownloadZip').addEventListener('click', downloadZipBundle);
     document.getElementById('btnDownloadJsonOnly').addEventListener('click', downloadJsonOnly);
     document.getElementById('btnDownloadJs').addEventListener('click', downloadCertifiedProductsJs);
 
-    // Quick standalone watermark modal
-    document.getElementById('btnQuickWatermark').addEventListener('click', () => {
-      renderWmBatch();
-      document.getElementById('wmBackdrop').classList.add('open');
-    });
-    document.getElementById('btnCloseWm').addEventListener('click', () => {
-      document.getElementById('wmBackdrop').classList.remove('open');
-    });
-    document.getElementById('btnCloseWm2').addEventListener('click', () => {
-      document.getElementById('wmBackdrop').classList.remove('open');
-    });
+    // Standalone watermark modal
+    document.getElementById('btnQuickWatermark').addEventListener('click', () => { renderWmBatch(); document.getElementById('wmBackdrop').classList.add('open'); });
+    document.getElementById('btnCloseWm').addEventListener('click', () => document.getElementById('wmBackdrop').classList.remove('open'));
+    document.getElementById('btnCloseWm2').addEventListener('click', () => document.getElementById('wmBackdrop').classList.remove('open'));
     const wmDrop = document.getElementById('wmDropArea');
     const wmInput = document.getElementById('wmFileInput');
     wmDrop.addEventListener('click', () => wmInput.click());
-    wmInput.addEventListener('change', (e) => {
-      processStandaloneFiles(e.target.files);
-      wmInput.value = '';
-    });
-    wmDrop.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      wmDrop.classList.add('dragover');
-    });
+    wmInput.addEventListener('change', (e) => { processStandaloneFiles(e.target.files); wmInput.value = ''; });
+    wmDrop.addEventListener('dragover', (e) => { e.preventDefault(); wmDrop.classList.add('dragover'); });
     wmDrop.addEventListener('dragleave', () => wmDrop.classList.remove('dragover'));
-    wmDrop.addEventListener('drop', (e) => {
-      e.preventDefault();
-      wmDrop.classList.remove('dragover');
-      processStandaloneFiles(e.dataTransfer?.files);
-    });
+    wmDrop.addEventListener('drop', (e) => { e.preventDefault(); wmDrop.classList.remove('dragover'); processStandaloneFiles(e.dataTransfer?.files); });
     document.getElementById('wmResultsList').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-wm-act]');
       if (!btn) return;
       const idx = Number(btn.dataset.wmIdx);
       const item = state.wmBatch[idx];
       if (!item) return;
-      if (btn.dataset.wmAct === 'preview') {
-        previewPdfBytes(item.bytes);
-      } else if (btn.dataset.wmAct === 'download') {
-        triggerDownload(new Blob([item.bytes], { type: 'application/pdf' }), item.outName);
-      } else if (btn.dataset.wmAct === 'remove') {
-        state.wmBatch.splice(idx, 1);
-        renderWmBatch();
-      }
+      if (btn.dataset.wmAct === 'preview') previewPdfBytes(item.bytes);
+      else if (btn.dataset.wmAct === 'download') triggerDownload(new Blob([item.bytes], { type: 'application/pdf' }), item.outName);
+      else if (btn.dataset.wmAct === 'remove') { state.wmBatch.splice(idx, 1); renderWmBatch(); }
     });
-    document.getElementById('btnClearWmList').addEventListener('click', () => {
-      state.wmBatch = [];
-      renderWmBatch();
-    });
+    document.getElementById('btnClearWmList').addEventListener('click', () => { state.wmBatch = []; renderWmBatch(); });
     document.getElementById('btnDownloadWmZip').addEventListener('click', () => {
       if (!state.wmBatch.length) return;
-      const entries = state.wmBatch.map((it) => ({ name: 'certifications/' + it.outName, data: it.bytes }));
-      const blob = buildZipBlob(entries);
-      triggerDownload(blob, `SENSING_水印证书_${todayIso().replace(/-/g, '')}.zip`);
+      triggerDownload(buildZipBlob(state.wmBatch.map((it) => ({ name: 'certifications/' + it.outName, data: it.bytes }))), `SENSING_水印证书_${todayIso().replace(/-/g, '')}.zip`);
       toast(`已打包下载 ${state.wmBatch.length} 份水印 PDF`, 'ok');
     });
 
-    // Warn before accidental close if newly watermarked PDFs exist
     window.addEventListener('beforeunload', (e) => {
-      if (getReferencedPendingPaths().length > 0) {
-        e.preventDefault();
-        e.returnValue = '';
-      }
+      if (getReferencedPendingPaths().length > 0) { e.preventDefault(); e.returnValue = ''; }
     });
-
-    // ESC closes modals
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        closeModelEditor();
         closeEditor();
+        document.getElementById('modelsExportBackdrop').classList.remove('open');
         document.getElementById('exportBackdrop').classList.remove('open');
         document.getElementById('wmBackdrop').classList.remove('open');
       }
@@ -2745,29 +3219,42 @@ details.adv-box[open] summary { margin-bottom: 12px; }
 
   // ==================== Init ====================
   function init() {
+    renderModelDescPresets();
     renderTypePresets();
     bindEvents();
 
-    // Restore unsaved draft if present
+    // Restore models.csv draft if any
     try {
-      const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && isValidPayload(parsed.data)) {
-          state.data = parsed.data;
-          const banner = document.getElementById('draftBanner');
-          const t = parsed.savedAt ? new Date(parsed.savedAt).toLocaleString('zh-CN') : '';
-          document.getElementById('draftBannerText').textContent =
-            `已自动恢复您上次本地修改草稿（保存于 ${t}）。如线上已有他人更新，请点右上角「从线上同步」。`;
-          banner.classList.add('show');
+      const rawM = localStorage.getItem(MODELS_DRAFT_KEY);
+      if (rawM) {
+        const parsed = JSON.parse(rawM);
+        if (Array.isArray(parsed.models) && parsed.models.length) {
+          state.models = parsed.models;
+          document.getElementById('modelsDraftText').textContent =
+            `已自动恢复 models.csv 本地草稿（保存于 ${parsed.savedAt ? new Date(parsed.savedAt).toLocaleString('zh-CN') : ''}）。如线上已有他人更新，请点右上角「同步线上 CSV」。`;
+          document.getElementById('modelsDraftBanner').classList.add('show');
         }
       }
-    } catch {
-      // ignore
-    }
+    } catch { /* ignore */ }
+
+    // Restore certs draft if any
+    try {
+      const rawC = localStorage.getItem(CERT_DRAFT_KEY);
+      if (rawC) {
+        const parsed = JSON.parse(rawC);
+        if (parsed && isValidPayload(parsed.data)) {
+          state.data = parsed.data;
+          document.getElementById('draftBannerText').textContent =
+            `已自动恢复认证清单本地草稿（保存于 ${parsed.savedAt ? new Date(parsed.savedAt).toLocaleString('zh-CN') : ''}）。如线上已有他人更新，请点右上角「同步线上」。`;
+          document.getElementById('draftBanner').classList.add('show');
+        }
+      }
+    } catch { /* ignore */ }
 
     document.getElementById('lastUpdatedInput').value = state.data.lastUpdated || todayIso();
+    renderModelsTable();
     renderTable();
+    switchModule(location.hash === '#certs' ? 'certs' : 'models');
   }
 
   init();

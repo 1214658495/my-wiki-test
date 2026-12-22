@@ -1,0 +1,10 @@
+{
+  "baseName": "SENSING Wiki 资料协同总表（产品资源 + 出口认证）",
+  "baseUrl": "https://autosensee.feishu.cn/base/CXf1bHFoCawszEsy3pfcxi04nrL",
+  "baseToken": "CXf1bHFoCawszEsy3pfcxi04nrL",
+  "modelsTableId": "tblb65HLXwZqZFbW",
+  "certsTableId": "tblak2SS6pZpXxWP",
+  "ossBaseUrl": "https://sgword-service.oss-cn-heyuan.aliyuncs.com/",
+  "ossBucket": "sgword-service",
+  "ossRegion": "oss-cn-heyuan"
+}
