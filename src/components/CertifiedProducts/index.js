@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import Link from '@docusaurus/Link';
 import { useLocation } from '@docusaurus/router';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import Papa from 'papaparse';
 import {
   CERTIFICATION_LAST_UPDATED,
   CERTIFICATIONS,
@@ -11,6 +12,7 @@ import {
 import styles from './styles.module.css';
 
 const OSS_BASE_URL = 'https://sgword-service.oss-cn-heyuan.aliyuncs.com/';
+const OSS_CERTIFICATIONS_CSV_URL = `${OSS_BASE_URL}configs/certifications.csv`;
 const OSS_CERTIFICATIONS_JSON_URL = `${OSS_BASE_URL}configs/certifications.json`;
 const LEAD_API_URL = 'https://ai-api.sensing-world.com/api/lead';
 const REGISTERED_USER_KEY = 'sensing_registered_user';
@@ -164,6 +166,171 @@ function isValidRemotePayload(payload) {
       p.certs &&
       typeof p.certs === 'object'
   );
+}
+
+function splitListOutsideParens(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return [];
+  const parts = [];
+  let buf = '';
+  let depth = 0;
+  for (let i = 0; i < s.length; i += 1) {
+    const ch = s[i];
+    if (ch === '(' || ch === '（') {
+      depth += 1;
+      buf += ch;
+    } else if (ch === ')' || ch === '）') {
+      depth = Math.max(0, depth - 1);
+      buf += ch;
+    } else if (depth === 0 && /[\r\n,，、;；]/.test(ch)) {
+      const token = buf.trim();
+      if (token) parts.push(token);
+      buf = '';
+    } else {
+      buf += ch;
+    }
+  }
+  if (buf.trim()) parts.push(buf.trim());
+  return Array.from(new Set(parts));
+}
+
+function normalizeCertFileRelPath(raw) {
+  let s = String(raw || '').replace(/[\r\n]+/g, '').trim();
+  if (!s) return '';
+  if (s.startsWith(OSS_BASE_URL)) {
+    s = s.slice(OSS_BASE_URL.length);
+  }
+  s = s.replace(/^\/+/, '');
+  if (!s.includes('/')) {
+    s = `certifications/${s}`;
+  }
+  if (!/^[\w\-./%]+\.pdf$/i.test(s) || s.includes('..') || s.startsWith('/')) {
+    return '';
+  }
+  return s;
+}
+
+function parseRelatedDocsCell(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return [];
+  return s
+    .split(/[;\r\n]+/)
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((entry) => {
+      const idx = entry.indexOf('|');
+      if (idx <= 0) return null;
+      const label = entry.slice(0, idx).trim();
+      const path = entry.slice(idx + 1).trim();
+      return label && path ? { label, path } : null;
+    })
+    .filter(Boolean);
+}
+
+function parseCertificationsCsv(rawCsvText) {
+  const cleanText = String(rawCsvText || '').replace(/^\uFEFF/, '');
+  const parsed = Papa.parse(cleanText, {
+    header: true,
+    skipEmptyLines: true,
+    transformHeader: (h) => h.trim(),
+    transform: (v) => (typeof v === 'string' ? v.trim() : v),
+  });
+  const rows = parsed.data || [];
+  if (!rows.length) return null;
+
+  const products = [];
+  const usedIds = new Set();
+  let maxUpdated = '';
+
+  for (const row of rows) {
+    const model = (row.model || '').trim();
+    if (!model) continue;
+
+    let id = (row.id || '').trim();
+    if (!id || usedIds.has(id)) {
+      const base =
+        model
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '') || 'product';
+      id = base;
+      let n = 2;
+      while (usedIds.has(id)) {
+        id = `${base}-${n}`;
+        n += 1;
+      }
+    }
+    usedIds.add(id);
+
+    const catRaw = (row.category || '').toLowerCase();
+    const category =
+      catRaw === 'hardware' || /采集卡|转接板/.test(row.category || '')
+        ? 'hardware'
+        : 'camera';
+
+    const discRaw = (row.discontinued || '').toLowerCase();
+    const discontinued = ['true', '1', 'yes', 'y', '是', '已停产', '停产'].includes(discRaw);
+
+    const typeZh = (row.productTypeZh || '').trim();
+    const typeEn = (row.productTypeEn || '').trim();
+    const aliases = splitListOutsideParens(row.aliases);
+
+    const certs = {};
+    const certFiles = {};
+    for (const c of CERTIFICATIONS) {
+      const subs = splitListOutsideParens(row[`${c.key}Models`]);
+      const relPath = normalizeCertFileRelPath(row[`${c.key}File`]);
+      if (relPath) certFiles[c.key] = relPath;
+      if (subs.length > 0) {
+        certs[c.key] = subs;
+      } else if (relPath) {
+        certs[c.key] = [model];
+      } else {
+        certs[c.key] = null;
+      }
+    }
+
+    const item = {
+      id,
+      model,
+      category,
+      productType: {
+        en: typeEn || typeZh || 'Certified Product',
+        'zh-Hans': typeZh || typeEn || '已认证产品',
+      },
+      discontinued,
+      resourceModel: (row.resourceModel || '').trim() || null,
+      certs,
+    };
+
+    if (aliases.length > 0) item.aliases = aliases;
+    if (Object.keys(certFiles).length > 0) item.certFiles = certFiles;
+    if (row.docPath) item.docPath = row.docPath;
+    if (row.extraResourceModel) item.extraResourceModel = row.extraResourceModel;
+    if (row.replacementModel) item.replacementModel = row.replacementModel;
+
+    const relatedDocs = parseRelatedDocsCell(row.relatedDocs);
+    if (relatedDocs.length > 0) item.relatedDocs = relatedDocs;
+
+    const noteZh = (row.noteZh || '').trim();
+    const noteEn = (row.noteEn || '').trim();
+    if (noteZh || noteEn) {
+      item.note = { en: noteEn || noteZh, 'zh-Hans': noteZh || noteEn };
+    }
+
+    const upd = (row.lastUpdated || '').trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(upd) && upd > maxUpdated) {
+      maxUpdated = upd;
+    }
+
+    products.push(item);
+  }
+
+  return {
+    schemaVersion: 1,
+    lastUpdated: maxUpdated || CERTIFICATION_LAST_UPDATED,
+    products,
+  };
 }
 
 function getUniqueSubmodels(certs) {
@@ -374,18 +541,35 @@ export default function CertifiedProducts() {
     setRegisteredUser(safeReadRegisteredUser());
   }, []);
 
-  // Optional live refresh from OSS configs/certifications.json; silently falls back to static data if absent.
+  // Live refresh from OSS configs/certifications.csv (primary, Excel-friendly),
+  // falling back to legacy configs/certifications.json, then bundled static data.
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      try {
-        const res = await fetch(`${OSS_CERTIFICATIONS_JSON_URL}?t=${Date.now()}`);
-        if (!res.ok) return;
-        const payload = await res.json();
-        if (cancelled || !isValidRemotePayload(payload)) return;
+      const applyPayload = (payload) => {
+        if (cancelled || !isValidRemotePayload(payload)) return false;
         setProducts(payload.products);
         if (typeof payload.lastUpdated === 'string' && payload.lastUpdated.trim()) {
           setLastUpdated(payload.lastUpdated.trim());
+        }
+        return true;
+      };
+
+      try {
+        const csvRes = await fetch(`${OSS_CERTIFICATIONS_CSV_URL}?t=${Date.now()}`);
+        if (csvRes.ok) {
+          const csvText = await csvRes.text();
+          if (applyPayload(parseCertificationsCsv(csvText))) return;
+        }
+      } catch {
+        // Fall through to legacy JSON / bundled static data.
+      }
+
+      try {
+        const jsonRes = await fetch(`${OSS_CERTIFICATIONS_JSON_URL}?t=${Date.now()}`);
+        if (jsonRes.ok) {
+          const payload = await jsonRes.json();
+          applyPayload(payload);
         }
       } catch {
         // Silently keep static bundled certification data as fallback.

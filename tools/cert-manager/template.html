@@ -760,9 +760,9 @@ details.adv-box[open] summary { margin-bottom: 12px; }
         <span>更新日期</span>
         <input type="date" id="lastUpdatedInput" />
       </label>
-      <button class="btn" id="btnSyncOss" title="从阿里云 OSS 读取当前线上最新 certifications.json">🔄 同步线上</button>
-      <button class="btn" id="btnImportJson" title="导入本地已有的 certifications.json 继续修改">📂 导入 JSON</button>
-      <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none" />
+      <button class="btn" id="btnSyncOss" title="从阿里云 OSS 读取当前线上最新 certifications.csv（兼容旧 JSON）">🔄 同步线上</button>
+      <button class="btn" id="btnImportJson" title="导入本地 certifications.csv 或旧版 certifications.json 继续修改">📂 导入 CSV</button>
+      <input type="file" id="importJsonInput" accept=".csv,.json,text/csv,application/json" style="display:none" />
       <button class="btn btn-soft" id="btnQuickWatermark" title="不改清单，直接批量给证书 PDF 加参考水印">💧 单独加水印</button>
       <button class="btn btn-primary" id="btnOpenExport">
         <span>📦 导出上传包</span>
@@ -1129,7 +1129,7 @@ details.adv-box[open] summary { margin-bottom: 12px; }
     <div class="panel-head">
       <div>
         <h2 id="exportTitle">导出认证清单 OSS 上传包（防呆校验）</h2>
-        <div class="brand-sub">所有 JSON 均由程序自动生成，无需手写代码，100% 保证格式正确</div>
+        <div class="brand-sub">自动输出 Excel 可直接打开的标准 UTF-8 BOM certifications.csv，与 models.csv 风格统一</div>
       </div>
       <button class="close-x" id="btnCloseExport" aria-label="关闭">&times;</button>
     </div>
@@ -1142,17 +1142,17 @@ details.adv-box[open] summary { margin-bottom: 12px; }
         <div class="export-card primary">
           <div>
             <strong>📦 一键下载 OSS 上传包（.zip，推荐）</strong>
-            <div class="field-hint">内含 <code>configs/certifications.json</code>、本次全部新加水印 PDF（已放好 <code>certifications/</code> 目录）及中文《上传操作说明.txt》</div>
+            <div class="field-hint">内含 <code>configs/certifications.csv</code>、本次全部新加水印 PDF（已放好 <code>certifications/</code> 目录）及中文《上传操作说明.txt》</div>
           </div>
           <button class="btn btn-primary" id="btnDownloadZip">下载 .zip 上传包</button>
         </div>
 
         <div class="export-card">
           <div>
-            <strong>📄 仅下载 certifications.json</strong>
-            <div class="field-hint">如果本次只修改了文字或覆盖子型号、没有新增证书 PDF，直接下载此文件上传到 OSS <code>configs/</code> 目录即可</div>
+            <strong>📄 仅下载 certifications.csv</strong>
+            <div class="field-hint">如果本次只修改了文字或覆盖子型号、没有新增证书 PDF，直接下载此 CSV 上传到 OSS <code>configs/</code> 目录即可</div>
           </div>
-          <button class="btn" id="btnDownloadJsonOnly">下载 JSON</button>
+          <button class="btn" id="btnDownloadJsonOnly">下载 CSV</button>
         </div>
       </div>
 
@@ -1224,7 +1224,17 @@ details.adv-box[open] summary { margin-bottom: 12px; }
 
   const OSS_BASE_URL = 'https://sgword-service.oss-cn-heyuan.aliyuncs.com/';
   const OSS_MODELS_CSV_URL = OSS_BASE_URL + 'configs/models.csv';
+  const OSS_CERTS_CSV_URL = OSS_BASE_URL + 'configs/certifications.csv';
   const OSS_JSON_URL = OSS_BASE_URL + 'configs/certifications.json';
+
+  const CERT_CSV_COLS = [
+    'id', 'model', 'category', 'discontinued', 'productTypeZh', 'productTypeEn',
+    'aliases', 'resourceModel',
+    'ceModels', 'ceFile', 'fccModels', 'fccFile', 'pseModels', 'pseFile',
+    'rcmModels', 'rcmFile', 'kcModels', 'kcFile', 'rohsModels', 'rohsFile',
+    'noteZh', 'noteEn', 'docPath', 'extraResourceModel', 'replacementModel',
+    'relatedDocs', 'lastUpdated',
+  ];
 
   const MODELS_DRAFT_KEY = 'sensing_wiki_models_draft_v1';
   const CERT_DRAFT_KEY = 'sensing_cert_manager_draft_v1';
@@ -1468,6 +1478,131 @@ details.adv-box[open] summary { margin-bottom: 12px; }
       lines.push(MODEL_COLS.map((c) => csvEscape(row[c] || '')).join(','));
     }
     return '\uFEFF' + lines.join('\r\n') + '\r\n';
+  }
+
+  function serializeCertificationsCsv(payload) {
+    const lines = [CERT_CSV_COLS.join(',')];
+    for (const p of payload.products || []) {
+      const certs = p.certs || {};
+      const cfiles = p.certFiles || {};
+      const relDocs = (p.relatedDocs || [])
+        .filter((d) => d && d.label && d.path)
+        .map((d) => `${d.label}|${d.path}`)
+        .join('; ');
+      const row = {
+        id: p.id || '',
+        model: p.model || '',
+        category: p.category || 'camera',
+        discontinued: p.discontinued ? 'true' : 'false',
+        productTypeZh: p.productType?.['zh-Hans'] || '',
+        productTypeEn: p.productType?.en || '',
+        aliases: (p.aliases || []).join(', '),
+        resourceModel: p.resourceModel || '',
+        noteZh: p.note?.['zh-Hans'] || '',
+        noteEn: p.note?.en || '',
+        docPath: p.docPath || '',
+        extraResourceModel: p.extraResourceModel || '',
+        replacementModel: p.replacementModel || p.replacement || '',
+        relatedDocs: relDocs,
+        lastUpdated: payload.lastUpdated || todayIso(),
+      };
+      for (const c of CERT_LIST) {
+        row[`${c.key}Models`] = Array.isArray(certs[c.key]) ? certs[c.key].join('\n') : '';
+        row[`${c.key}File`] = cfiles[c.key] || '';
+      }
+      lines.push(CERT_CSV_COLS.map((k) => csvEscape(row[k] || '')).join(','));
+    }
+    return '\uFEFF' + lines.join('\r\n') + '\r\n';
+  }
+
+  function parseCertCsvText(rawText) {
+    const text = String(rawText || '').replace(/^\uFEFF/, '');
+    const rows = [];
+    let row = [];
+    let field = '';
+    let inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (inQuotes) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') { field += '"'; i++; }
+          else inQuotes = false;
+        } else field += ch;
+      } else {
+        if (ch === '"') inQuotes = true;
+        else if (ch === ',') { row.push(field); field = ''; }
+        else if (ch === '\r') { if (text[i + 1] === '\n') i++; row.push(field); rows.push(row); row = []; field = ''; }
+        else if (ch === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+        else field += ch;
+      }
+    }
+    if (field.length > 0 || row.length > 0) { row.push(field); rows.push(row); }
+    if (!rows.length) throw new Error('CSV 内容为空');
+    const headers = rows[0].map((h) => h.trim());
+    const idx = {};
+    headers.forEach((h, i) => { idx[h] = i; });
+    if (idx.model === undefined) throw new Error('CSV 缺少 model 表头（请确认是 certifications.csv）');
+
+    const products = [];
+    const usedIds = new Set();
+    let maxUpdated = '';
+    for (let r = 1; r < rows.length; r++) {
+      const cols = rows[r];
+      if (!cols || cols.every((c) => !String(c || '').trim())) continue;
+      const get = (k) => (idx[k] !== undefined ? String(cols[idx[k]] || '').trim() : '');
+      const model = get('model');
+      if (!model) continue;
+      let id = get('id');
+      if (!id || usedIds.has(id)) id = slugifyId(model, usedIds, '');
+      usedIds.add(id);
+
+      const catRaw = get('category').toLowerCase();
+      const category = catRaw === 'hardware' || /采集卡|转接板/.test(get('category')) ? 'hardware' : 'camera';
+      const discontinued = ['true', '1', 'yes', 'y', '是', '已停产', '停产'].includes(get('discontinued').toLowerCase());
+      const typeZh = get('productTypeZh');
+      const typeEn = get('productTypeEn') || autoFallbackEnglishType(typeZh);
+      const aliases = parseSubmodelsText(get('aliases'));
+      const certs = {};
+      const certFiles = {};
+      for (const c of CERT_LIST) {
+        const subs = parseSubmodelsText(get(`${c.key}Models`));
+        let fp = get(`${c.key}File`).replace(/[\r\n]+/g, '').trim();
+        if (fp && fp.startsWith(OSS_BASE_URL)) fp = fp.slice(OSS_BASE_URL.length);
+        if (fp && !fp.includes('/')) fp = 'certifications/' + fp;
+        if (fp && isValidOssPdfPath(fp)) certFiles[c.key] = fp;
+        certs[c.key] = subs.length ? subs : (certFiles[c.key] ? [model] : null);
+      }
+      const item = {
+        id,
+        model,
+        category,
+        productType: { en: typeEn, 'zh-Hans': typeZh || typeEn },
+        discontinued,
+        resourceModel: get('resourceModel') || null,
+        certs,
+      };
+      if (aliases.length) item.aliases = aliases;
+      if (Object.keys(certFiles).length) item.certFiles = certFiles;
+      if (get('docPath')) item.docPath = get('docPath');
+      if (get('extraResourceModel')) item.extraResourceModel = get('extraResourceModel');
+      if (get('replacementModel')) item.replacementModel = get('replacementModel');
+      const rd = get('relatedDocs')
+        .split(/[;\r\n]+/)
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .map((s) => {
+          const i = s.indexOf('|');
+          return i > 0 ? { label: s.slice(0, i).trim(), path: s.slice(i + 1).trim() } : null;
+        })
+        .filter((x) => x && x.label && x.path);
+      if (rd.length) item.relatedDocs = rd;
+      const noteZh = get('noteZh'), noteEn = get('noteEn');
+      if (noteZh || noteEn) item.note = { en: noteEn || noteZh, 'zh-Hans': noteZh || noteEn };
+      const u = get('lastUpdated');
+      if (/^\d{4}-\d{2}-\d{2}$/.test(u) && u > maxUpdated) maxUpdated = u;
+      products.push(item);
+    }
+    return { schemaVersion: 1, lastUpdated: maxUpdated || todayIso(), products };
   }
 
   function normalizeOssUrl(raw, defaultPrefix) {
@@ -2091,7 +2226,21 @@ details.adv-box[open] summary { margin-bottom: 12px; }
   }
 
   function parseSubmodelsText(raw) {
-    const parts = String(raw || '').split(/[\r\n,，、;；]+/).map((s) => s.trim()).filter(Boolean);
+    const s = String(raw || '').trim();
+    if (!s) return [];
+    const parts = [];
+    let buf = '';
+    let depth = 0;
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (ch === '(' || ch === '（') { depth++; buf += ch; }
+      else if (ch === ')' || ch === '）') { depth = Math.max(0, depth - 1); buf += ch; }
+      else if (depth === 0 && /[\r\n,，、;；]/.test(ch)) {
+        if (buf.trim()) parts.push(buf.trim());
+        buf = '';
+      } else buf += ch;
+    }
+    if (buf.trim()) parts.push(buf.trim());
     return Array.from(new Set(parts));
   }
 
@@ -2449,7 +2598,7 @@ details.adv-box[open] summary { margin-bottom: 12px; }
     document.getElementById('fId').value = product.id || '';
     document.getElementById('fDocPath').value = product.docPath || '';
     document.getElementById('fExtraResource').value = product.extraResourceModel || '';
-    document.getElementById('fReplacement').value = product.replacement || '';
+    document.getElementById('fReplacement').value = product.replacementModel || product.replacement || '';
     document.getElementById('advDetails').open = false;
 
     renderCertCards(product);
@@ -2558,8 +2707,9 @@ details.adv-box[open] summary { margin-bottom: 12px; }
     nextProduct.resourceModel = resourceModel || null;
     if (extraResourceModel) nextProduct.extraResourceModel = extraResourceModel;
     else delete nextProduct.extraResourceModel;
-    if (replacement) nextProduct.replacement = replacement;
-    else delete nextProduct.replacement;
+    if (replacement) nextProduct.replacementModel = replacement;
+    else delete nextProduct.replacementModel;
+    delete nextProduct.replacement;
     if (noteZh || noteEn) nextProduct.note = { en: noteEn || noteZh, 'zh-Hans': noteZh || noteEn };
     else delete nextProduct.note;
     if (Object.keys(certFiles).length) nextProduct.certFiles = certFiles;
@@ -2584,14 +2734,19 @@ details.adv-box[open] summary { margin-bottom: 12px; }
     btn.disabled = true;
     btn.textContent = '⏳ 拉取中...';
     try {
-      const res = await fetch(`${OSS_JSON_URL}?t=${Date.now()}`);
-      if (res.status === 404) {
-        toast('线上 OSS 尚未首次上传 configs/certifications.json，当前已内置最新清单，可直接编辑后导出上传', 'warn');
+      let payload = null;
+      const csvRes = await fetch(`${OSS_CERTS_CSV_URL}?t=${Date.now()}`);
+      if (csvRes.ok) {
+        payload = parseCertCsvText(await csvRes.text());
+      } else {
+        const jsonRes = await fetch(`${OSS_JSON_URL}?t=${Date.now()}`);
+        if (jsonRes.ok) payload = await jsonRes.json();
+      }
+      if (!payload) {
+        toast('线上 OSS 尚未上传 configs/certifications.csv，当前已内置最新清单，可直接编辑后导出上传', 'warn');
         return;
       }
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const payload = await res.json();
-      if (!isValidPayload(payload)) throw new Error('线上 JSON 数据结构不符合预期');
+      if (!isValidPayload(payload)) throw new Error('线上认证清单数据结构不符合预期');
       state.baseline = deepClone(payload);
       state.data = deepClone(payload);
       document.getElementById('lastUpdatedInput').value = state.data.lastUpdated || todayIso();
@@ -2697,7 +2852,7 @@ details.adv-box[open] summary { margin-bottom: 12px; }
     } else {
       lines.push('第 2 步：上传最新的清单配置文件到「configs/」目录（选择覆盖原文件）：');
     }
-    lines.push('  - configs/certifications.json');
+    lines.push('  - configs/certifications.csv');
     lines.push('');
     lines.push('【上传完成后的核对方法】');
     lines.push('1. 回到工具切换到「产品认证清单」，点击「巡检线上 PDF 链接」确认全绿；');
@@ -2734,7 +2889,7 @@ details.adv-box[open] summary { margin-bottom: 12px; }
       '<ul>' + items.map((x) => `<li>${escapeHtml(x)}</li>`).join('') + '</ul>';
 
     const checksHtml = [];
-    if (errors.length === 0) checksHtml.push('<li class="check-ok">✅ 自动防呆校验全部通过：JSON 语法合法、产品 ID 无重复、所有 PDF 文件名符合线上规范。</li>');
+    if (errors.length === 0) checksHtml.push('<li class="check-ok">✅ 自动防呆校验全部通过：UTF-8 BOM CSV 防乱码、产品 ID 无重复、所有 PDF 文件名符合线上规范。</li>');
     else for (const e of errors) checksHtml.push(`<li class="check-err">❌ ${escapeHtml(e)}</li>`);
     for (const w of warnings) checksHtml.push(`<li class="check-warn">⚠️ ${escapeHtml(w)}</li>`);
     document.getElementById('exportChecksList').innerHTML = checksHtml.join('');
@@ -2750,19 +2905,20 @@ details.adv-box[open] summary { margin-bottom: 12px; }
     const payload = buildFinalPayload();
     const pendingPaths = getReferencedPendingPaths();
     const entries = [
-      { name: 'configs/certifications.json', data: JSON.stringify(payload, null, 2) + '\n' },
+      { name: 'configs/certifications.csv', data: serializeCertificationsCsv(payload) },
       { name: '上传操作说明.txt', data: buildCertUploadGuide(payload, pendingPaths) },
     ];
     for (const relPath of pendingPaths) {
       if (state.pendingPdfs[relPath]?.bytes) entries.push({ name: relPath, data: state.pendingPdfs[relPath].bytes });
     }
     triggerDownload(buildZipBlob(entries), `SENSING_认证清单_OSS上传包_${(payload.lastUpdated || todayIso()).replace(/-/g, '')}.zip`);
-    toast(`已导出 OSS 上传包（含 certifications.json 及 ${pendingPaths.length} 份水印 PDF）`, 'ok');
+    toast(`已导出 OSS 上传包（含 certifications.csv 及 ${pendingPaths.length} 份水印 PDF）`, 'ok');
   }
 
   function downloadJsonOnly() {
-    triggerDownload(new Blob([JSON.stringify(buildFinalPayload(), null, 2) + '\n'], { type: 'application/json;charset=utf-8' }), 'certifications.json');
-    toast('已下载 certifications.json，请覆盖上传至 OSS configs/ 目录', 'ok');
+    const csvStr = serializeCertificationsCsv(buildFinalPayload());
+    triggerDownload(new Blob([csvStr], { type: 'text/csv;charset=utf-8' }), 'certifications.csv');
+    toast('已下载标准 UTF-8 BOM 的 certifications.csv，请覆盖上传至 OSS configs/ 目录', 'ok');
   }
 
   function downloadCertifiedProductsJs() {
@@ -2996,8 +3152,14 @@ details.adv-box[open] summary { margin-bottom: 12px; }
       e.target.value = '';
       if (!f) return;
       try {
-        const parsed = JSON.parse(await f.text());
-        if (!isValidPayload(parsed)) throw new Error('不是有效的 certifications.json');
+        const buf = await f.arrayBuffer();
+        let text;
+        try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+        catch { text = new TextDecoder('gb18030').decode(buf); }
+        const parsed = f.name.toLowerCase().endsWith('.json') || text.trim().startsWith('{')
+          ? JSON.parse(text)
+          : parseCertCsvText(text);
+        if (!isValidPayload(parsed)) throw new Error('不是有效的 certifications.csv / certifications.json');
         state.baseline = deepClone(parsed);
         state.data = deepClone(parsed);
         document.getElementById('lastUpdatedInput').value = state.data.lastUpdated || todayIso();

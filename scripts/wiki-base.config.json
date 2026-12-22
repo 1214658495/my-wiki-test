@@ -2,6 +2,8 @@
   "baseName": "SENSING Wiki 资料协同总表（产品资源 + 出口认证）",
   "baseUrl": "https://autosensee.feishu.cn/base/CXf1bHFoCawszEsy3pfcxi04nrL",
   "baseToken": "CXf1bHFoCawszEsy3pfcxi04nrL",
+  "folderUrl": "https://autosensee.feishu.cn/drive/folder/HJLHfGmDrlau4EdZ7OUcTOkkn0g",
+  "folderToken": "HJLHfGmDrlau4EdZ7OUcTOkkn0g",
   "modelsTableId": "tblb65HLXwZqZFbW",
   "certsTableId": "tblak2SS6pZpXxWP",
   "ossBaseUrl": "https://sgword-service.oss-cn-heyuan.aliyuncs.com/",

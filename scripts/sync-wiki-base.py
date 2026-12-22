@@ -4,8 +4,8 @@ SENSING Wiki Unified Feishu Base -> Aliyun OSS Sync Engine
 
 Single source of truth: Feishu Base (`scripts/wiki-base.config.json`)
   - Table 1 (`产品资源总表`): generates `configs/models.csv` (UTF-8 BOM, RFC-4180)
-  - Table 2 (`产品认证总表`): generates `configs/certifications.json` + incrementally downloads
-    new/updated certificate PDF attachments and overlays the standard diagonal reference watermark.
+  - Table 2 (`产品认证总表`): generates `configs/certifications.csv` (UTF-8 BOM, Excel-friendly) +
+    incrementally downloads new/updated certificate PDF attachments and overlays the reference watermark.
 
 Modes:
   --dry-run         Read-only preview + URL health check (default if --pack not passed)
@@ -488,6 +488,74 @@ def serialize_models_csv(rows):
     return "\ufeff" + buf.getvalue()
 
 
+CERT_CSV_EXPORT_COLS = [
+    "id",
+    "model",
+    "category",
+    "discontinued",
+    "productTypeZh",
+    "productTypeEn",
+    "aliases",
+    "resourceModel",
+    "ceModels",
+    "ceFile",
+    "fccModels",
+    "fccFile",
+    "pseModels",
+    "pseFile",
+    "rcmModels",
+    "rcmFile",
+    "kcModels",
+    "kcFile",
+    "rohsModels",
+    "rohsFile",
+    "noteZh",
+    "noteEn",
+    "docPath",
+    "extraResourceModel",
+    "replacementModel",
+    "relatedDocs",
+    "lastUpdated",
+]
+
+
+def serialize_certifications_csv(products, last_updated):
+    buf = io.StringIO()
+    writer = csv.writer(buf, lineterminator="\r\n")
+    writer.writerow(CERT_CSV_EXPORT_COLS)
+    for p in products:
+        certs = p.get("certs") or {}
+        cfiles = p.get("certFiles") or {}
+        rel_docs = "; ".join(
+            f"{d.get('label', '')}|{d.get('path', '')}"
+            for d in (p.get("relatedDocs") or [])
+            if d.get("label") and d.get("path")
+        )
+        row = {
+            "id": p.get("id", ""),
+            "model": p.get("model", ""),
+            "category": p.get("category", "camera"),
+            "discontinued": "true" if p.get("discontinued") else "false",
+            "productTypeZh": (p.get("productType") or {}).get("zh-Hans", ""),
+            "productTypeEn": (p.get("productType") or {}).get("en", ""),
+            "aliases": ", ".join(p.get("aliases") or []),
+            "resourceModel": p.get("resourceModel") or "",
+            "noteZh": (p.get("note") or {}).get("zh-Hans", ""),
+            "noteEn": (p.get("note") or {}).get("en", ""),
+            "docPath": p.get("docPath") or "",
+            "extraResourceModel": p.get("extraResourceModel") or "",
+            "replacementModel": p.get("replacementModel") or "",
+            "relatedDocs": rel_docs,
+            "lastUpdated": last_updated,
+        }
+        for key in ("ce", "fcc", "pse", "rcm", "kc", "rohs"):
+            subs = certs.get(key)
+            row[f"{key}Models"] = "\n".join(subs) if isinstance(subs, list) and subs else ""
+            row[f"{key}File"] = cfiles.get(key) or ""
+        writer.writerow([row.get(c, "") for c in CERT_CSV_EXPORT_COLS])
+    return "\ufeff" + buf.getvalue()
+
+
 def write_certified_products_js(dst_path, last_updated, products):
     lines = [
         "/**",
@@ -525,7 +593,7 @@ def upload_to_oss(cfg, out_dir, new_pdf_rel_paths):
 
     targets = [
         ("configs/models.csv", "text/csv; charset=utf-8"),
-        ("configs/certifications.json", "application/json; charset=utf-8"),
+        ("configs/certifications.csv", "text/csv; charset=utf-8"),
     ] + [(rel, "application/pdf") for rel in new_pdf_rel_paths]
 
     for rel, content_type in targets:
@@ -659,20 +727,14 @@ def main():
     else:
         print("[4/4] 无新增或变更证书 PDF，直接导出最新配置文件...")
 
-    # Write models.csv & certifications.json
+    # Write models.csv & certifications.csv (both Excel-friendly UTF-8 BOM CSV)
     models_csv_path = os.path.join(out_dir, "configs", "models.csv")
     with open(models_csv_path, "w", encoding="utf-8", newline="") as f:
         f.write(serialize_models_csv(models_rows))
 
-    cert_payload = {
-        "schemaVersion": 1,
-        "lastUpdated": last_updated,
-        "products": cert_products,
-    }
-    certs_json_path = os.path.join(out_dir, "configs", "certifications.json")
-    with open(certs_json_path, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(cert_payload, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+    certs_csv_path = os.path.join(out_dir, "configs", "certifications.csv")
+    with open(certs_csv_path, "w", encoding="utf-8", newline="") as f:
+        f.write(serialize_certifications_csv(cert_products, last_updated))
 
     # Save updated cache
     cache["lastSyncedAt"] = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -691,9 +753,9 @@ def main():
         f"本次新增/更新水印证书：{len(processed_pdfs)} 份",
         "",
         "【上传至阿里云 OSS Bucket：sgword-service】",
-        "1. 将 configs/ 下的以下两份配置覆盖上传到 OSS 的 configs/ 目录：",
+        "1. 将 configs/ 下的以下两份 CSV 覆盖上传到 OSS 的 configs/ 目录：",
         "   - configs/models.csv",
-        "   - configs/certifications.json",
+        "   - configs/certifications.csv",
     ]
     if processed_pdfs:
         guide_lines.append("2. 将 certifications/ 下的新增水印 PDF 上传到 OSS 的 certifications/ 目录：")
