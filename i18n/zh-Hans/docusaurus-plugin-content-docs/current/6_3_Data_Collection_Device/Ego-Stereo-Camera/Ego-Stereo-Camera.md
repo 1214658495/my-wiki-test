@@ -1,27 +1,27 @@
 ---
 sidebar_position: 1
-title: Ego 视角定制化双目摄像头
-description: 森云智能专为多目第一人称（Ego）数采设备优化的双目摄像头，提供 ISX031、AR0234、OG02B10 三种方案，60 mm 基线并内置 IMU
-keywords: [Ego, 第一人称, 双目摄像头, ISX031, AR0234, OG02B10, GMSL2, MIPI, 数据采集, 具身智能]
+title: EGO 视角定制化双目摄像头
+description: 森云智能专为多目第一人称（EGO）数采设备优化的双目摄像头，提供 ISX031、AR0234、OG02B10 三种方案，60 mm 基线并内置 IMU
+keywords: [EGO, 第一人称, 双目摄像头, ISX031, AR0234, OG02B10, GMSL2, MIPI, 数据采集, 具身智能]
 ---
 
 export const OSS = 'https://sgword-service.oss-cn-heyuan.aliyuncs.com/wiki-images/6_3_Data_Collection_Device/Ego-Stereo-Camera';
 
-# Ego 视角定制化双目摄像头
+# EGO 视角定制化双目摄像头
 
 <div style={{background: '#fff', borderRadius: 8, padding: 16, marginBottom: 16, textAlign: 'center'}}>
-  <img src={`${OSS}/img/ego_stereo_camera.png`} alt="Ego 定制双目摄像头" style={{width: '100%', maxWidth: 560}} />
+  <img src={`${OSS}/img/ego_stereo_camera.png`} alt="EGO 定制双目摄像头" style={{width: '100%', maxWidth: 560}} />
 </div>
 
 ## 概述
 
-森云智能 **Ego 定制双目摄像头** 是专为 **多目第一人称（Ego）数采设备** 深度优化的双目摄像头，完美契合 Ego 设备的结构与通信协议。它在头戴设备中作为 **前置双目**，采集佩戴者的第一视角画面与手物交互的深度信息。
+森云智能 **EGO 定制双目摄像头** 是专为 **多目第一人称（EGO）数采设备** 深度优化的双目摄像头，完美契合 EGO 设备的结构与通信协议。它在头戴设备中作为 **前置双目**，采集佩戴者的第一视角画面与手物交互的深度信息。
 
 三种 Sensor 方案共用同一款 90 × 28 mm 板型、60 mm 基线和板载六轴 IMU，可按场景选择图像传感器而无需改动结构设计。
 
 ## 产品特点
 
-- **适配多目 Ego 设备**：契合 [EgoSense H6](/zh-Hans/docs/6_3_Data_Collection_Device/EgoSense-H6) 等多目头戴设备的结构与通信协议。
+- **适配 EGO 头戴设备**：契合 [HDC EGO H4](/zh-Hans/docs/6_3_Data_Collection_Device/HDC-EGO-H4)、[HDC EGO H2](/zh-Hans/docs/6_3_Data_Collection_Device/HDC-EGO-H2) 等多目头戴数采设备的结构与通信协议。
 - **60 mm 基线**：接近人眼瞳距，适合近距离的手物操作场景。
 - **板载六轴 IMU**，支持 **相机与 IMU 联合标定**。
 - **外同步触发**：所有型号均支持与设备内其他摄像头硬件帧同步。
@@ -34,9 +34,9 @@ export const OSS = 'https://sgword-service.oss-cn-heyuan.aliyuncs.com/wiki-image
 | 参数 | SDS11NCL1 | SDN2NNP1 | SDV12NCP1 |
 |-|-|-|-|
 | **Sensor** | Sony ISX031 RGB | onsemi AR0234 RGB | OmniVision OG02B10 RGB |
-| **曝光方式** | 卷帘曝光（Rolling Shutter） | 全局曝光（Global Shutter） | 全局曝光（Global Shutter） |
+| **曝光方式** | 卷帘曝光 | 全局曝光 | 全局曝光 |
 | **分辨率** | 1600 × 1200 × 2 | 1600 × 1200 × 2 | 1600 × 1300 × 2 |
-| **帧率** | 30 fps | 60 fps | 30 fps |
+| **帧率** | 60 fps | 60 fps | 60 fps |
 | **输出格式** | YUV422 8bit（内置 ISP） | RAW 10bit | RAW 10bit |
 | **镜头 FOV** | H124° × V100° | H160° × V120° | H160° × V130° |
 | **基线** | 60 mm | 60 mm | 60 mm |
@@ -49,9 +49,9 @@ export const OSS = 'https://sgword-service.oss-cn-heyuan.aliyuncs.com/wiki-image
 | **尺寸** | 90 × 28 × 17.8 mm | 90 × 28 × 17.8 mm | 90 × 28 × 17.8 mm |
 
 :::tip 选型建议
-- **SDV12NCP1（OG02B10）**：全局曝光，垂直视场角最大（V130°），与 EgoSense H6 所用摄像头的 Sensor 和镜头一致，适合大多数 Ego 采集方案。
-- **SDN2NNP1（AR0234）**：全局曝光，MIPI CSI-2 FPC 直连，适合摄像头与主板距离较近的设计。
-- **SDS11NCL1（ISX031）**：内置 ISP，直接输出 YUV 图像，适合没有 ISP 调试资源的平台。
+- **SDN2NNP1（AR0234）**：全局曝光，1600 × 1200（H160° × V120°），MIPI CSI-2 FPC 直连，适合摄像头与主板距离较近的紧凑设计，可与 [SM2N2NP 单目摄像头](/zh-Hans/docs/6_3_Data_Collection_Device/Ego-Mono-Camera) 搭配使用。
+- **SDV12NCP1（OG02B10）**：全局曝光，垂直视场角最大（V130°），GMSL2 接口，适合需要更大垂直视野及较长走线的 EGO 采集方案，可与 [SM2V12NP 单目摄像头](/zh-Hans/docs/6_3_Data_Collection_Device/Ego-Mono-Camera) 搭配使用。
+- **SDS11NCL1（ISX031）**：内置 ISP，经 GMSL2 直接输出 YUV 图像，适合没有 ISP 调试资源的平台。
 :::
 
 ## 详细参数
@@ -70,24 +70,24 @@ export const OSS = 'https://sgword-service.oss-cn-heyuan.aliyuncs.com/wiki-image
 |-|-|-|-|
 | 串行器 | MAX9295D | — | MAX9295D |
 | 连接器 | BWIPX-1-001E | 8.01A0.036200（36 Pin FPC） | BWIPX-1-001E |
-| 连接器品牌 |  | DIANWEI（钿威科技） |  |
+| 连接器品牌 | — | DIANWEI（钿威科技） | — |
 | 基线公差 | 60.00 ± 0.5 mm | 60 mm | 60.00 ± 0.5 mm |
-| 工作温度 | -20 ~ 60 ℃ | -20 ~ 60 ℃ | -20 ~ 60 ℃ |
-| 存储温度 | -20 ~ 70 ℃ | — | -20 ~ 70 ℃ |
+| 工作温度 | -20 ~ 60 ℃ | -20 ~ 75 ℃ | -20 ~ 60 ℃ |
+| 存储温度 | -20 ~ 75 ℃ | — | -20 ~ 75 ℃ |
 
 如需引脚定义、I2C 地址与结构尺寸图，请联系[技术支持](mailto:support@sensing-world.com)索取对应型号的规格书。
 
-## 多目 Ego 方案
+## 多目 EGO 方案
 
-基于 **RK3588** 平台，森云智能提供由 1 个双目摄像头加若干单目摄像头组成的 4 / 5 / 6 目 Ego 方案：
+基于 **RK3588** 平台，森云智能可基于 1 个双目摄像头或组合若干侧向单目摄像头，提供 2 / 4 / 5 / 6 目定制 EGO 方案：
 
-| 方案 | 4 目 Ego | 5 目 Ego | 6 目 Ego |
-|-|-|-|-|
-| **平台** | RK3588 | RK3588 | RK3588 |
-| **硬件** | 主控板 + 双目 × 1 + 单目 × 2 | 主控板 + 双目 × 1 + 单目 × 3 | 主控板 + 双目 × 1 + 单目 × 4 |
-| **软件** | 底层驱动、ISP Tuning、应用程序 | 底层驱动、ISP Tuning、应用程序 | 底层驱动、ISP Tuning、应用程序 |
+| 方案 | 2 目 EGO | 4 目 EGO | 5 目 EGO | 6 目 EGO |
+|-|-|-|-|-|
+| **平台** | RK3588 | RK3588 | RK3588 | RK3588 |
+| **硬件** | 主控板 + 双目 × 1 | 主控板 + 双目 × 1 + 单目 × 2 | 主控板 + 双目 × 1 + 单目 × 3 | 主控板 + 双目 × 1 + 单目 × 4 |
+| **软件** | 底层驱动、ISP Tuning、应用程序 | 底层驱动、ISP Tuning、应用程序 | 底层驱动、ISP Tuning、应用程序 | 底层驱动、ISP Tuning、应用程序 |
 
-单目摄像头请参考 [Ego 视角定制化单目摄像头](/zh-Hans/docs/6_3_Data_Collection_Device/Ego-Mono-Camera)；开箱即用的六目头戴整机请参考 [EgoSense H6](/zh-Hans/docs/6_3_Data_Collection_Device/EgoSense-H6)。
+侧向单目摄像头请参考 [EGO 视角定制化单目摄像头](/zh-Hans/docs/6_3_Data_Collection_Device/Ego-Mono-Camera)；开箱即用的头戴式数采整机请参考 [HDC EGO H4](/zh-Hans/docs/6_3_Data_Collection_Device/HDC-EGO-H4)（四目头环式）与 [HDC EGO H2](/zh-Hans/docs/6_3_Data_Collection_Device/HDC-EGO-H2)（双目帽式）。
 
 ## 定制化服务
 

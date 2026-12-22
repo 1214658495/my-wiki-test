@@ -125,6 +125,16 @@ const sidebars = {
           "type": "doc",
           "id": "6_3_Data_Collection_Device/HDC-EGO-H2/HDC-EGO-H2"
         }
+      },
+      {
+        "type": "doc",
+        "id": "6_3_Data_Collection_Device/Ego-Stereo-Camera/Ego-Stereo-Camera",
+        "label": "EGO 定制双目摄像头"
+      },
+      {
+        "type": "doc",
+        "id": "6_3_Data_Collection_Device/Ego-Mono-Camera/Ego-Mono-Camera",
+        "label": "EGO 定制单目摄像头"
       }
     ]
   },

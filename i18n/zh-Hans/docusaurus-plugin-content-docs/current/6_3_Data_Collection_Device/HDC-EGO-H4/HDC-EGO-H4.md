@@ -117,6 +117,13 @@ HDC EGO H4 是森云智能自研的头戴式四目第一人称数据采集设备
 | 供电 | Type-C 接充电宝 | Type-C 接充电宝 |
 | 适合 | 需要大范围覆盖，包括双手和两侧 | 轻量化、长时间佩戴 |
 
+## 配套定制摄像头与多目方案
+
+如需在整机之外进行摄像头集成，或定制不同分辨率、视场角与机位配置（2 / 4 / 5 / 6 目），森云智能提供面向第一人称数采设备的定制摄像头：
+
+- **[EGO 视角定制化双目摄像头](/zh-Hans/docs/6_3_Data_Collection_Device/Ego-Stereo-Camera)**：前置双目，60 mm 基线并内置六轴 IMU，提供 ISX031 / AR0234 / OG02B10 方案。
+- **[EGO 视角定制化单目摄像头](/zh-Hans/docs/6_3_Data_Collection_Device/Ego-Mono-Camera)**：侧向单目，MIPI CSI-2 FPC 直连，提供 ISX031 / AR0234 / OG02B10 / AR0145 / OV9281 方案。
+
 ## 技术规格
 
 <details>

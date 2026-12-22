@@ -195,25 +195,25 @@
     "message": "EgoSense H6",
     "description": "The label for category EgoSense H6 in sidebar tutorialSidebar"
   },
-  "sidebar.tutorialSidebar.category.Ego Stereo Camera": {
-    "message": "Ego 定制双目摄像头",
-    "description": "The label for category Ego Stereo Camera in sidebar tutorialSidebar"
+  "sidebar.tutorialSidebar.category.EGO Stereo Camera": {
+    "message": "EGO 定制双目摄像头",
+    "description": "The label for category EGO Stereo Camera in sidebar tutorialSidebar"
   },
-  "sidebar.tutorialSidebar.category.Ego Mono Camera": {
-    "message": "Ego 定制单目摄像头",
-    "description": "The label for category Ego Mono Camera in sidebar tutorialSidebar"
+  "sidebar.tutorialSidebar.category.EGO Mono Camera": {
+    "message": "EGO 定制单目摄像头",
+    "description": "The label for category EGO Mono Camera in sidebar tutorialSidebar"
   },
   "sidebar.tutorialSidebar.category.UMI Camera": {
     "message": "UMI 定制摄像头",
     "description": "The label for category UMI Camera in sidebar tutorialSidebar"
   },
-  "sidebar.tutorialSidebar.doc.Ego Stereo Camera": {
-    "message": "Ego 定制双目摄像头",
-    "description": "The label for the doc item Ego Stereo Camera in sidebar tutorialSidebar"
+  "sidebar.tutorialSidebar.doc.EGO Stereo Camera": {
+    "message": "EGO 定制双目摄像头",
+    "description": "The label for the doc item EGO Stereo Camera in sidebar tutorialSidebar"
   },
-  "sidebar.tutorialSidebar.doc.Ego Mono Camera": {
-    "message": "Ego 定制单目摄像头",
-    "description": "The label for the doc item Ego Mono Camera in sidebar tutorialSidebar"
+  "sidebar.tutorialSidebar.doc.EGO Mono Camera": {
+    "message": "EGO 定制单目摄像头",
+    "description": "The label for the doc item EGO Mono Camera in sidebar tutorialSidebar"
   },
   "sidebar.tutorialSidebar.doc.UMI Camera": {
     "message": "UMI 定制摄像头",

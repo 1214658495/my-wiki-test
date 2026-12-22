@@ -272,6 +272,13 @@ Astra S56x 系列包含 S56 和 S56C。S56 是正在逐步停止销售的 130° 
 
 详见 [HDC EGO H2 产品介绍](/zh-Hans/docs/6_3_Data_Collection_Device/HDC-EGO-H2) 与 [HDC EGO H2 使用说明](/zh-Hans/docs/6_3_Data_Collection_Device/HDC-EGO-H2/User_Manual)。
 
+### <span style={{color: 'var(--ifm-color-primary)'}}>EGO 定制摄像头</span>
+
+| 类别 | 可选 Sensor | 典型用途 |
+|-|-|-|
+| [EGO 视角定制化双目摄像头](/zh-Hans/docs/6_3_Data_Collection_Device/Ego-Stereo-Camera) | ISX031 / AR0234 / OG02B10，60 mm 基线，内置 IMU | 配合 HDC EGO H4 / H2 等第一人称头戴设备及多目方案的前置双目 |
+| [EGO 视角定制化单目摄像头](/zh-Hans/docs/6_3_Data_Collection_Device/Ego-Mono-Camera) | ISX031 / AR0234 / OG02B10 / AR0145 / OV9281 | 配合 HDC EGO H4 等多目第一人称头戴设备的侧向摄像头 |
+
 </div>
 
 ---

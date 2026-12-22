@@ -272,6 +272,13 @@ See the [HDC EGO H4 product page](/docs/6_3_Data_Collection_Device/HDC-EGO-H4) a
 
 See the [HDC EGO H2 product page](/docs/6_3_Data_Collection_Device/HDC-EGO-H2) and the [HDC EGO H2 User Manual](/docs/6_3_Data_Collection_Device/HDC-EGO-H2/User_Manual).
 
+### <span style={{color: 'var(--ifm-color-primary)'}}>Custom Cameras for EGO Devices</span>
+
+| Category | Sensor options | Typical use |
+|-|-|-|
+| [EGO Custom Stereo Camera](/docs/6_3_Data_Collection_Device/Ego-Stereo-Camera) | ISX031 / AR0234 / OG02B10, 60 mm baseline, built-in IMU | Front stereo pair for HDC EGO H4 / H2 and custom multi-camera EGO headsets |
+| [EGO Custom Mono Camera](/docs/6_3_Data_Collection_Device/Ego-Mono-Camera) | ISX031 / AR0234 / OG02B10 / AR0145 / OV9281 | Side cameras for multi-camera EGO headsets such as HDC EGO H4 |
+
 </div>
 
 ---

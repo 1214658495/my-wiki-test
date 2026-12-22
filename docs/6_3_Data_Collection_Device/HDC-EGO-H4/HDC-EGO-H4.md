@@ -117,6 +117,13 @@ For step-by-step instructions, see the [HDC EGO H4 User Manual](/docs/6_3_Data_C
 | Power | Power bank via Type-C | Power bank via Type-C |
 | Best for | Wide coverage, including both hands and the sides | Lightweight, all-day wear |
 
+## Custom Cameras & Multi-Camera Options
+
+For module-level integration or custom resolutions, fields of view and camera counts (2 / 4 / 5 / 6 cameras) beyond the standard device, SENSING offers custom cameras built for egocentric data collection:
+
+- **[EGO Custom Stereo Camera](/docs/6_3_Data_Collection_Device/Ego-Stereo-Camera)**: front stereo pair with a 60 mm baseline and built-in 6-axis IMU (ISX031 / AR0234 / OG02B10 options).
+- **[EGO Custom Mono Camera](/docs/6_3_Data_Collection_Device/Ego-Mono-Camera)**: side mono cameras with MIPI CSI-2 FPC interface (ISX031 / AR0234 / OG02B10 / AR0145 / OV9281 options).
+
 ## Technical Specifications
 
 <details>
