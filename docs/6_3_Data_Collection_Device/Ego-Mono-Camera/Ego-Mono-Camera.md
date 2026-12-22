@@ -80,10 +80,6 @@ Five sensor options cover color and monochrome, rolling and global shutter, so e
 
 Pin definitions, I2C addresses and mechanical drawings are in each model's spec sheet (see [Downloads](#downloads)).
 
-## Building a Multi-Camera EGO Device
-
-On the **RK3588** platform, one [stereo camera](/docs/6_3_Data_Collection_Device/Ego-Stereo-Camera) plus 2 / 3 / 4 mono cameras forms a 4 / 5 / 6-camera EGO device. SENSING provides the drivers, ISP tuning and applications. See [Building a Multi-Camera EGO Device](/docs/6_3_Data_Collection_Device/Ego-Stereo-Camera#building-a-multi-camera-ego-device) for the configurations, or see [HDC EGO H4](/docs/6_3_Data_Collection_Device/HDC-EGO-H4) and [HDC EGO H2](/docs/6_3_Data_Collection_Device/HDC-EGO-H2) for ready-to-use head-mounted devices.
-
 ## Customization
 
 - **Interface customization**: connector type and pinout.

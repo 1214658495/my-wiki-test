@@ -77,18 +77,6 @@ Three sensor options share the same 90 × 28 mm board, 60 mm baseline and on-boa
 
 For pin definitions, I2C addresses and mechanical drawings, request the model-specific spec sheet from [technical support](mailto:support@sensing-world.com).
 
-## Building a Multi-Camera EGO Device
-
-Based on the **RK3588** platform, SENSING offers customizable 2 / 4 / 5 / 6-camera EGO solutions built around one stereo camera, optionally paired with side mono cameras:
-
-| Configuration | 2-camera EGO | 4-camera EGO | 5-camera EGO | 6-camera EGO |
-|-|-|-|-|-|
-| **Platform** | RK3588 | RK3588 | RK3588 | RK3588 |
-| **Hardware** | Main board + 1 stereo | Main board + 1 stereo + 2 mono | Main board + 1 stereo + 3 mono | Main board + 1 stereo + 4 mono |
-| **Software** | Drivers, ISP tuning, applications | Drivers, ISP tuning, applications | Drivers, ISP tuning, applications | Drivers, ISP tuning, applications |
-
-For side mono cameras, see [EGO Custom Mono Camera](/docs/6_3_Data_Collection_Device/Ego-Mono-Camera). For ready-to-use head-mounted devices, see [HDC EGO H4](/docs/6_3_Data_Collection_Device/HDC-EGO-H4) (4-camera headband) and [HDC EGO H2](/docs/6_3_Data_Collection_Device/HDC-EGO-H2) (2-camera cap).
-
 ## Customization
 
 - **Interface customization**: GMSL2 or MIPI CSI-2 output, connector type.

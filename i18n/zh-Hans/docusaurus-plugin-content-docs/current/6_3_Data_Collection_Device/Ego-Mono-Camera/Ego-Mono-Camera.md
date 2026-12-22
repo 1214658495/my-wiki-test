@@ -80,10 +80,6 @@ export const UMI = 'https://sgword-service.oss-cn-heyuan.aliyuncs.com/wiki-image
 
 引脚定义、I2C 地址与结构尺寸图请参考各型号规格书（见 [资料下载](#资料下载)）。
 
-## 多目 EGO 方案
-
-基于 **RK3588** 平台，1 个 [双目摄像头](/zh-Hans/docs/6_3_Data_Collection_Device/Ego-Stereo-Camera) 加 2 / 3 / 4 个单目摄像头即可组成 4 / 5 / 6 目 EGO 设备，森云智能提供底层驱动、ISP Tuning 与应用程序。具体配置见 [多目 EGO 方案](/zh-Hans/docs/6_3_Data_Collection_Device/Ego-Stereo-Camera#多目-ego-方案)；开箱即用的头戴式数采整机请参考 [HDC EGO H4](/zh-Hans/docs/6_3_Data_Collection_Device/HDC-EGO-H4) 与 [HDC EGO H2](/zh-Hans/docs/6_3_Data_Collection_Device/HDC-EGO-H2)。
-
 ## 定制化服务
 
 - **接口定制**：连接器类型与引脚定义。

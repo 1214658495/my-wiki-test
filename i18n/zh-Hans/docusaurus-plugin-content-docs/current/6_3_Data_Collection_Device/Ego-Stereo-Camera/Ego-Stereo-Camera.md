@@ -77,18 +77,6 @@ export const OSS = 'https://sgword-service.oss-cn-heyuan.aliyuncs.com/wiki-image
 
 如需引脚定义、I2C 地址与结构尺寸图，请联系[技术支持](mailto:support@sensing-world.com)索取对应型号的规格书。
 
-## 多目 EGO 方案
-
-基于 **RK3588** 平台，森云智能可基于 1 个双目摄像头或组合若干侧向单目摄像头，提供 2 / 4 / 5 / 6 目定制 EGO 方案：
-
-| 方案 | 2 目 EGO | 4 目 EGO | 5 目 EGO | 6 目 EGO |
-|-|-|-|-|-|
-| **平台** | RK3588 | RK3588 | RK3588 | RK3588 |
-| **硬件** | 主控板 + 双目 × 1 | 主控板 + 双目 × 1 + 单目 × 2 | 主控板 + 双目 × 1 + 单目 × 3 | 主控板 + 双目 × 1 + 单目 × 4 |
-| **软件** | 底层驱动、ISP Tuning、应用程序 | 底层驱动、ISP Tuning、应用程序 | 底层驱动、ISP Tuning、应用程序 | 底层驱动、ISP Tuning、应用程序 |
-
-侧向单目摄像头请参考 [EGO 视角定制化单目摄像头](/zh-Hans/docs/6_3_Data_Collection_Device/Ego-Mono-Camera)；开箱即用的头戴式数采整机请参考 [HDC EGO H4](/zh-Hans/docs/6_3_Data_Collection_Device/HDC-EGO-H4)（四目头环式）与 [HDC EGO H2](/zh-Hans/docs/6_3_Data_Collection_Device/HDC-EGO-H2)（双目帽式）。
-
 ## 定制化服务
 
 - **接口定制**：GMSL2 或 MIPI CSI-2 输出，连接器类型可选。
