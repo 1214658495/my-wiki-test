@@ -165,6 +165,90 @@ function safeReadRegisteredUser() {
   }
 }
 
+function normalizeOssResourceUrl(raw, defaultPrefix) {
+  let s = String(raw || '').replace(/[\r\n]+/g, '').trim();
+  if (!s) return '';
+  const mdMatch = s.match(/^\[[^\]]*\]\((https?:\/\/[^)]+)\)$/);
+  if (mdMatch) s = mdMatch[1].trim();
+  if (s.startsWith('http://docs.sensing-world.com/')) {
+    s = OSS_BASE_URL + s.slice('http://docs.sensing-world.com/'.length);
+  }
+  if (!/^https?:\/\//i.test(s)) {
+    s = s.replace(/^\/+/, '');
+    if (!s.includes('/') && defaultPrefix) {
+      s = `${defaultPrefix}${s}`;
+    }
+    const encoded = s
+      .split('/')
+      .map((seg) => {
+        try {
+          return encodeURIComponent(decodeURIComponent(seg));
+        } catch {
+          return encodeURIComponent(seg);
+        }
+      })
+      .join('/');
+    return OSS_BASE_URL + encoded;
+  }
+  return s.replace(/ /g, '%20');
+}
+
+function normalizeModelRow(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const modelName = String(raw.modelName || raw['产品型号'] || '').trim();
+  if (!modelName) return null;
+
+  let description = String(raw.description || raw['产品简介'] || '').trim();
+  const discFlag = String(raw.discontinued || raw['已停产'] || '')
+    .trim()
+    .toLowerCase();
+  const isDiscChecked = ['true', '1', 'yes', 'y', '是', '已停产', '停产', '✓', '☑', '√', '勾选', '已勾选'].includes(
+    discFlag
+  );
+  if (isDiscChecked && !/discontinued|停产/i.test(description)) {
+    description = description
+      ? `${description.replace(/[.。]+$/, '')}. Discontinued`
+      : 'Discontinued';
+  }
+
+  const sortRaw = raw['排序'] ?? raw.sortOrder ?? '';
+  const sortOrder = sortRaw !== '' && !Number.isNaN(Number(sortRaw)) ? Number(sortRaw) : null;
+
+  return {
+    modelName,
+    description,
+    datasheetUrl: normalizeOssResourceUrl(
+      raw.datasheetUrl || raw['规格书链接'] || '',
+      'datasheet/huojiaDatasheet/'
+    ),
+    datasheetZhUrl: normalizeOssResourceUrl(
+      raw.datasheetZhUrl || raw['规格书(中文)'] || raw['规格书（中文）'] || '',
+      'datasheet/huojiaDatasheet/'
+    ),
+    datasheetEnUrl: normalizeOssResourceUrl(
+      raw.datasheetEnUrl || raw['规格书(英文)'] || raw['规格书（英文）'] || '',
+      'datasheet/huojiaDatasheet/'
+    ),
+    model3dUrl: normalizeOssResourceUrl(
+      raw.model3dUrl || raw['3D数模链接'] || '',
+      '3d-models/'
+    ),
+    registerConfigUrl: normalizeOssResourceUrl(
+      raw.registerConfigUrl || raw['SerDes初始化脚本'] || '',
+      'serdesConfigs/'
+    ),
+    imageSamplesUrl: normalizeOssResourceUrl(
+      raw.imageSamplesUrl || raw['图像样张链接'] || '',
+      'samples/'
+    ),
+    sourceCodeUrl: normalizeOssResourceUrl(
+      raw.sourceCodeUrl || raw['参考源码链接'] || '',
+      'sourceCode/'
+    ),
+    _sortOrder: sortOrder,
+  };
+}
+
 function getPdfPreviewUrl(rawUrl, isZh) {
   if (!rawUrl || !rawUrl.startsWith(OSS_BASE_URL)) return null;
   const relPath = rawUrl.slice(OSS_BASE_URL.length);
@@ -462,7 +546,16 @@ export default function DownloadCenter() {
         transformHeader: (h) => h.trim(),
         transform: (v) => (typeof v === 'string' ? v.trim() : v),
       });
-      const valid = (parsed.data || []).filter((row) => row && row.modelName);
+      const valid = (parsed.data || [])
+        .map(normalizeModelRow)
+        .filter(Boolean);
+      if (valid.some((r) => r._sortOrder !== null)) {
+        valid.sort((a, b) => {
+          const sa = a._sortOrder === null ? Number.MAX_SAFE_INTEGER : a._sortOrder;
+          const sb = b._sortOrder === null ? Number.MAX_SAFE_INTEGER : b._sortOrder;
+          return sa - sb;
+        });
+      }
       modelsRef.current = valid;
       setCachedModels(valid);
       return valid;

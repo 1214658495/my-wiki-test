@@ -51,7 +51,7 @@
 │   ├── components/
 │   │   ├── WikiHome/              # 首页内容, PAGE_CONTENT 同时维护 en / zh-Hans
 │   │   ├── DownloadCenter.js      # 资源页主组件, OSS CSV + lead API + SN 内参
-│   │   ├── CertifiedProducts/     # 认证清单交互组件, 支持 OSS JSON 热更新与留资下载证书
+│   │   ├── CertifiedProducts/     # 认证清单交互组件, 支持 OSS CSV/JSON 热更新与留资下载证书
 │   │   ├── AIHomePanel/           # Wiki AI 聊天面板, 调 Coze
 │   │   ├── AnnotatedImage/        # 百分比坐标图像标注，文字随 MDX 语言维护
 │   │   └── HomepageFeatures/      # 备用 feature 卡组件
@@ -73,7 +73,7 @@
 │   ├── export-certifications-json.cjs # 从 certifiedProducts.js 导出 OSS certifications.json 并巡检 OSS 链接
 │   ├── sync-certifications.py     # 旧飞书单表认证 diff 与单文件加水印工具
 │   ├── wiki-base.config.json      # 飞书多维表格协同总表坐标(baseToken/tableIds, 不含密钥)
-│   ├── sync-wiki-base.py          # 多人协同主同步引擎: 飞书多维表格 -> models.csv + certifications.json + 增量水印 PDF(预留 OSS 直传)
+│   ├── sync-wiki-base.py          # 多人协同主同步引擎: 飞书多维表格 -> models.csv + certifications.csv + 增量水印 PDF(预留 OSS 直传)
 │   ├── audit-models-csv.cjs       # 巡检线上/本地 configs/models.csv（重复、脏换行、非 HTTPS 与 404 死链）
 │   ├── build-cert-manager.cjs     # 构建离线单文件可视化维护工具(models.csv + certifications.json + PDF 水印)
 │   └── cache/file_hashes.json     # 翻译同步源文件哈希缓存
@@ -99,8 +99,8 @@
 | `scripts/translate-sync.js` | 用文件哈希检测变更, 分批(默认 5 个/批)调用 OpenAI GPT-4o 翻译 `.md` / `.mdx` / `_category_.json`, 写入 `i18n/zh-Hans/.../current/`; 非 dry-run 末尾直接调用共享的 `generateSidebars()` |
 | `src/pages/index.js` | 根路径按当前 locale 客户端重定向到对应文档首页(`/docs/home` 或 `/zh-Hans/docs/home`) |
 | `src/components/WikiHome/index.js` | 首页内容唯一源, `PAGE_CONTENT.en` / `PAGE_CONTENT['zh-Hans']` 分别保存两套文案, CTA 和产品卡片入口 |
-| `src/components/DownloadCenter.js` | 资源页: 从 Aliyun OSS CSV 取产品清单, 登记打 lead API, 按 SN 取相机内参；支持 `?model=<型号>` 自动填充并搜索 |
-| `src/components/CertifiedProducts/` | 产品认证清单: 使用 `src/data/certifiedProducts.js` 静态兜底 + 优先从 OSS `configs/certifications.csv` 热更新（兼容旧 `configs/certifications.json`）；支持多认证/分类筛选、子型号反查及共享 `sensing_registered_user` 一次登记解锁水印证书 PDF 预览下载 |
+| `src/components/DownloadCenter.js` | 资源页: 从 Aliyun OSS CSV 取产品清单（同时兼容英文标准表头与飞书多维表格直出中文表头）, 登记打 lead API, 按 SN 取相机内参；支持 `?model=<型号>` 自动填充并搜索 |
+| `src/components/CertifiedProducts/` | 产品认证清单: 使用 `src/data/certifiedProducts.js` 静态兜底 + 优先从 OSS `configs/certifications.csv` 热更新（同时兼容英文标准表头、飞书多维表格直出中文表头及旧 `configs/certifications.json`）；支持多认证/分类筛选、子型号反查及共享 `sensing_registered_user` 一次登记解锁水印证书 PDF 预览下载 |
 | `src/pages/pdf-viewer.js` | `/pdf-viewer?file=<bucket 内相对 PDF 路径>`，中文 `/zh-Hans/pdf-viewer`；PDF.js canvas 逐页渲染、缩放、下载；依赖 OSS CORS 与 worker 加载 |
 | `src/components/AnnotatedImage/index.js` | 图片上的区域框、编号和引线，坐标为百分比；`items` 和说明文字放在对应语言的 MDX 中，当前用于 EgoSense H6 用户手册 |
 | `src/theme/DocSidebarItem/Category/index.js` | 自定义 linked category 行为, 点击文字进入入口文档, 独立 caret 控制折叠 |
@@ -201,13 +201,14 @@ yarn typesense-docsearch-scraper
 
 - 导航项名称已统一为 `Product Resources`(不是旧的 `Downloads`), 文案 / 侧边栏 / 中文翻译要一致
 - 导航图标由 `src/css/custom.css` 的 `nav-icon-*` 类控制, 用 CSS mask + `currentColor`, 以保证 hover / active / 深色模式颜色一致. 改图标不要换成固定色 `background-image`
-- 资源页依赖外部服务: OSS CSV（支持 `datasheetZhUrl` / `datasheetEnUrl` 中英文分列规格书与向后兼容 `datasheetUrl` 兜底；中文站优先中文规格书，英文站优先英文规格书，PDF 自动配对站内 `/pdf-viewer` 预览）, lead API, SN intrinsic 文件, `localStorage`
+- 资源页依赖外部服务: OSS CSV（支持 `datasheetZhUrl` / `datasheetEnUrl` 中英文分列规格书与向后兼容 `datasheetUrl` 兜底，并同时兼容飞书多维表格直接导出的中文表头与短文件名自动补全；中文站优先中文规格书，英文站优先英文规格书，PDF 自动配对站内 `/pdf-viewer` 预览）, lead API, SN intrinsic 文件, `localStorage`
 - ⚠️ `yarn build` 只能证明页面可构建, **不能证明 OSS / lead API / 下载 / 跨域链路可用**. 资源页改动必须补浏览器交互验证
 
 ### 产品认证清单维护（`4_1_Product_Certifications`）
 
 - **结构与单一数据源**：中英文页面（`docs/4_1_Product_Certifications.mdx` 与中文镜像）位于侧边栏 `Product Resources` 下方（`sidebar_position: 51`），数据统一维护在 `src/data/certifiedProducts.js`，无需手改两份 Markdown 表格。
-- **双模式热更新**：前端构建时将 `certifiedProducts.js` 打入静态 HTML（保证首屏秒开与本地站内搜索可索引全部主/子型号），运行时再静默优先拉取 OSS `configs/certifications.csv`（Excel 友好 UTF-8 BOM 格式，与 `models.csv` 统一；若 404 则兼容回退旧 `configs/certifications.json`，再回退静态打包数据）。
+- **双模式热更新**：前端构建时将 `certifiedProducts.js` 打入静态 HTML（保证首屏秒开与本地站内搜索可索引全部主/子型号），运行时再静默优先拉取 OSS `configs/certifications.csv`（Excel 友好 UTF-8 BOM 格式，与 `models.csv` 统一；同时兼容脚本生成的英文标准表头与飞书多维表格直出的中文表头，即使飞书导出空白附件列也能通过 `高级元数据(勿手改)` 保留已有 OSS 水印证书路径；若 404 则兼容回退旧 `configs/certifications.json`，再回退静态打包数据）。
+- **文员操作说明文档**：飞书文档《森云研发文员资料管理上传操作说明》（`https://autosensee.feishu.cn/docx/HPaPdQZpjotVuqxfxIycWVhOn1D`）已同步覆盖中英文独立规格书、水印证书规范、OSS 目录速查、`models.csv` 与 `certifications.csv` 的完整维护与上传步骤。
 - **对外合规边界**：对外只上传经 `scripts/sync-certifications.py` 清洗命名并叠加 `FOR REFERENCE ONLY · SENSING TECH` 浅色水印的独立证书 PDF（`certifications/<Model>_<CERT>.pdf`）；严禁公开 `*_Report.pdf` 完整测试报告、`*_Photo lookup.pdf`、`*_Layout.pdf`、`*_Appearance Drawing.pdf`、代理商申请证书或内部飞书链接。RoHS 检测报告及无水印原件一律走 `support@sensing-world.com` 人工申请。
 - **标准更新流程（推荐多人协同主路径）**：
   - **主路径（多人在线协同 · 飞书多维表格 → 一键同步 OSS，推荐）**：

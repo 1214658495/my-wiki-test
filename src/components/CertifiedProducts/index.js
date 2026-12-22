@@ -227,6 +227,21 @@ function parseRelatedDocsCell(raw) {
     .filter(Boolean);
 }
 
+const FEISHU_CERT_COL_MAP = {
+  ce: { models: 'CE 覆盖子型号', file: 'CE 证书PDF' },
+  fcc: { models: 'FCC 覆盖子型号', file: 'FCC 证书PDF' },
+  pse: { models: 'PSE 覆盖子型号', file: 'PSE 证书PDF' },
+  rcm: { models: '澳洲RCM 覆盖子型号', file: '澳洲RCM 证书PDF' },
+  kc: { models: 'KC 覆盖子型号', file: 'KC 证书PDF' },
+  rohs: { models: 'RoHS 覆盖子型号', file: 'RoHS 证书PDF' },
+};
+
+function normalizeDateStr(raw) {
+  const m = String(raw || '').match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+  if (!m) return '';
+  return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+}
+
 function parseCertificationsCsv(rawCsvText) {
   const cleanText = String(rawCsvText || '').replace(/^\uFEFF/, '');
   const parsed = Papa.parse(cleanText, {
@@ -238,15 +253,40 @@ function parseCertificationsCsv(rawCsvText) {
   const rows = parsed.data || [];
   if (!rows.length) return null;
 
+  // Respect Feishu Base numeric sort order column if present
+  const sortedRows = [...rows];
+  if (sortedRows.some((r) => r['排序'] !== undefined && r['排序'] !== '')) {
+    sortedRows.sort((a, b) => {
+      const sa = a['排序'] !== undefined && a['排序'] !== '' && !Number.isNaN(Number(a['排序']))
+        ? Number(a['排序'])
+        : Number.MAX_SAFE_INTEGER;
+      const sb = b['排序'] !== undefined && b['排序'] !== '' && !Number.isNaN(Number(b['排序']))
+        ? Number(b['排序'])
+        : Number.MAX_SAFE_INTEGER;
+      return sa - sb;
+    });
+  }
+
   const products = [];
   const usedIds = new Set();
   let maxUpdated = '';
 
-  for (const row of rows) {
-    const model = (row.model || '').trim();
+  for (const row of sortedRows) {
+    const model = (row.model || row['产品主型号'] || '').trim();
     if (!model) continue;
 
-    let id = (row.id || '').trim();
+    let adv = {};
+    const advRaw = (row['高级元数据(勿手改)'] || '').trim();
+    if (advRaw) {
+      try {
+        const parsedAdv = JSON.parse(advRaw);
+        if (parsedAdv && typeof parsedAdv === 'object') adv = parsedAdv;
+      } catch {
+        // ignore malformed metadata json
+      }
+    }
+
+    let id = (row.id || adv.id || '').trim();
     if (!id || usedIds.has(id)) {
       const base =
         model
@@ -262,24 +302,49 @@ function parseCertificationsCsv(rawCsvText) {
     }
     usedIds.add(id);
 
-    const catRaw = (row.category || '').toLowerCase();
+    const catText = (row.category || row['产品分类'] || '').trim();
     const category =
-      catRaw === 'hardware' || /采集卡|转接板/.test(row.category || '')
+      catText.toLowerCase() === 'hardware' || /采集卡|转接板/.test(catText)
         ? 'hardware'
         : 'camera';
 
-    const discRaw = (row.discontinued || '').toLowerCase();
-    const discontinued = ['true', '1', 'yes', 'y', '是', '已停产', '停产'].includes(discRaw);
+    const discRaw = (row.discontinued || row['已停产'] || '').toLowerCase();
+    const discontinued = ['true', '1', 'yes', 'y', '是', '已停产', '停产', '✓', '☑', '√', '勾选', '已勾选'].includes(
+      discRaw
+    );
 
-    const typeZh = (row.productTypeZh || '').trim();
-    const typeEn = (row.productTypeEn || '').trim();
-    const aliases = splitListOutsideParens(row.aliases);
+    const typeZh = (row.productTypeZh || row['产品类型(中文)'] || '').trim();
+    const typeEn = (row.productTypeEn || row['产品类型(英文)'] || '').trim();
+    const aliases = splitListOutsideParens(row.aliases || row['别名与搜索词']);
+    const advFileHints =
+      adv.certFileNames && typeof adv.certFileNames === 'object' ? adv.certFileNames : {};
 
     const certs = {};
     const certFiles = {};
     for (const c of CERTIFICATIONS) {
-      const subs = splitListOutsideParens(row[`${c.key}Models`]);
-      const relPath = normalizeCertFileRelPath(row[`${c.key}File`]);
+      const cnCols = FEISHU_CERT_COL_MAP[c.key] || {};
+      const subs = splitListOutsideParens(row[`${c.key}Models`] || row[cnCols.models]);
+      const hasEnFileCol = Object.prototype.hasOwnProperty.call(row, `${c.key}File`);
+      let relPath = '';
+      if (hasEnFileCol) {
+        relPath = normalizeCertFileRelPath(row[`${c.key}File`]);
+      } else {
+        // Direct Feishu Base CSV export: attachment columns may contain filenames OR export blank;
+        // preserve canonical OSS watermarked path stored in 高级元数据(勿手改) while the cert is active.
+        const rawCnFile = row[cnCols.file] || '';
+        const lastToken = String(rawCnFile)
+          .split(/[\r\n,]+/)
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .pop();
+        if (rawCnFile) {
+          relPath =
+            normalizeCertFileRelPath(advFileHints[c.key]) ||
+            normalizeCertFileRelPath(lastToken);
+        } else if (subs.length > 0 && advFileHints[c.key]) {
+          relPath = normalizeCertFileRelPath(advFileHints[c.key]);
+        }
+      }
       if (relPath) certFiles[c.key] = relPath;
       if (subs.length > 0) {
         certs[c.key] = subs;
@@ -299,27 +364,37 @@ function parseCertificationsCsv(rawCsvText) {
         'zh-Hans': typeZh || typeEn || '已认证产品',
       },
       discontinued,
-      resourceModel: (row.resourceModel || '').trim() || null,
+      resourceModel: (row.resourceModel || row['资源下载关联型号'] || '').trim() || null,
       certs,
     };
 
     if (aliases.length > 0) item.aliases = aliases;
     if (Object.keys(certFiles).length > 0) item.certFiles = certFiles;
-    if (row.docPath) item.docPath = row.docPath;
-    if (row.extraResourceModel) item.extraResourceModel = row.extraResourceModel;
-    if (row.replacementModel) item.replacementModel = row.replacementModel;
 
-    const relatedDocs = parseRelatedDocsCell(row.relatedDocs);
+    const docPath = (row.docPath || adv.docPath || '').trim();
+    if (docPath) item.docPath = docPath;
+
+    const extraRes = (row.extraResourceModel || adv.extraResourceModel || '').trim();
+    if (extraRes) item.extraResourceModel = extraRes;
+
+    const repl = (row.replacementModel || adv.replacementModel || '').trim();
+    if (repl) item.replacementModel = repl;
+
+    const relatedDocs = row.relatedDocs
+      ? parseRelatedDocsCell(row.relatedDocs)
+      : Array.isArray(adv.relatedDocs)
+        ? adv.relatedDocs
+        : [];
     if (relatedDocs.length > 0) item.relatedDocs = relatedDocs;
 
-    const noteZh = (row.noteZh || '').trim();
-    const noteEn = (row.noteEn || '').trim();
+    const noteZh = (row.noteZh || row['备注说明(中文)'] || '').trim();
+    const noteEn = (row.noteEn || row['备注说明(英文)'] || '').trim();
     if (noteZh || noteEn) {
       item.note = { en: noteEn || noteZh, 'zh-Hans': noteZh || noteEn };
     }
 
-    const upd = (row.lastUpdated || '').trim();
-    if (/^\d{4}-\d{2}-\d{2}$/.test(upd) && upd > maxUpdated) {
+    const upd = normalizeDateStr(row.lastUpdated || row['最后更新时间']);
+    if (upd && upd > maxUpdated) {
       maxUpdated = upd;
     }
 
